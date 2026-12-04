@@ -1,0 +1,103 @@
+{
+  "base": "http://localhost:3100",
+  "run": "mx96op09",
+  "sockets": 504,
+  "startedAt": "2026-12-04T16:14:12.633Z",
+  "connect": {
+    "requested": 504,
+    "connected": 504,
+    "errors": 0,
+    "errorSample": [],
+    "totalMs": 831,
+    "p50": 700.1,
+    "p95": 708.5,
+    "max": 708.9
+  },
+  "propagation": {
+    "rounds": 20,
+    "samples": 10080,
+    "missedDeliveries": 0,
+    "p50": 31.8,
+    "p95": 48.9,
+    "p99": 54.5,
+    "max": 57.3,
+    "worstRoundMax": 57.3,
+    "unit": "ms (dari kirim permintaan admin sampai diterima klien, termasuk waktu PUT)"
+  },
+  "rest": [
+    {
+      "title": "daftar ruangan",
+      "path": "/rooms?pageSize=20",
+      "connections": 50,
+      "requests": 4081,
+      "rps": 272.1,
+      "errors": 0,
+      "non2xx": 0,
+      "timeouts": 0,
+      "latency": {
+        "p50": 175,
+        "p90": 218,
+        "p97_5": 249,
+        "p99": 289,
+        "max": 312,
+        "unit": "ms"
+      }
+    },
+    {
+      "title": "daftar ruangan (beban 200 koneksi)",
+      "path": "/rooms?pageSize=20",
+      "connections": 200,
+      "requests": 4357,
+      "rps": 290.5,
+      "errors": 0,
+      "non2xx": 0,
+      "timeouts": 0,
+      "latency": {
+        "p50": 668,
+        "p90": 799,
+        "p97_5": 846,
+        "p99": 877,
+        "max": 902,
+        "unit": "ms"
+      }
+    },
+    {
+      "title": "detail ruangan",
+      "path": "/rooms/9f1a6c01-e00e-4572-ab7b-7ea7fd9bde5e",
+      "connections": 100,
+      "requests": 4452,
+      "rps": 296.8,
+      "errors": 0,
+      "non2xx": 0,
+      "timeouts": 0,
+      "latency": {
+        "p50": 318,
+        "p90": 394,
+        "p97_5": 456,
+        "p99": 891,
+        "max": 920,
+        "unit": "ms"
+      }
+    },
+    {
+      "title": "status ruangan",
+      "path": "/rooms/9f1a6c01-e00e-4572-ab7b-7ea7fd9bde5e/status",
+      "connections": 100,
+      "requests": 7884,
+      "rps": 525.6,
+      "errors": 0,
+      "non2xx": 0,
+      "timeouts": 0,
+      "latency": {
+        "p50": 178,
+        "p90": 231,
+        "p97_5": 289,
+        "p99": 366,
+        "max": 411,
+        "unit": "ms"
+      }
+    }
+  ],
+  "stillConnected": 504,
+  "finishedAt": "2026-12-04T16:15:20.106Z"
+}

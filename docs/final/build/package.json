@@ -1,0 +1,8 @@
+{
+  "name": "myruang-docbuild",
+  "private": true,
+  "type": "module",
+  "description": "Alat bantu: konversi SKPL/DPPL markdown → .docx (diagram Mermaid dirender via Chrome sistem)",
+  "scripts": { "build": "node render-diagrams.mjs && node build-docx.mjs" },
+  "dependencies": { "docx": "^9.5.0", "mermaid": "^11.4.0" }
+}

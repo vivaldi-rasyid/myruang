@@ -1,0 +1,7 @@
+{
+  "name": "myruang-loadtest",
+  "private": true,
+  "type": "module",
+  "scripts": { "ws": "node ws500.mjs" },
+  "dependencies": { "autocannon": "^8.0.0", "socket.io-client": "^4.8.4" }
+}

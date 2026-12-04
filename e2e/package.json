@@ -1,0 +1,12 @@
+{
+  "name": "myruang-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "purge": "npm --prefix ../backend exec tsx ../backend/scripts/purge-e2e.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0"
+  }
+}

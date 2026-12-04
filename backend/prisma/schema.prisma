@@ -1,0 +1,465 @@
+// Skema MyRuang (Unit 4.1) — turunan docs/01_ANALISIS_KEBUTUHAN.md §8 + keputusan A-1…A-18.
+// Constraint yang tidak bisa diekspresikan Prisma (EXCLUDE gist, CHECK, trigger audit, view) ada di
+// prisma/migrations/*_init/migration.sql bagian "RAW SQL" — jangan dihapus saat membuat ulang migrasi.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ───────── Enum ─────────
+enum Role {
+  STUDENT
+  ADMIN
+}
+
+/// A-3: satu enum status. Label UI: Tersedia / Terisi / Dipesan.
+enum RoomStatus {
+  AVAILABLE
+  OCCUPIED
+  RESERVED
+}
+
+/// A-8: sumber status; prioritas turunan: ADMIN > CHECKIN > MANUAL > RESERVATION/CALENDAR > default.
+enum StatusSource {
+  ADMIN
+  CHECKIN
+  MANUAL
+  RESERVATION
+  CALENDAR
+}
+
+enum ReservationStatus {
+  CONFIRMED
+  CHECKED_IN
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
+enum ReservationKind {
+  BOOKING
+  WALK_IN
+}
+
+/// A-10
+enum ReportCategory {
+  STATUS_MISMATCH
+  FACILITY_DAMAGE
+  CLEANLINESS
+  OTHER
+}
+
+enum ReportStatus {
+  PENDING
+  VALID
+  INVALID
+}
+
+enum CalendarProvider {
+  GOOGLE
+  MOCK
+}
+
+enum CalendarSyncStatus {
+  OK
+  SYNCING
+  FAILED
+  DISABLED
+}
+
+enum NotificationType {
+  BOOKING_REMINDER
+  CHECKOUT_REMINDER
+  AUTO_CHECKOUT
+  REPORT_VALIDATED
+  REPORT_REJECTED
+  SAVED_ROOM_AVAILABLE
+  ADMIN_ALERT
+  SYSTEM
+}
+
+enum AnomalyType {
+  LONG_DURATION
+  SHORT_DURATION
+  OVER_LIMIT
+  STATUS_FLAPPING
+}
+
+enum DevicePlatform {
+  ANDROID
+  IOS
+  WEB
+}
+
+// ───────── Pengguna ─────────
+model User {
+  id           String    @id @default(uuid()) @db.Uuid
+  name         String
+  email        String    @unique
+  nimNip       String?   @unique @map("nim_nip")
+  passwordHash String    @map("password_hash")
+  role         Role      @default(STUDENT)
+  isActive     Boolean   @default(true) @map("is_active")
+  /// A-4: hapus = soft delete (+ audit log)
+  deletedAt    DateTime? @map("deleted_at")
+  lastLoginAt  DateTime? @map("last_login_at")
+  mustChangePassword Boolean @default(false) @map("must_change_password")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  reservations  Reservation[]  @relation("ReservationUser")
+  cancelledRes  Reservation[]  @relation("ReservationCanceller")
+  reports       Report[]       @relation("ReportAuthor")
+  reviewedReports Report[]     @relation("ReportReviewer")
+  savedRooms    SavedRoom[]
+  searchHistory SearchHistory[]
+  notifications Notification[]
+  deviceTokens  DeviceToken[]
+  statusEvents  RoomStatusEvent[]
+  auditLogs     AuditLog[]
+  resolvedAnomalies AnomalyFlag[]
+  refreshTokens RefreshToken[]
+
+  @@index([role, isActive])
+  @@map("users")
+}
+
+// ───────── Ruangan ─────────
+model Building {
+  id      String  @id @default(uuid()) @db.Uuid
+  name    String  @unique
+  code    String  @unique
+  address String?
+  rooms   Room[]
+
+  @@map("buildings")
+}
+
+model Room {
+  id          String    @id @default(uuid()) @db.Uuid
+  buildingId  String    @map("building_id") @db.Uuid
+  number      String
+  name        String?
+  floor       Int
+  capacity    Int
+  description String?
+  /// Token yang dienkode di QR ruangan (HW-1)
+  qrCode      String    @unique @map("qr_code")
+  isActive    Boolean   @default(true) @map("is_active")
+  deletedAt   DateTime? @map("deleted_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  building      Building          @relation(fields: [buildingId], references: [id], onDelete: Restrict)
+  facilities    RoomFacility[]
+  images        RoomImage[]
+  statusEvents  RoomStatusEvent[]
+  reservations  Reservation[]
+  calendarEvents CalendarEvent[]
+  calendarMaps  CalendarMapping[]
+  reports       Report[]
+  savedBy       SavedRoom[]
+  anomalies     AnomalyFlag[]
+
+  @@unique([buildingId, number])
+  @@index([buildingId, floor])
+  @@index([capacity])
+  @@map("rooms")
+}
+
+model Facility {
+  id    String         @id @default(uuid()) @db.Uuid
+  name  String         @unique
+  icon  String?
+  rooms RoomFacility[]
+
+  @@map("facilities")
+}
+
+model RoomFacility {
+  roomId     String @map("room_id") @db.Uuid
+  facilityId String @map("facility_id") @db.Uuid
+  quantity   Int    @default(1)
+
+  room     Room     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  facility Facility @relation(fields: [facilityId], references: [id], onDelete: Restrict)
+
+  @@id([roomId, facilityId])
+  @@index([facilityId])
+  @@map("room_facilities")
+}
+
+model RoomImage {
+  id        String @id @default(uuid()) @db.Uuid
+  roomId    String @map("room_id") @db.Uuid
+  url       String
+  sortOrder Int    @default(0) @map("sort_order")
+
+  room Room @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@index([roomId, sortOrder])
+  @@map("room_images")
+}
+
+/// Log status (crowdsourcing/check-in/admin). Status akhir = fungsi turunan (A-8), bukan kolom yang ditimpa.
+model RoomStatusEvent {
+  id        String       @id @default(uuid()) @db.Uuid
+  roomId    String       @map("room_id") @db.Uuid
+  status    RoomStatus
+  source    StatusSource
+  /// ADMIN=100, CHECKIN=80, MANUAL=60, RESERVATION=40, CALENDAR=30
+  priority  Int
+  userId    String?      @map("user_id") @db.Uuid
+  startsAt  DateTime     @default(now()) @map("starts_at")
+  /// A-5: status manual kedaluwarsa (default 30 mnt)
+  expiresAt DateTime?    @map("expires_at")
+  note      String?
+  createdAt DateTime     @default(now()) @map("created_at")
+
+  room Room  @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([roomId, createdAt(sort: Desc)])
+  @@index([expiresAt])
+  @@map("room_status_events")
+}
+
+// ───────── Reservasi / check-in ─────────
+model Reservation {
+  id               String            @id @default(uuid()) @db.Uuid
+  /// kode tampilan, mis. MR-20481
+  code             String            @unique
+  roomId           String            @map("room_id") @db.Uuid
+  userId           String            @map("user_id") @db.Uuid
+  kind             ReservationKind   @default(BOOKING)
+  startsAt         DateTime          @map("starts_at")
+  endsAt           DateTime          @map("ends_at")
+  /// A-15: dipakai untuk apa
+  purpose          String?
+  status           ReservationStatus @default(CONFIRMED)
+  checkedInAt      DateTime?         @map("checked_in_at")
+  checkedOutAt     DateTime?         @map("checked_out_at")
+  /// A-12: true bila check-in lewat scan QR ruangan
+  checkInVerified  Boolean           @default(false) @map("check_in_verified")
+  autoCheckedOut   Boolean           @default(false) @map("auto_checked_out")
+  cancelledAt      DateTime?         @map("cancelled_at")
+  cancelledById    String?           @map("cancelled_by_id") @db.Uuid
+  createdAt        DateTime          @default(now()) @map("created_at")
+  updatedAt        DateTime          @updatedAt @map("updated_at")
+
+  room        Room          @relation(fields: [roomId], references: [id], onDelete: Restrict)
+  user        User          @relation("ReservationUser", fields: [userId], references: [id], onDelete: Restrict)
+  cancelledBy User?         @relation("ReservationCanceller", fields: [cancelledById], references: [id], onDelete: SetNull)
+  anomalies   AnomalyFlag[]
+
+  @@index([roomId, startsAt])
+  @@index([userId, startsAt(sort: Desc)])
+  @@index([status, endsAt])
+  @@map("reservations")
+}
+
+// ───────── Kalender organisasi ─────────
+model CalendarConfig {
+  id              String             @id @default(uuid()) @db.Uuid
+  provider        CalendarProvider   @default(GOOGLE)
+  externalId      String             @map("external_id")
+  name            String
+  accountEmail    String?            @map("account_email")
+  syncEnabled     Boolean            @default(true) @map("sync_enabled")
+  syncIntervalMin Int                @default(15) @map("sync_interval_min")
+  syncStatus      CalendarSyncStatus @default(OK) @map("sync_status")
+  lastSyncAt      DateTime?          @map("last_sync_at")
+  lastError       String?            @map("last_error")
+  /// token OAuth terenkripsi (jangan simpan plaintext; R-2)
+  credentialsEnc  String?            @map("credentials_enc")
+  createdAt       DateTime           @default(now()) @map("created_at")
+  updatedAt       DateTime           @updatedAt @map("updated_at")
+
+  mappings CalendarMapping[]
+  events   CalendarEvent[]
+
+  @@unique([provider, externalId])
+  @@map("calendar_configs")
+}
+
+/// A-17: admin memetakan kalender → ruangan
+model CalendarMapping {
+  calendarId String @map("calendar_id") @db.Uuid
+  roomId     String @map("room_id") @db.Uuid
+
+  calendar CalendarConfig @relation(fields: [calendarId], references: [id], onDelete: Cascade)
+  room     Room           @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@id([calendarId, roomId])
+  @@map("calendar_mappings")
+}
+
+model CalendarEvent {
+  id         String   @id @default(uuid()) @db.Uuid
+  calendarId String   @map("calendar_id") @db.Uuid
+  roomId     String   @map("room_id") @db.Uuid
+  externalId String   @map("external_id")
+  title      String
+  startsAt   DateTime @map("starts_at")
+  endsAt     DateTime @map("ends_at")
+  syncedAt   DateTime @default(now()) @map("synced_at")
+
+  calendar CalendarConfig @relation(fields: [calendarId], references: [id], onDelete: Cascade)
+  room     Room           @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@unique([calendarId, externalId, roomId])
+  @@index([roomId, startsAt, endsAt])
+  @@map("calendar_events")
+}
+
+// ───────── Laporan & moderasi ─────────
+model Report {
+  id            String         @id @default(uuid()) @db.Uuid
+  code          String         @unique
+  roomId        String         @map("room_id") @db.Uuid
+  userId        String         @map("user_id") @db.Uuid
+  category      ReportCategory
+  description   String?
+  photoUrl      String?        @map("photo_url")
+  /// untuk STATUS_MISMATCH: status yang dilaporkan benar
+  claimedStatus RoomStatus?    @map("claimed_status")
+  status        ReportStatus   @default(PENDING)
+  reviewedById  String?        @map("reviewed_by_id") @db.Uuid
+  adminNote     String?        @map("admin_note")
+  reviewedAt    DateTime?      @map("reviewed_at")
+  createdAt     DateTime       @default(now()) @map("created_at")
+
+  room       Room  @relation(fields: [roomId], references: [id], onDelete: Restrict)
+  author     User  @relation("ReportAuthor", fields: [userId], references: [id], onDelete: Restrict)
+  reviewedBy User? @relation("ReportReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt(sort: Desc)])
+  @@index([roomId, createdAt(sort: Desc)])
+  @@map("reports")
+}
+
+// ───────── Fitur pendukung ─────────
+model SavedRoom {
+  userId    String   @map("user_id") @db.Uuid
+  roomId    String   @map("room_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  room Room @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@id([userId, roomId])
+  @@map("saved_rooms")
+}
+
+model SearchHistory {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  query     String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@map("search_history")
+}
+
+model Notification {
+  id        String           @id @default(uuid()) @db.Uuid
+  userId    String           @map("user_id") @db.Uuid
+  type      NotificationType
+  title     String
+  body      String
+  data      Json?
+  readAt    DateTime?        @map("read_at")
+  createdAt DateTime         @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt, createdAt(sort: Desc)])
+  @@map("notifications")
+}
+
+model DeviceToken {
+  id        String         @id @default(uuid()) @db.Uuid
+  userId    String         @map("user_id") @db.Uuid
+  token     String         @unique
+  platform  DevicePlatform
+  createdAt DateTime       @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("device_tokens")
+}
+
+/// Append-only: trigger di migrasi menolak UPDATE/DELETE.
+model AuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  actorId    String?  @map("actor_id") @db.Uuid
+  action     String
+  entityType String   @map("entity_type")
+  entityId   String?  @map("entity_id")
+  before     Json?
+  after      Json?
+  ip         String?
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt(sort: Desc)])
+  @@index([actorId, createdAt(sort: Desc)])
+  @@index([entityType, entityId])
+  @@map("audit_logs")
+}
+
+model AnomalyFlag {
+  id            String      @id @default(uuid()) @db.Uuid
+  roomId        String      @map("room_id") @db.Uuid
+  reservationId String?     @map("reservation_id") @db.Uuid
+  type          AnomalyType
+  detail        String?
+  resolvedAt    DateTime?   @map("resolved_at")
+  resolvedById  String?     @map("resolved_by_id") @db.Uuid
+  createdAt     DateTime    @default(now()) @map("created_at")
+
+  room        Room         @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  reservation Reservation? @relation(fields: [reservationId], references: [id], onDelete: SetNull)
+  resolvedBy  User?        @relation(fields: [resolvedById], references: [id], onDelete: SetNull)
+
+  @@index([resolvedAt, createdAt(sort: Desc)])
+  @@map("anomaly_flags")
+}
+
+/// Pengaturan runtime (TTL status manual, jendela check-in, dll.)
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("settings")
+}
+
+/// Refresh token opaque (hanya HMAC-nya disimpan). Rotasi tiap pakai; pemakaian ulang token lama = seluruh family dicabut.
+model RefreshToken {
+  id           String    @id @default(uuid()) @db.Uuid
+  userId       String    @map("user_id") @db.Uuid
+  familyId     String    @map("family_id") @db.Uuid
+  tokenHash    String    @unique @map("token_hash")
+  expiresAt    DateTime  @map("expires_at")
+  revokedAt    DateTime? @map("revoked_at")
+  replacedById String?   @map("replaced_by_id") @db.Uuid
+  userAgent    String?   @map("user_agent")
+  ip           String?
+  createdAt    DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, revokedAt])
+  @@index([familyId])
+  @@index([expiresAt])
+  @@map("refresh_tokens")
+}

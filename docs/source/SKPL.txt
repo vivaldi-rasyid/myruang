@@ -1,0 +1,1783 @@
+SPESIFIKASI KEBUTUHAN PERANGKAT LUNAK
+
+TEMPAT-IN: APLIKASI PANTAU DAN BOOKING RUANGAN
+                                   KOSONG
+
+                                                untuk:
+                                 Mahasiswa Telkom University
+
+                                           Dipersiapkan oleh:
+
+Salman Baihaqi                             103012400008
+Muhammad Vivaldi Rasyid                    103012400249
+Dzikra Langit Nandiasa                     103012430053
+
+                                 Program Studi S1 Informatika
+                                       Fakultas Informatika
+                                       Universitas Telkom
+                                                 2025
+
+Prodi S1 Informatika - Universitas Telkom  SKPL-TEMPAT-IN      Halaman 1 dari 34
+
+Dokumen ini dan informasi yang ada di dalamnya adalah milik Prodi S1 Informatika-Universitas Telkom
+
+dan bersifat rahasia. Dilarang untuk mereproduksi dokumen ini tanpa diketahui oleh Program Studi S1
+
+Informatika, Universitas Telkom
+Program Studi                              SKPL - Nomor Dokumen    Halaman
+S1 Informatika
+                                                                        Tgl: <isi tanggal>
+         -
+    Fakultas
+  Informatika
+
+                                           Revisi  <nomor revisi>
+
+Prodi S1 Informatika - Universitas Telkom          SKPL-TEMPAT-IN  Halaman 2 dari 34
+
+Dokumen ini dan informasi yang ada di dalamnya adalah milik Prodi S1 Informatika-Universitas Telkom
+
+dan bersifat rahasia. Dilarang untuk mereproduksi dokumen ini tanpa diketahui oleh Program Studi S1
+
+Informatika, Universitas Telkom
+Revisi                           1. Daftar Perubahan
+   A
+                                                      Deskripsi
+
+           B
+
+           C
+
+           D
+
+           E
+           F
+           G
+
+INDEX         -  A                         B  C  D               E  F  G
+
+TGL
+
+Ditulis
+
+oleh
+
+Diperiksa
+
+oleh
+
+Disetujui
+  oleh
+
+Prodi S1 Informatika - Universitas Telkom        SKPL-TEMPAT-IN     Halaman 3 dari 34
+
+Dokumen ini dan informasi yang ada di dalamnya adalah milik Prodi S1 Informatika-Universitas Telkom
+
+dan bersifat rahasia. Dilarang untuk mereproduksi dokumen ini tanpa diketahui oleh Program Studi S1
+
+Informatika, Universitas Telkom
+         2. Daftar Halaman Perubahan
+
+Halaman                          Revisi    Halaman         Revisi
+
+Prodi S1 Informatika - Universitas Telkom  SKPL-TEMPAT-IN  Halaman 4 dari 34
+
+Dokumen ini dan informasi yang ada di dalamnya adalah milik Prodi S1 Informatika-Universitas Telkom
+
+dan bersifat rahasia. Dilarang untuk mereproduksi dokumen ini tanpa diketahui oleh Program Studi S1
+
+Informatika, Universitas Telkom
+                                           3. Daftar Isi
+
+1. Daftar Perubahan.................................................................................................................................... 3
+2. Daftar Halaman Perubahan ................................................................................................................... 4
+3. Daftar Isi .................................................................................................................................................. 5
+1. Pendahuluan ............................................................................................................................................ 7
+
+    1.1 Tujuan Penulisan Dokumen .............................................................................................................. 7
+    1.2 Ruang Lingkup / Cakupan Dokumen................................................................................................ 7
+    1.3 Definisi, Singkatan, dan Akronim ..................................................................................................... 7
+    1.4 Referensi ........................................................................................................................................... 7
+2. Deskripsi Global Perangkat Lunak........................................................................................................ 8
+    2.1 Statement of Objective Perangkat Lunak .......................................................................................... 8
+    2.2 Perspektif dan Goal Perangkat Lunak ............................................................................................... 8
+    2.3 Profil dan Kelas Pengguna ................................................................................................................ 8
+    2.4 Lingkungan Operasi.......................................................................................................................... 8
+    2.5 Batasan Perangkat Lunak / Sistem .................................................................................................... 8
+    2.6 Asumsi dan Dependensi.................................................................................................................... 9
+3. Deskripsi Rinci Perangkat Lunak ........................................................................................................ 10
+    3.1 Deskripsi Kebutuhan....................................................................................................................... 10
+
+         3.1.1 Kebutuhan Fungsional ........................................................................................................... 10
+         3.1.2 Kebutuhan Non-Fungsional ................................................................................................... 10
+    3.2 Pemodelan Analisis......................................................................................................................... 10
+         3.2.1 Use case Diagram .................................................................................................................. 10
+
+             3.2.1.1 Use case Scenario #1 "Mencari Ruangan" ................................................................ 14
+             3.2.1.2 Use case Scenario #2 "Melihat Status Ketersediaan Ruangan"........................... 15
+             3.2.1.3 Use case Scenario #3 "Memperbarui Status Ruangan Secara Manual" ............... 17
+             3.2.1.4 Use case Scenario #4 "Melakukan Check-in/out Ruangan"................................ 18
+             3.2.1.5 Use case Scenario #5 "Melaporkan Ketidaksesuaian Status Ruangan" .............. 21
+             3.2.1.6 Use case Scenario #6 "Melihat Status Ruangan (Integrasi Kalender)" ............... 22
+             3.2.1.7 Use case Scenario #7 "Mengelola Data Dasar Ruangan".................................... 24
+             3.2.1.8 Use case Scenario #8 "Memodifikasi Laporan & Validasi Data User"............... 26
+             3.2.1.9 Use case Scenario #9 "Mengelola Akun User" ................................................... 28
+             3.2.1.10 Use case Scenario #10 "Melihat Laporan Pemanfaatan Ruangan" ................... 29
+         3.2.2 Class Diagram ....................................................................................................................... 31
+4. Kebutuhan Lain - Lain.......................................................................................................................... 32
+
+Prodi S1 Informatika - Universitas Telkom  SKPL-TEMPAT-IN  Halaman 5 dari 34
+
+Dokumen ini dan informasi yang ada di dalamnya adalah milik Prodi S1 Informatika-Universitas Telkom
+
+dan bersifat rahasia. Dilarang untuk mereproduksi dokumen ini tanpa diketahui oleh Program Studi S1
+
+Informatika, Universitas Telkom
+4.1 Antarmuka Pengguna...................................................................................................................... 32
+4.2 Antarmuka Perangkat Keras............................................................................................................ 32
+4.3 Antarmuka Perangkat Lunak........................................................................................................... 32
+4.4 Antarmuka Komunikasi .................................................................................................................. 33
+4.5 Fitur sistem cerdas .......................................................................................................................... 33
+
+Prodi S1 Informatika - Universitas Telkom  SKPL-TEMPAT-IN  Halaman 6 dari 34
+
+Dokumen ini dan informasi yang ada di dalamnya adalah milik Prodi S1 Informatika-Universitas Telkom
+
+dan bersifat rahasia. Dilarang untuk mereproduksi dokumen ini tanpa diketahui oleh Program Studi S1
+
+Informatika, Universitas Telkom
+1. Pendahuluan
+
+1.1 Tujuan Penulisan Dokumen
+
+Tujuan dari penulisan dokumen ini adalah untuk menjelaskan rancangan, fungsi, dan kebutuhan
+sistem dari aplikasi Tempat-In. Dokumen ini menjadi acuan bagi pengembang, tim analisis,
+serta pihak terkait lainnya dalam proses pengembangan, implementasi dan pemeliharaan
+aplikasi. Dokumen ini juga dibuat untuk menyelesaikan tugas besar dari mata kuliah Analisis
+Perancangan Perangkat Lunak(APPL)
+
+1.2 Ruang Lingkup / Cakupan Dokumen
+
+Dokumen ini mencakup:
+    - Deskripsi umum sistem Tempat-In.
+    - Kebutuhan fungsional dan non-fungsional dari aplikasi.
+    - Proses bisnis dan alur pemesanan ruangan.
+    - Peran dan hak akses pengguna (mahasiswa dan admin).
+    - Referensi yang digunakan dalam pengembangan sistem.
+
+Sistem ini hanya difokuskan untuk kegiatan peminjaman ruangan di lingkungan Telkom
+University dan tidak mencakup peminjaman fasilitas lain seperti laboratorium khusus dan
+lainnya.
+
+1.3 Definisi, Singkatan, dan Akronim
+
+    1. Tempat-In : Sistem berbasis web/mobile untuk melakukan reservasi ruangan kuliah yang
+         sedang tidak terpakai.
+
+    2. Crowdsourcing : Suatu metode untuk mengumpulkan ide, layanan, data, atau konten
+         dari sekelompok besar orang.
+
+    3. Mahasiswa : Seseorang yang menuntut ilmu di jenjang perguruan tinggi. pengguna
+         aplikasi yang dapat melakukan pemesanan ruangan setelah login menggunakan akun
+         Telkom University.
+
+    4. Admin : Pihak yang bertanggung jawab memverifikasi dan menyetujui permintaan
+         pemesanan ruangan dari mahasiswa.
+
+    5. Check-in : Sudah memasuki ruangan dan melakukan perubahan status ruangan di
+         aplikasi menjadi "tidak tersedia".
+
+    6. Check-out : Selesai menggunakan ruangan dan melakukan perubahan status ruangan
+         di aplikasi menjadi "tersedia".
+
+    7. Latency : waktu tunda yang dibutuhkan oleh data untuk berpindah dari pengirim ke
+         penerima dalam suatu jaringan.
+
+    8. Transmission : proses pengiriman data atau sinyal dari satu titik ke titik lain melalui
+         media komunikasi.
+
+    9. Infrastruktur : segala sistem dasar, fasilitas fisik, dan layanan penunjang yang
+         dibutuhkan agar suatu kegiatan dapat berjalan dengan baik dan efisien.
+
+Prodi S1 Informatika - Universitas Telkom  SKPL-TEMPAT-IN  Halaman 7 dari 34
+
+Dokumen ini dan informasi yang ada di dalamnya adalah milik Prodi S1 Informatika-Universitas Telkom
+
+dan bersifat rahasia. Dilarang untuk mereproduksi dokumen ini tanpa diketahui oleh Program Studi S1
+
+Informatika, Universitas Telkom
+1.4 Referensi
+
+[1] Susanto, A., & Wibowo, B. Sistem Reservasi Ruang Kelas Prodi Teknik Informatika
+
+Universitas    Nusantara                   PGRI  Kediri    Berbasis    Website.
+
+https://proceeding.unpkediri.ac.id/index.php/stains/article/view/6260
+
+[2] Pradana, A. W., & Hartanto, R. S. PENGEMBANGAN APLIKASI SISTEM
+INFORMASI RESERVASI RUANGAN BERBASIS WEBSITE.
+https://ejournal3.undip.ac.id/index.php/transient/article/download/44357/pdf
+
+[3] Rupilele, A., & Lahallo, F. F. (2023). Perancangan dan Implementasi Sistem Informasi
+Pemesanan Ruangan Berbasis Web pada Universitas Victory Sorong. Jurnal Jendela
+Ilmu, 4(1), 25­30.
+https://jurnal.lpmiunvic.ac.id/index.php/ji/article/view/145
+
+[4] Pengembangan Sistem Informasi Penjadwalan Ruang Berbasis Web Menggunakan
+Metode Agile Development, Studi Kasus: Departemen Teknik Lingkungan FTSPK-ITS.
+https://jurnal.polinema.ac.id/index.php/adbis/article/view/6324
+
+Prodi S1 Informatika - Universitas Telkom  SKPL-TEMPAT-IN  Halaman 8 dari 34
+
+Dokumen ini dan informasi yang ada di dalamnya adalah milik Prodi S1 Informatika-Universitas Telkom
+
+dan bersifat rahasia. Dilarang untuk mereproduksi dokumen ini tanpa diketahui oleh Program Studi S1
+
+Informatika, Universitas Telkom
+2. Deskripsi Global Perangkat Lunak
+
+2.1 Statement of Objective Perangkat Lunak
+
+Tempat-In bertujuan untuk membantu mahasiswa Telkom University mencari dan mem-booking
+ruangan kosong di kampus dengan cepat. Aplikasi ini menggabungkan data crowdsourcing dari
+user dengan data terpusat untuk menampilkan status ruangan secara real-time, sehingga
+mahasiswa dapat mengetahui ketersediaan ruangan kapan saja dan dimana saja. Manfaat
+utama yang dimiliki aplikasi ini adalah meningkatkan efisiensi penggunaan ruangan dengan
+memaksimalkan penggunaan fasilitas kampus yang ada, mengurangi waktu pencarian ruangan
+yang memakan waktu mahasiswa, serta mendukung berbagai kegiatan akademik seperti
+responsi, kelas pengganti, dll. Aplikasi ini juga diharapkan dapat mengurangi konflik
+penggunaan ruangan dan menciptakan ekosistem kampus yang lebih terorganisir dan produktif
+bagi seluruh civitas akademika Telkom University.
+
+2.2 Perspektif dan Goal Perangkat Lunak
+
+Tempat-In merupakan produk baru yang berdiri dan terhubung dengan sistem reservasi
+kampus, perspektif dan goal yang kami harapkan adalah sebagai berikut: 1.) Mahasiswa
+Telkom University akan mengalami perubahan besar dalam cara mereka mengakses informasi
+ruangan kampus. Mahasiswa tidak lagi perlu mendatangi ruangan Roster Informatika hanya
+untuk mencari dan booking ruangan kosong, cukup dengan membuka aplikasi Tempat-In,
+mahasiswa dapat langsung melihat digital map kampus yang menampilkan status ketersediaan
+seluruh ruangan secara real-time.; 2.) Tempat-In akan mengeliminasi salah satu masalah
+terbesar yang dihadapi mahasiswa di kampus yaitu lamanya mencari ruangan. Proses
+pencarian ruangan yang sebelumnya memakan waktu 30 menit hingga 1 jam dan seringkali
+berakhir dengan tidak menemukan ruangan yang tepat atau bahkan tidak ada ruangan yang
+kosong, kini dapat diselesaikan dengan cepat menggunakan aplikasi Tempat-in.
+
+2.3 Profil dan Kelas Pengguna
+
+    1. Mahasiswa (User): Mahasiswa aktif Telkom University dari berbagai program studi
+    2. Admin: Staf manajemen fasilitas Telkom University
+
+2.4 Lingkungan Operasi
+
+Tempat-In dirancang agar dapat berjalan di berbagai perangkat yang umum digunakan oleh
+mahasiswa dan admin. User mengakses sistem melalui smartphone berbasis Android atau iOS,
+sedangkan admin dapat menggunakan Personal Computer atau Laptop untuk pengelolaan
+data, maintenance, dan laporan. Aplikasi ini berbasis web dan mobile hybrid sehingga dapat
+diakses melalui browser atau aplikasi. Server backend berjalan pada lingkungan Node.js atau
+Laravel dengan database MySQL. Semua proses komunikasi antara User/Admin dan server
+menggunakan API RESTful yang terhubung melalui jaringan internet yang stabil.
+
+Prodi S1 Informatika - Universitas Telkom  SKPL-TEMPAT-IN  Halaman 9 dari 34
+
+Dokumen ini dan informasi yang ada di dalamnya adalah milik Prodi S1 Informatika-Universitas Telkom
+
+dan bersifat rahasia. Dilarang untuk mereproduksi dokumen ini tanpa diketahui oleh Program Studi S1
+
+Informatika, Universitas Telkom
+2.5 Batasan Perangkat Lunak / Sistem
+
+Tempat-In memiliki sejumlah keterbatasan operasional yang perlu diperhatikan dalam
+penggunaannya, antara lain: 1.) Tempat-In bergantung pada konektivitas jaringan dan
+keakuratan data dari user.; 2.) Aplikasi tidak akan berjalan dengan optimal jika koneksi internet
+tidak stabil atau terputus atau data user tidak diperbarui. 3.) Proses autentikasi menggunakan
+akun Single Sign-On (SSO) Telkom University, sehingga hanya mahasiswa dan admin kampus
+yang dapat mengakses aplikasi.
+
+2.6 Asumsi dan Dependensi
+
+Tempat-In dikembangkan dengan beberapa asumsi dan ketergantungan yang menjadi dasar
+berjalannya aplikasi, yaitu:
+
+    1. Perubahan kebijakan infrastruktur kampus atau ketidaktersediaan layanan eksternal
+         dapat memengaruhi performa dan keandalan sistem secara keseluruhan.
+
+    2. Server dan database universitas diasumsikan selalu aktif dan dikelola dengan baik agar
+         layanan tetap berjalan dengan stabil.
+
+    3. Koneksi internet pengguna sering tidak stabil, menyebabkan keterlambatan sinkronisasi
+         data antara aplikasi dan server.
+
+    4. Penambahan fitur booking ruangan pada aplikasi berbasis mobile atau aplikasi berbasis
+         web yang sudah digunakan oleh mahasiswa, sehingga tujuan diciptakannya aplikasi
+         Tempat-In menjadi tidak terlaksana.
+
+Prodi S1 Informatika - Universitas Telkom  SKPL-TEMPAT-IN  Halaman 10 dari 34
+
+Dokumen ini dan informasi yang ada di dalamnya adalah milik Prodi S1 Informatika-Universitas Telkom
+
+dan bersifat rahasia. Dilarang untuk mereproduksi dokumen ini tanpa diketahui oleh Program Studi S1
+
+Informatika, Universitas Telkom
+3. Deskripsi Rinci Perangkat Lunak
+
+3.1 Deskripsi Kebutuhan
+
+3.1.1 Kebutuhan Fungsional
+
+No.  Kode Kebutuhan                        Deskripsi                               Nama Kebutuhan
+                                                                                   Pencarian Ruangan
+1.   FR-U01                                Pencarian Ruangan Real-Time:            Real-Time
+                                           Sistem harus memungkinkan User
+                                           mencari ruangan yang tersedia
+                                           berdasarkan lokasi, kapasitas, dan
+                                           fasilitas (proyektor, AC, dll.) secara
+                                           cepat.
+
+2.   FR-U02                                Tampilan Status Ketersediaan:           Tampilan Status
+                                           Sistem harus menampilkan status         Ketersediaan
+3.   FR-U03                                ketersediaan ruangan (Available /
+                                           Occupied) yang diperbarui secara        Input Crowdsourcing
+                                           langsung (real-time).                   Status
+
+                                           Input Crowdsourcing Status:
+                                           Sistem harus menyediakan interface
+                                           bagi User untuk secara manual
+                                           memperbarui status ruangan yang
+                                           mereka temukan (misalnya, menekan
+                                           tombol "Saya Masuk" atau "Saya
+                                           Keluar").
+
+4.   FR-U04                                Fitur Check-in: Sistem harus            Fitur Check-in
+                                           mencatat waktu check-in User di
+                                           ruangan dan memberi peringatan
+                                           otomatis sebelum waktu check-out
+                                           yang diasumsikan.
+
+5.   FR-U05                                Pelaporan Ketidaksesuaian Data:         Pelaporan
+                                           Sistem harus menyediakan fitur bagi     Ketidaksesuaian
+                                           User untuk melaporkan jika status       Data:Real-Time
+                                           real-time yang ditampilkan tidak
+                                           sesuai dengan kondisi fisik ruangan.
+
+6.   FR-U06                                Integrasi Kalender: Sistem harus        Integrasi Kalender
+                                           dapat menampilkan reservasi
+
+Prodi S1 Informatika - Universitas Telkom  SKPL-TEMPAT-IN                          Halaman 11 dari 34
+
+Dokumen ini dan informasi yang ada di dalamnya adalah milik Prodi S1 Informatika-Universitas Telkom
+
+dan bersifat rahasia. Dilarang untuk mereproduksi dokumen ini tanpa diketahui oleh Program Studi S1
+
+Informatika, Universitas Telkom
+7.   FR-A01                                ruangan organisasi yang terintegrasi  Manajemen Data
+                                           dengan kalender digital (jika ada).   Ruangan Statis
+8.   FR-A02
+                                           Manajemen Data Ruangan Statis:        Validasi & Moderasi
+9.   FR-A03                                Admin harus dapat menambah,           Data
+                                           mengedit, dan menghapus data dasar
+10.  FR-A04                                setiap ruangan (Nomor ruangan,        Manajemen Akun
+                                           lokasi gedung, kapasitas maksimum,    Pengguna
+                                           dan fasilitas permanen).
+                                                                                 Laporan Pemanfaatan
+                                           Validasi & Moderasi Data: Admin       Ruangan
+                                           harus dapat melihat dan memoderasi
+                                           laporan ketidaksesuaian atau data
+                                           crowdsourcing yang mencurigakan,
+                                           serta memvalidasi data check-in
+                                           User.
+
+                                           Manajemen Akun Pengguna: Admin
+                                           harus memiliki kemampuan untuk
+                                           mengelola
+                                           (mengaktifkan/menonaktifkan) akun
+                                           User.
+
+                                           Laporan Pemanfaatan Ruangan:
+                                           Sistem harus menghasilkan laporan
+                                           analitik mengenai tingkat
+                                           pemanfaatan ruangan dalam periode
+                                           waktu tertentu.
+
+3.1.2 Kebutuhan Non-Fungsional
+
+No.  Quality Criteria                      Kode Kebutuhan  Deskripsi
+                                           NFR-U01
+1.   Usability                                             Aplikasi harus mudah digunakan
+                                                           oleh pengguna tanpa pelatihan
+                                                           khusus. Desain antarmuka harus
+                                                           intuitif, konsisten, dan responsif
+                                                           di berbagai ukuran layar (mobile
+                                                           dan desktop). Diukur
+                                                           menggunakan kuesioner SUS
+                                                           dengan target skor  80.
+
+Prodi S1 Informatika - Universitas Telkom  SKPL-TEMPAT-IN  Halaman 12 dari 34
+
+Dokumen ini dan informasi yang ada di dalamnya adalah milik Prodi S1 Informatika-Universitas Telkom
+
+dan bersifat rahasia. Dilarang untuk mereproduksi dokumen ini tanpa diketahui oleh Program Studi S1
+
+Informatika, Universitas Telkom
+2.  Performance                            NFR-P01                   Waktu respon sistem untuk
+                                                                     menampilkan status ruangan
+3.  Security                               NFR-S01                   tidak boleh lebih dari 2 detik
+                                                                     setelah permintaan pengguna
+4.  Compatibility                          NFR-C01                   dikirim. Sinkronisasi data
+                                                                     real-time dilakukan maksimal
+5.  Scalability                            NFR-SC01                  dalam interval 1 detik.
+
+                                                                     Seluruh komunikasi data antara
+                                                                     klien dan server harus terenkripsi
+                                                                     dengan protokol HTTPS/TLS 
+                                                                     1.2. Data pengguna dan status
+                                                                     ruangan hanya boleh diakses oleh
+                                                                     pengguna yang telah terotentikasi
+                                                                     melalui akun Telkom University.
+                                                                     Aplikasi web harus kompatibel
+                                                                     dengan browser utama (Chrome,
+                                                                     Firefox, Edge, Safari) versi 2022
+                                                                     ke atas, dan versi mobile-nya
+                                                                     mendukung sistem operasi
+                                                                     Android 10+ serta iOS 13+.
+
+                                                                     Sistem harus mampu menangani
+                                                                     minimal 500 pengguna aktif
+                                                                     secara bersamaan tanpa
+                                                                     penurunan performa yang
+                                                                     signifikan.
+
+Prodi S1 Informatika - Universitas Telkom            SKPL-TEMPAT-IN  Halaman 13 dari 34
+
+Dokumen ini dan informasi yang ada di dalamnya adalah milik Prodi S1 Informatika-Universitas Telkom
+
+dan bersifat rahasia. Dilarang untuk mereproduksi dokumen ini tanpa diketahui oleh Program Studi S1
+
+Informatika, Universitas Telkom
+3.2 Pemodelan Analisis
+
+3.2.1 Usecase Diagram
+
+3.2.1.1 Usecase Scenario Mencari Ruangan (FR-U01)
+
+Nama Usecase                               Mencari Ruangan
+
+Deskripsi                                  Memungkinkan Pengguna mencari ruangan yang tersedia
+
+                                           berdasarkan lokasi, kapasitas, dan fasilitas secara cepat
+
+                                           (real-time)
+
+Pre-Kondisi                                1. Pengguna telah login ke dalam sistem.
+
+                                           2. Data dasar ruangan sudah tersedia dan terindeks dalam
+
+                                           sistem.
+
+Post-Kondisi                               Sistem menampilkan daftar ruangan yang sesuai dengan
+
+                                           semua kriteria pencarian yang dimasukkan oleh
+
+                                           Pengguna.
+
+Skenario Utama                             Sistem menampilkan hasil pencarian ruangan yang cocok
+
+                                           dalam bentuk daftar.
+
+                                           User                       Sistem
+
+                                           1. Pengguna mengakses
+
+                                           fungsi pencarian ruangan.
+
+                                           2. Pengguna memasukkan
+
+                                           atau memilih kriteria
+
+Prodi S1 Informatika - Universitas Telkom        SKPL-TEMPAT-IN       Halaman 14 dari 34
+
+Dokumen ini dan informasi yang ada di dalamnya adalah milik Prodi S1 Informatika-Universitas Telkom
+
+dan bersifat rahasia. Dilarang untuk mereproduksi dokumen ini tanpa diketahui oleh Program Studi S1
+
+Informatika, Universitas Telkom
+Skenario Eksepsional                       pencarian:
+(Alternative flow)                                  a. Lokasi (misalnya:
+
+                                           Gedung B, Lantai 3).
+                                                    b. Kapasitas
+
+                                           (misalnya: minimum 10
+                                           orang).
+
+                                                    c. Fasilitas
+                                           (misalnya: Proyektor,
+                                           Papan Tulis).
+                                           3. Pengguna menekan
+                                           tombol "Cari".
+
+                                                                               4. Sistem melakukan filter
+                                                                               data ruangan berdasarkan
+                                                                               kriteria yang dimasukkan.
+                                                                               5. Sistem menampilkan
+                                                                               hasil pencarian ruangan
+                                                                               yang cocok dalam bentuk
+                                                                               daftar.
+                                           Tidak Ada Hasil Ditemukan (Alternatif Langkah 5):
+
+                                           User                   Sistem
+
+                                                                  5a. Jika tidak ada ruangan
+
+                                                                  yang cocok dengan kriteria,
+
+                                                                  Sistem menampilkan pesan:
+
+                                                                  "Pencarian tidak
+
+                                                                  menemukan hasil. Mohon
+
+                                                                  ubah kriteria."
+
+                                                                  5b. Pengguna memodifikasi
+
+                                                                  kriteria pencarian dan
+
+                                                                  kembali ke Langkah 3.
+
+3.2.1.2 Usecase Scenario Melihat Status Ketersediaan Ruangan (FR-U02)
+
+Nama Usecase                               Melihat Status Ketersediaan Ruangan
+
+Deskripsi                                  Memungkinkan Pengguna melihat status ketersediaan
+
+                                           ruangan (Available / Occupied) yang diperbarui secara
+
+                                           langsung (real-time).
+
+Pre-Kondisi                                1. Pengguna sedang melihat daftar ruangan (hasil
+
+Prodi S1 Informatika - Universitas Telkom        SKPL-TEMPAT-IN   Halaman 15 dari 34
+
+Dokumen ini dan informasi yang ada di dalamnya adalah milik Prodi S1 Informatika-Universitas Telkom
+
+dan bersifat rahasia. Dilarang untuk mereproduksi dokumen ini tanpa diketahui oleh Program Studi S1
+
+Informatika, Universitas Telkom
+                                           pencarian atau daftar semua ruangan).
+
+                                           2. Status ruangan di-update secara otomatis oleh sistem
+
+                                           (misalnya dari Check-in FR-U04, atau Manual FR-U03).
+
+Post-Kondisi                               Status ketersediaan ruangan terbaru ditampilkan dengan
+Skenario Utama
+                                           jelas kepada Pengguna.
+Skenario Eksepsional
+(Alternative flow)                         Pengguna dapat membuat keputusan penggunaan
+
+                                           berdasarkan status real-time yang dilihat.
+
+                                           User                       Sistem
+
+                                           1. Pengguna membuka hasil
+
+                                           pencarian yang
+
+                                           menampilkan Ruangan X.
+
+                                                                      2. Sistem secara otomatis
+
+                                                                      menampilkan status
+
+                                                                      ketersediaan Ruangan X
+
+                                                                      saat ini, misalnya:
+
+                                                                      "Available" (Tersedia).
+
+                                                                      3. Jika ada perubahan status
+
+                                                                      ruangan (misalnya,
+
+                                                                      pengguna lain Check-in),
+
+                                                                      Sistem memperbarui
+
+                                                                      tampilan status Ruangan X
+
+                                                                      secara langsung menjadi
+
+                                                                      "Occupied" (Terisi) tanpa
+
+                                                                      perlu refresh.
+
+                                           4. Pengguna dapat
+                                           membuat keputusan
+                                           penggunaan berdasarkan
+                                           status real-time yang
+                                           dilihat.
+
+                                           Ruangan Sedang Terisi Reservasi (Alternatif Langkah 2):
+
+                                           User                       Sistem
+
+                                                                      2a. Sistem menampilkan
+
+                                                                      status Ruangan X sebagai
+
+                                                                      "Reserved" (Dipesan) dan
+
+                                                                      menyertakan rentang waktu
+
+Prodi S1 Informatika - Universitas Telkom        SKPL-TEMPAT-IN       Halaman 16 dari 34
+
+Dokumen ini dan informasi yang ada di dalamnya adalah milik Prodi S1 Informatika-Universitas Telkom
+
+dan bersifat rahasia. Dilarang untuk mereproduksi dokumen ini tanpa diketahui oleh Program Studi S1
+
+Informatika, Universitas Telkom
+                                                                       reservasi (Misal: 14:00 -
+                                                                       16:00).
+
+                                           2b. Pengguna dapat
+                                           memilih untuk melihat
+                                           ruangan lain atau melihat
+                                           detail reservasi tersebut
+                                           (mengarah ke FR-U06).
+
+3.2.1.3 Usecase Scenario Memperbarui Status Ruangan Secara Manual (FR-U03)
+
+Nama Usecase                               Memperbarui Status Ruangan Secara Manual
+
+Deskripsi                                  Menyediakan antarmuka bagi Pengguna untuk secara
+
+                                           manual memperbarui status ruangan yang mereka
+
+                                           temukan (misalnya, menekan tombol "Saya Masuk" atau
+
+                                           "Saya Keluar"), yang berfungsi sebagai sumber data
+
+                                           crowdsourcing.
+
+Pre-Kondisi                                1. Pengguna sedang berada di Ruangan X.
+
+                                           2. Pengguna sedang melihat detail Ruangan X di aplikasi.
+
+Post-Kondisi                               1. Status Ruangan X diperbarui di sistem menjadi
+
+                                           Occupied atau Available.
+
+                                           2. Waktu pembaruan status dicatat sebagai data
+
+                                           crowdsourcing.
+
+Skenario Utama                             Sistem mencatat waktu input dan memperbarui status
+
+                                           Ruangan X menjadi "Available".
+
+                                           User                        Sistem
+
+                                           1. Pengguna memasuki
+
+                                           Ruangan X.
+
+                                           2. Pengguna memilih
+
+                                           Ruangan X di aplikasi.
+
+                                           3. Pengguna melihat tombol
+
+                                           "Saya Masuk" atau
+
+                                           "Confirm Occupied".
+
+                                           4. Pengguna menekan
+
+                                           tombol tersebut.
+
+                                                                       5. Sistem mencatat waktu
+                                                                       input dan memperbarui
+                                                                       status Ruangan X menjadi
+
+Prodi S1 Informatika - Universitas Telkom        SKPL-TEMPAT-IN        Halaman 17 dari 34
+
+Dokumen ini dan informasi yang ada di dalamnya adalah milik Prodi S1 Informatika-Universitas Telkom
+
+dan bersifat rahasia. Dilarang untuk mereproduksi dokumen ini tanpa diketahui oleh Program Studi S1
+
+Informatika, Universitas Telkom
+Skenario Eksepsional                                                           "Occupied (Manual)".
+(Alternative flow)                                                             6. Setelah selesai, Pengguna
+                                                                               kembali ke detail Ruangan
+                                                                               X.
+                                           7. Pengguna menekan
+                                           tombol "Saya Keluar" atau
+                                           "Confirm Available".
+                                                                               8. Sistem mencatat waktu
+                                                                               input dan memperbarui
+                                                                               status Ruangan X menjadi
+                                                                               "Available".
+                                           Status Sudah Terisi (Alternatif Langkah 3):
+
+                                           User                   Sistem
+                                                                  3a. Jika status ruangan
+                                           3b. Pengguna menekan   sudah Occupied (oleh input
+                                           tombol "Confirm        pengguna lain atau check-in
+                                           Occupied" untuk        otomatis), tombol yang
+                                           memvalidasi bahwa      ditampilkan adalah
+                                           ruangan masih terisi.  "Confirm Occupied".
+
+                                                                  3c. Sistem mencatat
+                                                                  validasi dan memperbarui
+                                                                  timestamp keaktifan status
+                                                                  Occupied tersebut.
+
+3.2.1.4 Usecase Scenario Melakukan Check-in/out Ruangan (FR-U04)
+
+Nama Usecase                               Melakukan Check-in/out Ruangan
+
+Deskripsi                                  Skenario ini mendeskripsikan proses User melakukan
+
+                                           check-in ke ruangan, di mana sistem akan mencatat waktu
+
+                                           dan secara otomatis memberikan peringatan sebelum
+
+                                           waktu check-out yang diasumsikan habis.
+
+Pre-Kondisi                                1. User telah login ke dalam sistem.
+
+                                           2. User berada secara fisik di depan atau di dalam ruangan
+
+Prodi S1 Informatika - Universitas Telkom  SKPL-TEMPAT-IN         Halaman 18 dari 34
+
+Dokumen ini dan informasi yang ada di dalamnya adalah milik Prodi S1 Informatika-Universitas Telkom
+
+dan bersifat rahasia. Dilarang untuk mereproduksi dokumen ini tanpa diketahui oleh Program Studi S1
+
+Informatika, Universitas Telkom
+                                           yang akan digunakan.
+
+                                           3. User telah memiliki reservasi untuk ruangan tersebut
+
+                                           atau ruangan berstatus "Tersedia" untuk walk-in.
+
+Post-Kondisi                               1. Waktu check-in User berhasil dicatat oleh sistem.
+Skenario Utama
+                                           2. Status ruangan diperbarui menjadi "Digunakan".
+
+                                           3. Sistem berhasil menjadwalkan peringatan otomatis
+
+                                           sebelum waktu check-out.
+
+                                           4. (Setelah Normal Flow Selesai) Waktu check-out
+
+                                           tercatat dan status ruangan kembali "Tersedia".
+
+                                           Sistem mencatat waktu check-out dan memperbarui status
+
+                                           ruangan menjadi "Tersedia".
+
+                                           User                         Sistem
+
+                                           1. User membuka aplikasi
+
+                                           dan memilih menu
+
+                                           "Check-in"
+
+                                                                        2. Sistem mengkonfirmasi
+
+                                                                        ruangan dan mencatat
+
+                                                                        waktu check-in
+
+                                                                        3. Sistem menetapkan
+
+                                                                        waktu check-out yang
+
+                                                                        diasumsikan
+
+                                                                        4. Sistem memperbarui
+
+                                                                        status ruangan menjadi
+
+                                                                        "Digunakan".
+
+                                                                        5. Sistem menjadwalkan
+
+                                                                        peringatan otomatis (misal:
+
+                                                                        10 menit sebelum
+
+                                                                        check-out).
+
+                                                                        6. Sistem mengirimkan
+
+                                                                        notifikasi peringatan ke
+
+                                                                        perangkat User.
+
+                                                                        7. User menerima
+
+                                                                        peringatan dan bersiap-siap.
+
+                                           8. Pada waktu "Check-out",
+
+                                           User memilih opsi
+
+                                           "Check-out" pada aplikasi.
+
+                                                                        9. Sistem mencatat waktu
+
+Prodi S1 Informatika - Universitas Telkom        SKPL-TEMPAT-IN         Halaman 19 dari 34
+
+Dokumen ini dan informasi yang ada di dalamnya adalah milik Prodi S1 Informatika-Universitas Telkom
+
+dan bersifat rahasia. Dilarang untuk mereproduksi dokumen ini tanpa diketahui oleh Program Studi S1
+
+Informatika, Universitas Telkom
+                                                                      check-out dan memperbarui
+
+                                                                      status ruangan menjadi
+
+                                                                      "Tersedia".
+
+Skenario Eksepsional                       6a. User melakukan check-out lebih awal (sebelum
+(Alternative flow)
+                                           peringatan)
+
+                                           8a. User tidak melakukan check-out setelah waktu asumsi
+
+                                           habis:
+
+                                           User                       Sistem
+
+                                           6a. User melakukan
+
+                                           check-out lebih awal
+
+                                           (sebelum peringatan):
+
+                                           1. User memilih
+
+                                           "Check-out" (misal: pukul
+
+                                           10:30).
+
+                                                                      2. Sistem mencatat waktu
+
+                                                                      check-out.
+
+                                                                      3. Sistem memperbarui
+
+                                                                      status ruangan menjadi
+
+                                                                      "Tersedia".
+
+                                                                      4. Sistem membatalkan
+
+                                                                      peringatan otomatis yang
+
+                                                                      terjadwal (untuk 10:50).
+
+                                           8a. User tidak melakukan
+
+                                           check-out setelah waktu
+
+                                           asumsi habis:
+
+                                                                      1. Waktu check-out (11:00)
+
+                                                                      terlewati.
+
+                                                                      2. Sistem (sesuai aturan
+
+                                                                      bisnis) secara otomatis
+
+                                                                      melakukan check-out pada
+
+                                                                      User.
+
+                                                                      3. Sistem memperbarui
+
+                                                                      status ruangan menjadi
+
+                                                                      "Tersedia".
+
+                                                                      4. (Opsional) Sistem
+
+                                                                      mengirim notifikasi bahwa
+
+                                                                      User telah di-check-out
+
+Prodi S1 Informatika - Universitas Telkom          SKPL-TEMPAT-IN     Halaman 20 dari 34
+
+Dokumen ini dan informasi yang ada di dalamnya adalah milik Prodi S1 Informatika-Universitas Telkom
+
+dan bersifat rahasia. Dilarang untuk mereproduksi dokumen ini tanpa diketahui oleh Program Studi S1
+
+Informatika, Universitas Telkom
+                                                                          otomatis.
+
+3.2.1.5 Usecase Scenario Melaporkan Ketidaksesuaian Status Ruangan (FR-U05)
+
+Nama Usecase                               Melaporkan Ketidaksesuaian Status Ruangan
+
+Deskripsi                                  Skenario ini memungkinkan User untuk mengirimkan
+
+                                           laporan kepada Admin jika status ruangan yang
+
+                                           ditampilkan di aplikasi (real-time) tidak cocok dengan
+
+                                           kondisi fisik di lapangan.
+
+Pre-Kondisi                                1. User telah login ke dalam sistem.
+
+                                           2. User sedang melihat halaman "Melihat Status Ruangan"
+
+                                           atau detail ruangan tertentu.
+
+Post-Kondisi                               1. Laporan ketidaksesuaian berhasil dikirim dan dicatat
+
+                                           oleh sistem.
+
+                                           2. Admin menerima notifikasi atau data laporan tersebut
+
+                                           untuk divalidasi.
+
+Skenario Utama                             Sistem menampilkan pesan konfirmasi kepada User:
+
+                                           "Laporan berhasil dikirim."
+
+                                           User                           Sistem
+
+                                           1. User melihat status
+
+                                           ruangan di aplikasi (misal:
+
+                                           "Tersedia").
+
+                                           2. User mengecek kondisi
+
+                                           fisik ruangan dan
+
+                                           menemukan statusnya tidak
+
+                                           sesuai (misal: ternyata
+
+                                           sedang ada rapat).
+
+                                           3. User menekan tombol
+
+                                           "Laporkan Ketidaksesuaian
+
+                                           Status Ruangan".
+
+                                                                          4. Sistem menampilkan
+
+                                                                          formulir pelaporan singkat.
+
+                                           5. User memilih jenis
+
+                                           masalah (misal: "Status
+
+                                           tidak sesuai") dan mungkin
+
+                                           menambahkan catatan
+
+                                           singkat.
+
+                                           6. User menekan tombol
+
+Prodi S1 Informatika - Universitas Telkom        SKPL-TEMPAT-IN           Halaman 21 dari 34
+
+Dokumen ini dan informasi yang ada di dalamnya adalah milik Prodi S1 Informatika-Universitas Telkom
+
+dan bersifat rahasia. Dilarang untuk mereproduksi dokumen ini tanpa diketahui oleh Program Studi S1
+
+Informatika, Universitas Telkom
+Skenario Eksepsional                       "Kirim Laporan".
+(Alternative flow)                         7. Sistem menyimpan
+                                           laporan dan meneruskannya
+                                           ke antarmuka Admin.
+                                           8. Sistem menampilkan
+                                           pesan konfirmasi kepada
+                                           User: "Laporan berhasil
+                                           dikirim."
+                                           6a. User membatalkan pelaporan:
+
+                                           User                      Sistem
+                                           1. User membuka formulir
+                                           pelaporan (langkah 4).    3. Sistem menutup formulir
+                                           2. User memutuskan untuk  pelaporan dan kembali ke
+                                           tidak melanjutkan dan     halaman sebelumnya. Tidak
+                                           menekan tombol "Batal"    ada laporan yang terkirim.
+                                           atau "Kembali".
+
+3.2.1.6 Usecase Scenario Melihat Status Ruangan (Integrasi Kalender) (FR-U06)
+
+Nama Usecase                               Melihat Status Ruangan (Integrasi Kalender)
+
+Deskripsi                                  Skenario ini menjelaskan bagaimana sistem menampilkan
+
+                                           status ketersediaan ruangan dengan memperhitungkan
+
+                                           data reservasi yang berasal dari kalender digital organisasi
+
+                                           yang terintegrasi.
+
+Pre-Kondisi                                1. User telah login ke dalam sistem.
+
+                                           2. Sistem telah berhasil terkonfigurasi untuk terhubung
+
+                                           dengan API kalender digital organisasi (jika ada).
+
+Post-Kondisi                               1. User dapat melihat status ketersediaan ruangan yang
+
+                                           akurat, yang merupakan gabungan dari reservasi aplikasi
+
+                                           dan reservasi kalender organisasi.
+
+Skenario Utama                             Sistem menampilkan status final ketersediaan ruangan
+
+                                           (misal: "Tersedia", "Dipesan", "Digunakan") kepada User,
+
+                                           di mana status "Dipesan" sudah termasuk reservasi dari
+
+                                           kalender organisasi
+
+Prodi S1 Informatika - Universitas Telkom  SKPL-TEMPAT-IN            Halaman 22 dari 34
+
+Dokumen ini dan informasi yang ada di dalamnya adalah milik Prodi S1 Informatika-Universitas Telkom
+
+dan bersifat rahasia. Dilarang untuk mereproduksi dokumen ini tanpa diketahui oleh Program Studi S1
+
+Informatika, Universitas Telkom
+                                           User                      Sistem
+
+                                           1. User membuka menu
+
+                                           "Melihat Status Ruangan"
+
+                                           atau "Mencari Ruangan".
+
+                                                                     2. Sistem mengirim
+
+                                                                     permintaan untuk
+
+                                                                     mengambil data
+
+                                                                     ketersediaan ruangan.
+
+                                                                     3. Server aplikasi
+
+                                                                     mengambil data reservasi
+
+                                                                     dari database internal
+
+                                                                     (aplikasi "Tempatin").
+
+                                                                     4. Server aplikasi juga
+
+                                                                     melakukan panggilan API
+
+                                                                     ke kalender digital
+
+                                                                     organisasi untuk
+
+                                                                     mengambil data reservasi
+
+                                                                     dari sana.
+
+                                                                     5. Sistem menggabungkan
+
+                                                                     (merge) kedua sumber data
+
+                                                                     reservasi tersebut.
+
+                                                                     6. Sistem menampilkan
+
+                                                                     status final ketersediaan
+
+                                                                     ruangan (misal: "Tersedia",
+
+                                                                     "Dipesan", "Digunakan")
+
+                                                                     kepada User, di mana status
+
+                                                                     "Dipesan" sudah termasuk
+
+                                                                     reservasi dari kalender
+
+                                                                     organisasi.
+
+Skenario Eksepsional                       4a. Gagal terhubung ke API Kalender Organisasi:
+(Alternative flow)
+                                           4b. Kalender Organisasi tidak ada:
+
+                                           User                      Sistem
+
+                                                                     4a. Gagal terhubung ke API
+
+                                                                     Kalender Organisasi:
+
+                                                                     1. Sistem gagal mengambil
+
+                                                                     data dari API kalender
+
+                                                                     organisasi (karena error,
+
+Prodi S1 Informatika - Universitas Telkom        SKPL-TEMPAT-IN      Halaman 23 dari 34
+
+Dokumen ini dan informasi yang ada di dalamnya adalah milik Prodi S1 Informatika-Universitas Telkom
+
+dan bersifat rahasia. Dilarang untuk mereproduksi dokumen ini tanpa diketahui oleh Program Studi S1
+
+Informatika, Universitas Telkom
+                                                                timeout, atau tidak ada
+                                                                koneksi).
+                                                                2. Sistem melanjutkan
+                                                                proses hanya dengan
+                                                                menggunakan data
+                                                                reservasi dari database
+                                                                internal (langkah 3).
+                                                                3. Sistem menampilkan
+                                                                status ruangan hanya
+                                                                berdasarkan data internal.
+                                                                4. (Opsional) Sistem
+                                                                menampilkan peringatan
+                                                                kecil: "Data kalender
+                                                                organisasi tidak dapat
+                                                                dimuat."
+                                                                4b. Kalender Organisasi
+                                                                tidak ada
+                                                                1. Sistem mendeteksi
+                                                                bahwa tidak ada kalender
+                                                                organisasi yang
+                                                                dikonfigurasi.
+
+                                                                2. Skenario berlanjut ke
+                                                                langkah 5, namun hanya
+                                                                memproses data dari
+                                                                langkah 3 (database
+                                                                internal).
+                                                                3. Alur berjalan normal
+                                                                tanpa data eksternal.
+
+3.2.1.7 Usecase Scenario Mengelola Data Dasar Ruangan (FR-A01)
+
+Nama Usecase                               Mengelola Data Dasar Ruangan
+
+Deskripsi                                  Memungkinkan admin menambah, mengedit, dan
+
+                                           menghapus data dasar setiap ruangan seperti nomor
+
+                                           ruangan, lokasi gedung, kapasitas maksimum, dan fasilitas
+
+                                           permanen.
+
+Pre-Kondisi                                1. Admin telah login ke dalam sistem dengan hak akses
+
+                                           administrator.
+
+Prodi S1 Informatika - Universitas Telkom  SKPL-TEMPAT-IN       Halaman 24 dari 34
+
+Dokumen ini dan informasi yang ada di dalamnya adalah milik Prodi S1 Informatika-Universitas Telkom
+
+dan bersifat rahasia. Dilarang untuk mereproduksi dokumen ini tanpa diketahui oleh Program Studi S1
+
+Informatika, Universitas Telkom
+                                           2. Sistem manajemen data ruangan tersedia dan dapat
+
+                                           diakses.
+
+Post-Kondisi                               Data ruangan berhasil ditambahkan, diperbarui, atau
+Skenario Utama
+                                           dihapus dari database sistem, dan perubahan tersebut
+Skenario Eksepsional
+(Alternative flow)                         langsung tercermin dalam aplikasi.
+
+                                           Sistem memvalidasi dan menyimpan data ke database.
+
+                                           Admin                     Sistem
+
+                                           1. Admin mengakses menu
+
+                                           "Manajemen Data
+
+                                           Ruangan".
+
+                                           2. Admin memilih salah
+
+                                           satu opsi: "Tambah
+
+                                           Ruangan Baru", "Edit
+
+                                           Ruangan", atau "Hapus
+
+                                           Ruangan".
+
+                                                                     3. Untuk Tambah/Edit:
+
+                                                                     Sistem menampilkan form
+
+                                                                     input data ruangan.
+
+                                           4. Admin mengisi atau
+
+                                           mengubah informasi
+
+                                           ruangan (nomor ruangan,
+
+                                           lokasi gedung, kapasitas
+
+                                           maksimum, fasilitas
+
+                                           permanen).
+
+                                           5. Admin menekan tombol
+
+                                           "Simpan" atau "Update".
+
+                                                                     6. Sistem memvalidasi dan
+
+                                                                     menyimpan data ke
+
+                                                                     database.
+
+                                                                     7. Sistem menampilkan
+
+                                                                     notifikasi keberhasilan
+
+                                                                     operasi.
+
+                                           A. Validasi Data Gagal (Alternatif Langkah 6)
+
+                                           B. Konfirmasi Hapus Data (Alternatif untuk opsi Hapus)
+
+                                           Admin                     Sistem
+
+                                                                     A. Validasi Data Gagal
+
+                                                                     (Alternatif Langkah 6):
+
+Prodi S1 Informatika - Universitas Telkom  SKPL-TEMPAT-IN            Halaman 25 dari 34
+
+Dokumen ini dan informasi yang ada di dalamnya adalah milik Prodi S1 Informatika-Universitas Telkom
+
+dan bersifat rahasia. Dilarang untuk mereproduksi dokumen ini tanpa diketahui oleh Program Studi S1
+
+Informatika, Universitas Telkom
+                                                                     6a. Sistem mendeteksi data
+                                                                     tidak valid atau tidak
+                                                                     lengkap.
+                                                                     6b. Sistem menampilkan
+                                                                     pesan error dan meminta
+                                                                     admin memperbaiki data.
+                                                                     6c. Admin memperbaiki
+                                                                     data dan kembali ke
+                                                                     Langkah 5.
+                                                                     B. Konfirmasi Hapus Data
+                                                                     (Alternatif untuk opsi
+                                                                     Hapus):
+                                                                     1. Sistem menampilkan
+                                                                     dialog konfirmasi sebelum
+                                                                     menghapus data. Jika
+                                                                     Admin membatalkan,
+                                                                     sistem kembali ke daftar
+                                                                     ruangan.
+
+3.2.1.8 Usecase Scenario Memodifikasi Laporan & Validasi Data User (FR-A02)
+
+Nama Usecase                               Memodifikasi Laporan & Validasi Data User
+
+Deskripsi                                  Memungkinkan admin melihat dan memoderasi laporan
+
+                                           ketidaksesuaian atau data crowdsourcing yang
+
+                                           mencurigakan, serta memvalidasi data check-in user.
+
+Pre-Kondisi                                1. Admin telah login ke dalam sistem dengan hak akses
+
+                                           administrator.
+
+                                           2. Terdapat laporan ketidaksesuaian atau data yang perlu
+
+                                           divalidasi.
+
+Post-Kondisi                               1. Laporan ketidaksesuaian telah ditindaklanjuti (disetujui
+
+                                           atau ditolak).
+
+                                           2. Data crowdsourcing yang mencurigakan telah
+
+                                           diverifikasi.
+
+                                           3. Status ruangan yang diperbaiki tercermin dalam sistem.
+
+Skenario Utama                             Sistem memproses tindakan dan memperbarui status
+
+                                           ruangan jika diperlukan.
+
+                                           Admin                     Sistem
+
+                                           1. Admin mengakses menu
+
+Prodi S1 Informatika - Universitas Telkom  SKPL-TEMPAT-IN            Halaman 26 dari 34
+
+Dokumen ini dan informasi yang ada di dalamnya adalah milik Prodi S1 Informatika-Universitas Telkom
+
+dan bersifat rahasia. Dilarang untuk mereproduksi dokumen ini tanpa diketahui oleh Program Studi S1
+
+Informatika, Universitas Telkom
+                                           "Moderasi & Validasi".
+
+                                                                     2. Sistem menampilkan
+
+                                                                     daftar laporan
+
+                                                                     ketidaksesuaian dan data
+
+                                                                     crowdsourcing yang perlu
+
+                                                                     ditinjau.
+
+                                           3. Admin memilih salah
+
+                                           satu item untuk ditinjau
+
+                                                                     4. Sistem menampilkan
+
+                                                                     detail laporan/data
+
+                                                                     termasuk informasi user,
+
+                                                                     ruangan, waktu, dan
+
+                                                                     deskripsi masalah.
+
+                                           5. Admin meninjau
+
+                                           informasi dan memutuskan
+
+                                           tindakan (Setujui dan
+
+                                           Tolak).
+
+                                           6. Admin menekan tombol
+
+                                           tindakan yang sesuai.
+
+                                                                     7. Sistem memproses
+
+                                                                     tindakan dan memperbarui
+
+                                                                     status ruangan jika
+
+                                                                     diperlukan.
+
+                                                                     8. Sistem mengirim
+
+                                                                     notifikasi kepada user
+
+                                                                     terkait dan menampilkan
+
+                                                                     konfirmasi keberhasilan.
+
+Skenario Eksepsional                       A. Tidak Ada Data yang Perlu Ditinjau (Alternatif
+(Alternative flow)
+                                           Langkah 2):
+
+                                           Admin                     Sistem
+
+                                                                     2a. Sistem menampilkan
+
+                                                                     pesan: "Tidak ada laporan
+
+                                                                     atau data yang perlu
+
+                                                                     divalidasi saat ini".
+
+                                           2b. Admin dapat kembali
+
+                                           ke menu utama.
+
+Prodi S1 Informatika - Universitas Telkom  SKPL-TEMPAT-IN            Halaman 27 dari 34
+
+Dokumen ini dan informasi yang ada di dalamnya adalah milik Prodi S1 Informatika-Universitas Telkom
+
+dan bersifat rahasia. Dilarang untuk mereproduksi dokumen ini tanpa diketahui oleh Program Studi S1
+
+Informatika, Universitas Telkom
+3.2.1.9 Usecase Scenario Mengelola akun (User) (FR-A03)
+
+Nama Usecase                               Mengelola Akun User
+
+Deskripsi                                  Memungkinkan admin untuk mengubah, menonaktifkan,
+
+                                           atau menghapus akun pengguna agar data pengguna
+
+                                           dalam sistem selalu terbarui dan valid.
+
+Pre-Kondisi                                1. Admin telah login ke sistem dengan hak akses
+
+                                           administrator.
+
+                                           2. Sistem memiliki daftar akun pengguna yang tersimpan
+
+                                           di database.
+
+Post-Kondisi                               Akun pengguna berhasil ditambahkan, diperbarui, atau
+
+                                           dihapus dan perubahan data akan tercatat dan tersimpan di
+
+                                           database.
+
+Skenario Utama                             Akun pengguna berhasil ditambahkan, diperbarui, atau
+
+                                           dihapus dan perubahan data akan tercatat dan tersimpan di
+
+                                           database.
+
+                                           Admin                      Sistem
+
+                                           1. Admin login ke sistem.
+
+                                           2. Admin mengakses menu
+
+                                           "Kelola Akun".
+
+                                                                      3. Sistem menampilkan
+
+                                                                      daftar akun pengguna.
+
+                                           4. Admin memilih aksi:
+
+                                           Tambah, Ubah,
+
+                                           Nonaktifkan, atau Hapus
+
+                                           Akun.
+
+                                           5. Untuk Tambah Akun,
+
+                                           admin mengisi form data
+
+                                           pengguna (nama, email,
+
+                                           peran, password).
+
+                                           6. Untuk ubah akun admin
+
+                                           memperbarui informasi
+
+                                           pengguna.
+
+                                           7. Untuk menonaktifkan
+
+                                           dan menghapus akun admin
+
+                                           memilih akun yang akan
+
+                                           dihapus.
+
+                                                                      8. Sistem memvalidasi
+
+Prodi S1 Informatika - Universitas Telkom         SKPL-TEMPAT-IN      Halaman 28 dari 34
+
+Dokumen ini dan informasi yang ada di dalamnya adalah milik Prodi S1 Informatika-Universitas Telkom
+
+dan bersifat rahasia. Dilarang untuk mereproduksi dokumen ini tanpa diketahui oleh Program Studi S1
+
+Informatika, Universitas Telkom
+                                                                      input dan menyimpan
+
+                                                                      perubahan ke database.
+
+                                                                      9. Sistem menampilkan
+
+                                                                      pesan keberhasilan.
+
+          Skenario Eksepsional             A. Tidak Ada Data yang Perlu Ditinjau (Alternatif
+          (Alternative flow)
+                                           Langkah 2):
+
+                                           B. Konfirmasi Penghapusan Data (Alternatif Langkah 6)
+
+                                           Admin                      Sistem
+
+                                                                      A. Tidak Ada Data yang
+
+                                                                      Perlu Ditinjau (Alternatif
+
+                                                                      Langkah 2):
+
+                                                                      2a. Sistem menampilkan
+
+                                                                      pesan: "Tidak ada laporan
+
+                                                                      atau data yang perlu
+
+                                                                      divalidasi saat ini".
+
+                                                                      2.b Admin dapat kembali
+
+                                                                      ke menu utama.
+
+                                           B. Konfirmasi Penghapusan
+
+                                           Data (Alternatif Langkah
+
+                                           6):
+
+                                           6a. Jika Admin memilih
+
+                                           menghapus data
+
+                                           mencurigakan, sistem
+
+                                           menampilkan dialog
+
+                                           konfirmasi.
+
+                                           6b. Admin mengonfirmasi
+
+                                           atau membatalkan
+
+                                           penghapusan.
+
+                                                                      6c. Jika dikonfirmasi,
+
+                                                                      sistem menghapus data dan
+
+                                                                      mencatat tindakan tersebut.
+
+3.2.1.10  Usecase Scenario Melihat Laporan Pemanfaatan Ruangan (FR-A04)
+
+          Nama Usecase                     Melihat Laporan Pemanfaatan Ruangan
+
+          Deskripsi                        Memungkinkan admin melihat laporan pemanfaatan
+
+                                           ruangan seperti jumlah pemakaian, waktu penggunaan,
+
+                                           dan digunakan untuk apa
+
+Prodi S1 Informatika - Universitas Telkom       SKPL-TEMPAT-IN        Halaman 29 dari 34
+
+Dokumen ini dan informasi yang ada di dalamnya adalah milik Prodi S1 Informatika-Universitas Telkom
+
+dan bersifat rahasia. Dilarang untuk mereproduksi dokumen ini tanpa diketahui oleh Program Studi S1
+
+Informatika, Universitas Telkom
+Pre-Kondisi                                1. Admin telah login ke sistem dengan hak akses
+Post-Kondisi
+Skenario Utama                             administrator.
+
+Skenario Eksepsional                       2. Data pemakaian ruangan telah tersimpan di database.
+(Alternative flow)
+                                           1. Laporan pemanfaatan ruangan berhasil ditampilkan
+
+                                           sesuai filter yang dipilih dan admin dapat mengekspor
+
+                                           laporan dalam format Excel.
+
+                                           Sistem menghasilkan file laporan sesuai format dan
+
+                                           menampilkan pesan "Laporan berhasil diekspor."
+
+                                           Admin                        Sistem
+
+                                           1. Admin login ke sistem.
+
+                                           2. Admin mengakses menu
+
+                                           "Laporan Pemanfaatan
+
+                                           Ruangan".
+
+                                                                        3. Sistem menampilkan
+
+                                                                        form filter laporan seperti
+
+                                                                        tanggal dan ruangan.
+
+                                           4. Admin menekan tombol
+
+                                           Tampilkan Laporan.
+
+                                                                        5. Sistem mengambil data
+
+                                                                        dari database dan
+
+                                                                        menampilkan laporan
+
+                                                                        dalam bentuk tabel
+
+                                                                        pemakaian ruangan.
+
+                                           6. Admin dapat menekan
+
+                                           tombol Ekspor ke Excel.
+
+                                                                        7. Sistem menghasilkan file
+
+                                                                        laporan sesuai format dan
+
+                                                                        menampilkan pesan
+
+                                                                        "Laporan berhasil
+
+                                                                        diekspor."
+
+                                           A. Tidak Ada Hasil Ditemukan (Alternatif Langkah 5):
+
+                                           Admin                        Sistem
+                                                                        5a. Jika tidak ada data
+                                                                        ruangan yang dicari, sistem
+                                                                        menampilkan pesan
+                                                                        "Pencarian tidak
+
+Prodi S1 Informatika - Universitas Telkom  SKPL-TEMPAT-IN               Halaman 30 dari 34
+
+Dokumen ini dan informasi yang ada di dalamnya adalah milik Prodi S1 Informatika-Universitas Telkom
+
+dan bersifat rahasia. Dilarang untuk mereproduksi dokumen ini tanpa diketahui oleh Program Studi S1
+
+Informatika, Universitas Telkom
+                                                           menemukan hasil."
+
+3.2.2 Class Diagram:
+
+Prodi S1 Informatika - Universitas Telkom  SKPL-TEMPAT-IN  Halaman 31 dari 34
+
+Dokumen ini dan informasi yang ada di dalamnya adalah milik Prodi S1 Informatika-Universitas Telkom
+
+dan bersifat rahasia. Dilarang untuk mereproduksi dokumen ini tanpa diketahui oleh Program Studi S1
+
+Informatika, Universitas Telkom
+4. Kebutuhan Lain - Lain
+
+4.1 Antarmuka Pengguna
+
+Kebutuhan yang terkait dengan kebutuhan UI/UX berdasarkan peran pengguna :
+
+    1. Prioritas Pengalaman Penggunaan : Desain antarmuka yang responsif dan berorientasi
+         pada kecepatan. Pemuatan data status ketersediaan ruangan terjadi secara instan,
+         yakni kurang dari satu detik untuk memastikan informasi yang disajikan selalu aktual.
+
+    2. Aksesibilitas Aksi Utama: Fungsi krusial seperti pembaruan status ruangan (check-in/out
+         secara crowdsourcing) harus dieksekusi melalui tombol tunggal yang mencolok dan
+         intuitif (one-tap mechanism) agar proses input data oleh pengguna secepat mungkin.
+
+    3. Pencarian Efisien: Menyediakan alat pencarian ruangan yang kuat dengan opsi
+         pemfilteran multi-dimensi yang mudah digunakan. Mencakup kriteria lokasi fisik, daya
+         tampung, dan spesifikasi peralatan pendukung.
+
+    4. Konsol Administratif: Untuk administrator, tersedia dashboard visualisasi data yang
+         menampilkan matrik pemanfaatan ruangan dalam bentuk grafik analitik, serta antarmuka
+         tabel yang fleksibel untuk memoderasi dan memvalidasi data crowdsourcing serta
+         laporan anomali.
+
+4.2 Antarmuka Perangkat Keras
+
+Kebutuhan yang menjelaskan bagaimana sistem akan berinteraksi dengan perangkat keras :
+
+    1. Dukungan Perangkat Input Cepat: Aplikasi harus terintegrasi dengan kemampuan
+         kamera perangkat seluler untuk memindai Kode QR atau Barcode yang ditempelkan di
+         ruangan. Fitur ini berfungsi sebagai jalur cepat untuk identifikasi ruangan dan memulai
+         sesi penggunaan (check-in).
+
+    2. Mekanisme Peringatan Dini: Sistem harus mampu memanfaatkan kapabilitas perangkat
+         keras untuk mengirimkan notifikasi push ke perangkat pengguna guna memberikan
+         peringatan otomatis mengenai potensi waktu keluar ruangan yang diasumsikan.
+
+    3. Infrastruktur Server Latensi Rendah: Komponen server dan database harus didukung
+         oleh spesifikasi jaringan yang menjamin latensi sangat rendah untuk menunjang
+         transmisi pembaruan status ruangan yang bersifat real-time dan konsisten di seluruh
+         klien.
+
+4.3 Antarmuka Perangkat Lunak
+
+Kebutuhan yang menjelaskan bagaimana sistem akan berinteraksi dengan sistem lainnya :
+
+    1. Konektivitas Kalender Digital: Sistem diwajibkan untuk menjalin koneksi aman (melalui
+         protokol otorisasi seperti OAuth 2.0) dengan platform kalender digital eksternal (layanan
+         Google Calendar). Tujuannya adalah membaca dan mengimpor data reservasi terjadwal
+         sebagai record aktivitas resmi di sistem aplikasi.
+
+Prodi S1 Informatika - Universitas Telkom  SKPL-TEMPAT-IN  Halaman 32 dari 34
+
+Dokumen ini dan informasi yang ada di dalamnya adalah milik Prodi S1 Informatika-Universitas Telkom
+
+dan bersifat rahasia. Dilarang untuk mereproduksi dokumen ini tanpa diketahui oleh Program Studi S1
+
+Informatika, Universitas Telkom
+4.4 Antarmuka Komunikasi
+
+Kebutuhan mengenai protokol komunikasi, keamanan, dan mekanisme sinkronisasi :
+
+    1. Protokol Komunikasi Data Cepat: Untuk menjaga konsistensi dan real-time update
+         status ruangan, sistem harus mengadopsi protokol komunikasi dua arah yang efisien
+         seperti WebSockets atau memanfaatkan fitur Server Push pada HTTP/2.
+
+    2. Enkripsi Keamanan End-to-End: Semua transmisi data, khususnya yang melibatkan
+         otentikasi pengguna dan pembaruan status crowdsourcing, wajib dienkripsi
+         menggunakan standar HTTPS/TLS minimal versi 1.2 untuk menjamin kerahasiaan dan
+         integritas data.
+
+    3. Mekanisme Sinkronisasi Prioritas: Harus diterapkan mekanisme yang cerdas untuk
+         menangani konflik pembaruan data (misalnya, jika dua pengguna memperbarui status
+         bersamaan). Sistem harus menggunakan timestamp akurat dan memberikan prioritas
+         lebih tinggi pada update yang berasal dari Administrator untuk menjaga keabsahan data
+         master.
+
+4.5 Fitur sistem cerdas
+
+Kebutuhan yang berkaitan dengan pemanfaatan fitur-fitur untuk menjadikan aplikasi sebagai
+sistem yang adaptif dan prediktif :
+
+    1. Analisis Prediktif Pemanfaatan: Sistem harus menggunakan teknik analitik data untuk
+         mengolah record aktivitas historis. Hasilnya, mampu memprediksi probabilitas
+         ketersediaan atau keterisian ruangan pada periode waktu tertentu di masa depan,
+         memberikan informasi yang lebih dari sekadar status saat ini.
+
+    2. Pendugaan Anomali Aktivitas: Mengembangkan logika bisnis atau algoritma sederhana
+         untuk secara otomatis mengidentifikasi dan menandai record aktivitas yang dianggap
+         mencurigakan (misalnya, durasi check-in yang sangat tidak wajar). Laporan yang
+         ditandai ini kemudian akan di-flag untuk ditinjau lebih lanjut oleh Administrator.
+
+    3. Rekomendasi Ruangan Cerdas: Berdasarkan riwayat penggunaan dan preferensi
+         pencarian pengguna, sistem harus mampu merekomendasikan ruangan alternatif yang
+         tersedia dan paling sesuai dengan kebutuhan pengguna saat itu.
+
+Prodi S1 Informatika - Universitas Telkom  SKPL-TEMPAT-IN  Halaman 33 dari 34
+
+Dokumen ini dan informasi yang ada di dalamnya adalah milik Prodi S1 Informatika-Universitas Telkom
+
+dan bersifat rahasia. Dilarang untuk mereproduksi dokumen ini tanpa diketahui oleh Program Studi S1
+
+Informatika, Universitas Telkom
+Lampiran A: Daftar Kata-Kata Asing
+
+<Tentukan semua requirements yang diperlukan untuk menafsirkan SKPL ini dengan benar,
+termasuk akronim dan singkatan. Anda mungkin ingin membuat daftar yang terpisah yang
+mencakup beberapa proyek atau seluruh organisasi, dan hanya mencakup istilah khusus untuk
+satu proyek di setiap SKPL.>
+
+Lampiran B: Analysis Models
+
+<Opsional. Masukkan model analisis yang berhubungan, seperti, state-transition diagrams,
+flow-map, atau entity-relationship diagrams (ERD).
+Catatan : Flow-map dan ERD + Skema Relasi BD (untuk aplikasi SI) dan Flow chart (untuk
+aplikasi non SI, misal game
+>
+
+Prodi S1 Informatika - Universitas Telkom  SKPL-TEMPAT-IN  Halaman 34 dari 34
+
+Dokumen ini dan informasi yang ada di dalamnya adalah milik Prodi S1 Informatika-Universitas Telkom
+
+dan bersifat rahasia. Dilarang untuk mereproduksi dokumen ini tanpa diketahui oleh Program Studi S1
+
+Informatika, Universitas Telkom
+

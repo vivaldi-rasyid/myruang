@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- INTERNET diperlukan Flutter tool (hot reload, breakpoint). -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Hanya debug: izinkan HTTP ke backend lokal (http://10.0.2.2:3000). -->
+    <application android:usesCleartextTraffic="true"/>
+</manifest>

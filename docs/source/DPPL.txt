@@ -1,0 +1,1912 @@
+     DESKRIPSI PERANCANGAN PERANGKAT LUNAK
+
+TEMPAT-IN: APLIKASI PANTAU DAN BOOKING RUANGAN
+                                   KOSONG
+
+              untuk:
+Mahasiswa Telkom University
+
+                       Dipersiapkan oleh:
+
+Salman Baihaqi                             103012400008
+Muhammad Vivaldi Rasyid                    103012400249
+Dzikra Langit Nandiasa                     103012430053
+
+     Program Studi Teknologi Informasi
+              Fakultas Informatika
+
+Jl. Telekomunikasi 1, Dayeuhkolot Bandung
+
+                       Nomor Dokumen             Halaman
+                                                      1
+  Prodi S1- Teknologi  DPPL-TEMPAT-IN
+        Informasi                              Tgl: 24-12-2025
+                               <Kelompok 2>
+Universitas Telkom
+
+                       Revisi  <nomor revisi>
+     Revisi        DAFTAR PERUBAHAN
+
+      A                                       Deskripsi
+      B
+      C
+      D
+      E
+       F
+      G
+
+INDEX        -  A           B  C              D          E  F  G
+
+TGL
+
+Ditulis
+ oleh
+
+Diperiksa
+   oleh
+
+Disetujui
+  oleh
+
+Prodi S1 Informatika Tel-U     DPPL-TEMPATIN                Halaman 2 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+         Daftar Halaman Perubahan
+
+Halaman                     Revisi  Halaman  Revisi
+
+Prodi S1 Informatika Tel-U  DPPL-TEMPATIN    Halaman 3 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+                            Daftar Isi
+
+Daftar Isi .................................................................................................................................................................. 3
+Daftar Tabel ............................................................................................................................................................. 6
+Daftar Gambar ......................................................................................................................................................... 7
+1. Pendahuluan......................................................................................................................................................... 7
+
+     1.1 Tujuan Penulisan Dokumen ........................................................................................................................ 8
+     1.2 Lingkup Masalah ........................................................................................................................................ 8
+     1.3 Definisi dan Istilah...................................................................................................................................... 8
+     1.4 Referensi ..................................................................................................................................................... 8
+2 Perancangan Global .............................................................................................................................................. 9
+     2.1 Rencana Lingkungan Implementasi ............................................................................................................ 9
+     2.2 Deskripsi Arsitektur Perangkat Lunak ....................................................................................................... 9
+3 Perancangan Rinci ...............................................................................................................................................10
+     3.1 Realisasi Use Case .................................................................................................................................... 10
+
+          3.1.1 Use Case #1 Mencari Ruangan ....................................................................................................... 10
+                3.1.1.1 Use Case Scenario #1 Mencari Ruangan .............................................................................. 10
+                3.1.1.2 UI Design dan Deskripsi Objek UI #1 Mencari Ruangan ..................................................... 11
+                3.1.1.3 Identifikasi Object dan Tipe Kelas #1 Mencari Ruangan ...................................................... 12
+                3.1.1.4 Sequence Diagram #1 Mencari Ruangan .............................................................................. 13
+
+          3.1.2 Use Case #2 Melihat Status Ketersediaan Ruangan ........................................................................ 13
+                3.1.2.1 Use Case Scenario #2 Melihat Status Ketersediaan Ruangan ............................................... 13
+                3.1.2.2 UI Design dan Deskripsi Objek UI #2 Melihat Status Ketersediaan Ruangan ...................... 14
+                3.1.2.3 Identifikasi Object Baru & Tipe Kelas #2 Melihat Status Ketersediaan Ruangan................. 15
+                3.1.2.4 Sequence Diagram #2 Melihat Status Ketersediaan Ruangan ............................................... 16
+
+          3.1.3 Use Case #3 Memperbarui Status Ruangan Secara Manual............................................................ 16
+                3.1.3.1 Use Case Scenario #3 Memperbarui Status Ruangan Secara Manual ................................... 16
+                3.1.3.2 UI Design dan Deskripsi Objek UI #3 Memperbarui Status Ruangan Secara Manual.......... 17
+                3.1.3.3 Identifikasi Object dan Tipe Kelas #3 Memperbarui Status Ruangan Secara Manual........... 19
+                3.1.3.4 Sequence Diagram #3 Memperbarui Status Ruangan Secara Manual................................... 19
+
+          3.1.4 Use Case #4 Melakukan Check in/out Ruangan ............................................................................. 20
+                3.1.4.1 Use Case Scenario #4 Melakukan Check in/out Ruangan..................................................... 20
+                3.1.4.2 UI Design dan Deskripsi Objek UI #4 Melakukan Check in/out Ruangan ........................... 20
+                3.1.4.3 Identifikasi Object dan Tipe Kelas #4 Melakukan Check in/out Ruangan ............................ 22
+                3.1.4.4 Sequence Diagram #4 Melakukan Check in/out Ruangan .................................................... 22
+
+          3.1.5 Use Case #5 Melaporkan Ketidaksesuaian Status Ruangan ............................................................ 23
+                3.1.5.1 Use Case Scenario #5 Melaporkan Ketidaksesuaian Status Ruangan ................................... 23
+                3.1.5.2 UI Design dan Deskripsi Objek UI #5 Melaporkan Ketidaksesuaian Status Ruangan .......... 23
+                3.1.5.3 Identifikasi Object dan Tipe Kelas #5 Melaporkan Ketidaksesuaian Status Ruangan........... 25
+                3.1.5.4 Sequence Diagram #5 Melaporkan Ketidaksesuaian Status Ruangan................................... 26
+
+          3.1.6 Use Case #6 Melihat Status Ruangan (Integrasi Kalender)............................................................. 26
+                3.1.6.1 Use Case Scenario #6 Melihat Status Ruangan (Integrasi Kalender) .................................... 26
+                3.1.6.2 UI Design dan Deskripsi Objek UI #6 Melihat Status Ruangan (Integrasi Kalender)........... 27
+                3.1.6.3 Identifikasi Object dan Tipe Kelas #6 Melihat Status Ruangan (Integrasi Kalender)............ 28
+                3.1.6.4 Sequence Diagram #6 Melihat Status Ruangan (Integrasi Kalender).................................... 29
+
+          3.1.7 Use Case #7 Mengelola Data Dasar Ruangan ................................................................................. 29
+
+Prodi S1 Informatika Tel-U  DPPL-TEMPATIN  Halaman 4 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+                3.1.7.1 Use Case Scenario #7 Mengelola Data Dasar Ruangan ........................................................ 29
+                3.1.7.2 UI Design dan Deskripsi Objek UI #7 Mengelola Data Dasar Ruangan ............................... 29
+                3.1.7.3 Identifikasi Object dan Tipe Kelas #7 Mengelola Data Dasar Ruangan................................ 33
+                3.1.7.4 Sequence Diagram #7 Mengelola Data Dasar Ruangan........................................................ 34
+          3.1.8 Use Case #8 Verifikasi Laporan Crowdsourcing............................................................................. 35
+                3.1.8.1 Use Case Scenario #8 Verifikasi Laporan Crowdsourcing .................................................... 35
+                3.1.8.2 UI Design dan Deskripsi Objek UI #8 Verifikasi Laporan Crowdsourcing........................... 35
+                3.1.8.3 Identifikasi Object dan Tipe Kelas #8 Verifikasi Laporan Crowdsourcing............................ 39
+                3.1.8.4 Sequence Diagram #8 Verifikasi Laporan Crowdsourcing.................................................... 39
+          3.1.9 Use Case #9 Mengelola akun (User)............................................................................................... 40
+                3.1.9.1 Use Case Scenario #9 Mengelola akun (User) ...................................................................... 40
+                3.1.9.2 UI Design dan Deskripsi Objek UI #9 Mengelola akun (User)............................................. 40
+                3.1.9.3 Identifikasi Object dan Tipe Kelas #9 Mengelola akun (User) ............................................. 43
+                3.1.9.4 Sequence Diagram #9 Mengelola akun (User)...................................................................... 45
+          3.1.10 Use Case #10 Melihat Laporan Pemanfaatan Ruangan................................................................. 46
+                3.1.10.1 Use Case Scenario #10 Melihat Laporan Pemanfaatan Ruangan ........................................ 46
+                3.1.10.2 UI Design dan Deskripsi Objek UI #10 Melihat Laporan Pemanfaatan Ruangan............... 46
+                3.1.10.3 Identifikasi Object dan Tipe Kelas #10 Melihat Laporan Pemanfaatan Ruangan ............... 48
+                3.1.10.4 Sequence Diagram #10 Melihat Laporan Pemanfaatan Ruangan........................................ 48
+     3.2 Diagram Kelas Keseluruhan ..................................................................................................................... 49
+     3.3 Perancangan Detail Kelas ......................................................................................................................... 49
+     3.4 Perancangan Algoritma dan/atau Query.................................................................................................... 50
+          3.4.1 Algoritma Pencarian Ruangan (FR-U01)........................................................................................ 50
+          3.4.2 Algoritma Proses Check-in Ruangan (FR-U04).............................................................................. 51
+          3.4.3 Algoritma Sinkronisasi Integrasi Kalender (FR-U06)..................................................................... 51
+          3.4.4 Algoritma Laporan Pemanfaatan Ruangan (FR-A04) ..................................................................... 51
+4 Matriks Kerunutan (Requirement Traceability Matrix) ....................................................................................... 52
+
+Prodi S1 Informatika Tel-U  DPPL-TEMPATIN  Halaman 5 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+                                        Daftar Tabel
+
+1.1 Tabel Deskripsi Arsitektur Perangkat Lunak
+1.2 Tabel Realisasi Use Case
+1.3 Tabel Deskripsi Objek UI U01
+1.4 Tabel Searching Page
+1.5 Tabel Identifikasi Object dan Tipe Kelas #1 Mencari Ruangan
+1.6 Tabel Deskripsi Objek UI U02
+1.7 Tabel Page Home Page
+1.8 Tabel Identifikasi Object Baru & Tipe Kelas #2 Melihat Status Ketersediaan Ruangan
+1.9 Tabel Deskripsi Objek UI U03
+1.10 Tabel Page Detail Ruangan
+1.11 Tabel Identifikasi Object dan Tipe Kelas #3 Memperbarui Status Ruangan Secara Manual
+1.12 Tabel Deskripsi Objek UI U04
+1.13 Tabel Page Check In/Out
+1.14 Tabel Identifikasi Object dan Tipe Kelas #4 Melakukan Check in/out Ruangan
+1.15 Tabel Deskripsi Objek UI U05
+1.16 Tabel Report Room Page
+1.17 Tabel Identifikasi Object dan Tipe Kelas #5 Melaporkan Ketidaksesuaian Status Ruangan
+1.18 Tabel Deskripsi Objek UI U06
+1.19 Tabel Schedule page
+1.20 Tabel Identifikasi Object dan Tipe Kelas #6 Melihat Status Ruangan (Integrasi Kalender)
+1.21 Tabel Deskripsi Objek UI A01
+1.22 Tabel Pencarian Ruangan Real-Time
+1.23 Tabel Identifikasi Object dan Tipe Kelas #7 Mengelola Data Dasar Ruangan
+1.24 Tabel Deskripsi Objek UI A02
+1.25 Tabel Tampilan Status Ketersediaan
+1.26 Tabel Identifikasi Object dan Tipe Kelas #8 Verifikasi Laporan Crowdsourcing
+1.27 Tabel Deskripsi Objek UI U03
+1.28 Tabel User Management Page
+1.29 Tabel Identifikasi Object dan Tipe Kelas #9 Mengelola akun (User)
+1.30 Tabel Deskripsi Objek UI A04
+1.31 Tabel Room Utilization Page
+1.32 Tabel Identifikasi Object dan Tipe Kelas #10 Melihat Laporan Pemanfaatan Ruangan
+1.33 Tabel Perancangan Detail Kelas
+1.34 Tabel Matriks Kerunutan (Requirement Traceability Matrix)
+
+Prodi S1 Informatika Tel-U  DPPL-TEMPATIN  Halaman 6 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+                                      Daftar Gambar
+
+2.1 Gambar UI Design dan Deskripsi Objek UI #1 Mencari Ruangan
+2.2 Gambar Sequence Diagram #1 Mencari Ruangan
+2.3 UI Design dan Deskripsi Objek UI #2 Melihat Status Ketersediaan Ruangan
+2.4 Gambar Sequence Diagram #2 Melihat Status Ketersediaan Ruangan
+2.5 Gambar UI Design dan Deskripsi Objek UI #3 Memperbarui Status Ruangan Secara Manual
+2.6 Gambar 2 UI Design dan Deskripsi Objek UI #3 Memperbarui Status Ruangan Secara Manual
+2.7 Gambar Sequence Diagram #3 Memperbarui Status Ruangan Secara Manual
+2.8 Gambar UI Design dan Deskripsi Objek UI #4 Melakukan Check in/out Ruangan
+2.9 Gambar Sequence Diagram #4 Melakukan Check in/out Ruangan
+2.10 Gambar UI Design dan Deskripsi Objek UI #5 Melaporkan Ketidaksesuaian Status Ruangan
+2.11 Gambar Sequence Diagram #5 Melaporkan Ketidaksesuaian Status Ruangan
+2.12 Gambar UI Design dan Deskripsi Objek UI #6 Melihat Status Ruangan (Integrasi Kalender)
+2.13 Gambar Sequence Diagram #6 Melihat Status Ruangan (Integrasi Kalender)
+2.14 Gambar 1 UI Design dan Deskripsi Objek UI #7 Mengelola Data Dasar Ruangan
+2.15 Gambar 2 UI Design dan Deskripsi Objek UI #7 Mengelola Data Dasar Ruangan
+2.16 Gambar 3 UI Design dan Deskripsi Objek UI #7 Mengelola Data Dasar Ruangan
+2.17 Gambar 4 UI Design dan Deskripsi Objek UI #7 Mengelola Data Dasar Ruangan
+2.18 Gambar Sequence Diagram #7 Mengelola Data Dasar Ruangan
+2.19 Gambar UI Design dan Deskripsi Objek UI #8 Verifikasi Laporan Crowdsourcing
+2.20 Gambar 2 UI Design dan Deskripsi Objek UI #8 Verifikasi Laporan Crowdsourcing
+2.21 Gambar 3 UI Design dan Deskripsi Objek UI #8 Verifikasi Laporan Crowdsourcing
+2.22 Gambar 4 UI Design dan Deskripsi Objek UI #8 Verifikasi Laporan Crowdsourcing
+2.23 Gambar Sequence Diagram #8 Verifikasi Laporan Crowdsourcing
+2.24 Gambar UI Design dan Deskripsi Objek UI #9 Mengelola akun (User)
+2.25 Gambar 2 UI Design dan Deskripsi Objek UI #9 Mengelola akun (User)
+2.26 Gambar 3 UI Design dan Deskripsi Objek UI #9 Mengelola akun (User)
+2.27 Gambar 4 UI Design dan Deskripsi Objek UI #9 Mengelola akun (User)
+2.28 Gambar Sequence Diagram #9 Mengelola akun (User)
+2.29 Gambar UI Design dan Deskripsi Objek UI #10 Melihat Laporan Pemanfaatan Ruangan
+2.30 Gambar 2 UI Design dan Deskripsi Objek UI #10 Melihat Laporan Pemanfaatan Ruangan
+2.31 Gambar Sequence Diagram #10 Melihat Laporan Pemanfaatan Ruangan
+2.32 Gambar Diagram Kelas Keseluruhan
+
+Prodi S1 Informatika Tel-U  DPPL-TEMPATIN  Halaman 7 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+1. Pendahuluan
+
+1.1 Tujuan Penulisan Dokumen
+
+        Dokumen DPPL dibuat untuk menjelaskan rancangan, fungsi, serta kebutuhan sistem aplikasi Tempat-In
+sebagai acuan dalam proses pengembangan, implementasi, dan pemeliharaan perangkat lunak, serta sebagai
+bagian dari penyelesaian tugas mata kuliah APPL. Dokumen ini digunakan oleh pengembang, tim analis, dan
+pihak terkait lainnya yang terlibat dalam pengembangan dan pengelolaan aplikasi Tempat-In.
+
+1.2 Lingkup Masalah
+
+        Tempat-In adalah aplikasi pantau dan booking ruangan kosong berbasis web dan mobile yang ditujukan
+untuk membantu mahasiswa Telkom University mencari serta memesan ruangan kampus yang tidak terpakai
+secara cepat dan real-time. Aplikasi ini memanfaatkan data terpusat dan crowdsourcing pengguna untuk
+menampilkan status ketersediaan ruangan, sehingga dapat meningkatkan efisiensi pemanfaatan fasilitas kampus,
+mengurangi waktu pencarian ruangan, serta mendukung berbagai kegiatan akademik seperti responsi, kelas
+pengganti, dan diskusi.
+
+1.3 Definisi dan Istilah
+
+     1. Crowdsourcing : metode pengumpulan data, ide, atau informasi yang berasal dari kontribusi banyak
+          pengguna.
+
+     2. Mahasiswa : individu yang menempuh pendidikan di perguruan tinggi dan berperan sebagai pengguna
+          aplikasi yang dapat melakukan pemesanan ruangan setelah login menggunakan akun Telkom
+          University.
+
+     3. Admin : pihak pengelola atau staf manajemen fasilitas Telkom University yang bertanggung jawab
+          memverifikasi, memoderasi, dan menyetujui pemesanan serta data ruangan.
+
+     4. Check-in : proses ketika pengguna memasuki ruangan dan mengubah status ruangan di aplikasi menjadi
+          tidak tersedia atau digunakan.
+
+     5. Check-out : proses ketika pengguna selesai menggunakan ruangan dan mengubah status ruangan di
+          aplikasi menjadi tersedia.
+
+     6. Latency : waktu tunda yang dibutuhkan data untuk berpindah dari pengirim ke penerima dalam suatu
+          jaringan.
+
+     7. Transmission : proses pengiriman data atau sinyal dari satu titik ke titik lain melalui media komunikasi.
+     8. Infrastruktur : sistem dasar, fasilitas fisik, dan layanan pendukung yang diperlukan agar operasional
+
+          sistem dapat berjalan dengan baik dan efisien.
+
+1.4 Referensi
+
+[1] SKPL (Spesifikasi Kebutuhan Perangkat Lunak) TEMPAT-IN
+Dokumen utama yang mendefinisikan kebutuhan fungsional, non-fungsional, batasan, asumsi, serta pemodelan
+analisis sistem aplikasi Tempat-In sebagai acuan pengembangan perangkat lunak.
+
+[2] IEEE Std 830 / ISO/IEC/IEEE 29148 ­ Software Requirements Specification
+Digunakan sebagai pedoman umum dalam penyusunan struktur dan isi dokumen spesifikasi kebutuhan
+perangkat lunak.
+
+Prodi S1 Informatika Tel-U  DPPL-TEMPATIN  Halaman 8 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+2 Perancangan Global
+
+2.1 Rencana Lingkungan Implementasi
+
+        Arsitektur perangkat lunak yang akan dibangun menggunakan arsitektur client­server berbasis web dan
+mobile hybrid. Aplikasi client berjalan pada perangkat smartphone (Android/iOS) dan browser web, yang
+berfungsi menampilkan antarmuka pengguna serta menerima input. Client berkomunikasi dengan server backend
+melalui API RESTful untuk mengakses logika bisnis, autentikasi, pengolahan data reservasi, dan manajemen
+status ruangan. Server backend menangani proses utama sistem dan terhubung dengan database terpusat
+(MySQL) untuk penyimpanan data pengguna, ruangan, dan aktivitas. Untuk mendukung pembaruan status
+secara real-time, sistem memanfaatkan mekanisme komunikasi cepat seperti WebSocket atau server push, serta
+dapat terintegrasi dengan layanan kalender digital eksternal.
+
+2.2 Deskripsi Arsitektur Perangkat Lunak
+
+Berikut daftar modul / komponen arsitektur perangkat lunak (komponen diagram) untuk aplikasi Tempat-In :
+
+No Nama Komponen            Keterangan
+
+1 Client Mobile App         Aplikasi pada perangkat Android/iOS yang digunakan mahasiswa
+                            untuk mencari, melihat status, check-in/out, dan melaporkan kondisi
+2 Client Web App            ruangan.
+3 Authentication Module
+                            Aplikasi berbasis browser yang digunakan oleh mahasiswa dan
+                            admin untuk mengakses seluruh fitur sistem.
+
+                            Modul untuk proses autentikasi dan otorisasi pengguna
+                            menggunakan akun Single Sign-On (SSO) Telkom University.
+
+4 Room Management Module Modul yang mengelola data dasar ruangan seperti lokasi, kapasitas,
+                                               fasilitas, dan status ketersediaan ruangan.
+
+5 Booking & Check-in Module Modul yang menangani proses booking, check-in, check-out, serta
+                                               pencatatan waktu penggunaan ruangan.
+
+6 Crowdsourcing & Validation Modul untuk menerima input status ruangan dari pengguna serta
+
+Module                      melakukan validasi dan moderasi oleh admin.
+
+7 Reporting & Analytics     Modul yang menghasilkan laporan pemanfaatan ruangan dan analisis
+
+Module                      penggunaan untuk admin.
+
+8 Notification Module       Modul yang menangani pengiriman notifikasi peringatan check-out
+
+                            dan informasi penting lainnya ke pengguna.
+
+9 Calendar Integration Module Modul integrasi dengan kalender digital organisasi untuk
+
+                            sinkronisasi data reservasi ruangan.
+
+10 Backend API Server       Server yang menyediakan API RESTful, mengelola logika bisnis,
+                            dan menghubungkan client dengan database.
+
+11 Database System          Database terpusat (MySQL) untuk menyimpan data pengguna,
+                            ruangan, reservasi, dan log aktivitas sistem.
+
+                         1.1 Tabel Deskripsi Arsitektur Perangkat Lunak
+
+Prodi S1 Informatika Tel-U  DPPL-TEMPATIN                                Halaman 9 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+3 Perancangan Rinci
+
+3.1 Realisasi Use Case
+
+No Nama Use Case                Deskripsi Use Case
+
+1  Mencari Ruangan              Pencarian Ruangan Real-Time: Sistem harus memungkinkan
+                                User mencari ruangan yang tersedia berdasarkan lokasi,
+
+                                kapasitas, dan fasilitas (proyektor, AC, dll.) secara cepat.
+
+2  Melihat Status Ketersediaan  Tampilan Status Ketersediaan: Sistem harus menampilkan status
+
+   Ruangan                      ketersediaan ruangan (Available / Occupied) yang diperbarui
+
+                                secara langsung (real-time).
+
+3  Memperbarui Status Ruangan   Input Crowdsourcing Status: Sistem harus menyediakan interface
+
+   Secara Manual                bagi User untuk secara manual memperbarui status ruangan yang
+
+                                mereka temukan (misalnya, menekan tombol "Saya Masuk" atau
+                                "Saya Keluar").
+
+4  Melakukan Check in/out       Fitur Check-in: Sistem harus mencatat waktu check-in User di
+
+   Ruangan                      ruangan dan memberi peringatan otomatis sebelum waktu
+
+                                check-out yang diasumsikan.
+
+5  Melaporkan Ketidaksesuaian   Pelaporan Ketidaksesuaian Data: Sistem harus menyediakan fitur
+
+   Status Ruangan               bagi User untuk melaporkan jika status real-time yang
+                                ditampilkan tidak sesuai dengan kondisi fisik ruangan.
+
+6  Melihat Status Ruangan       Integrasi Kalender: Sistem harus dapat menampilkan reservasi
+                                ruangan organisasi yang terintegrasi dengan kalender digital (jika
+   (Integrasi Kalender)         ada).
+
+7  Mengelola Data Dasar Ruangan Manajemen Data Ruangan Statis: Admin harus dapat menambah,
+
+                                mengedit, dan menghapus data dasar setiap ruangan (Nomor
+
+                                ruangan, lokasi gedung, kapasitas maksimum, dan fasilitas
+
+                                permanen).
+
+8  Memodifikasi Laporan &       Validasi & Moderasi Data: Admin harus dapat melihat dan
+
+   Validasi Data User           memoderasi laporan ketidaksesuaian atau data crowdsourcing
+
+                                yang mencurigakan, serta memvalidasi data check-in User.
+
+9  Mengelola Akun User          Manajemen Akun Pengguna: Admin harus memiliki kemampuan
+                                untuk mengelola (mengaktifkan/menonaktifkan) akun User.
+
+10 Melihat Laporan Pemanfaatan Laporan Pemanfaatan Ruangan: Sistem harus menghasilkan
+
+   Ruangan                      laporan analitik mengenai tingkat pemanfaatan ruangan dalam
+
+                                periode waktu tertentu.
+
+                                1.2 Tabel Realisasi Use Case
+
+3.1.1 Use Case #1 Mencari Ruangan
+
+3.1.1.1 Use Case Scenario #1 Mencari Ruangan
+
+Skenario Use Case #1 :
+   i. Pre-Condition
+                1. Pengguna telah login ke dalam sistem.
+                2. Data dasar ruangan sudah tersedia dan terindeks dalam sistem.
+   ii. Use Case Description
+                a. Primary Flow
+                     Sistem menampilkan hasil pencarian ruangan yang cocok dalam bentuk daftar.
+                b. Alternative Flow
+                     Tidak ada hasil ditemukan.
+  iii. Post-Condition
+          Sistem menampilkan daftar ruangan yang sesuai dengan semua kriteria pencarian yang dimasukkan
+          oleh Pengguna.
+
+Prodi S1 Informatika Tel-U      DPPL-TEMPATIN                 Halaman 10 dari 52
+
+   Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                                  me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+3.1.1.2 UI Design dan Deskripsi Objek UI #1 Mencari Ruangan
+
+                 1.1 Gambar UI Design dan Deskripsi Objek UI #1 Mencari Ruangan
+
+Tabel Deskripsi Objek UI
+
+    ID.          NAMA LAYAR                                    DESKRIPSI
+
+LAYAR
+
+P001     Searching Page                  Searching page ini berfungsi sebagai pusat navigasi
+
+                                         yang efisien untuk pengguna ketika ingin mengakses
+                                         fitur pencarian ruangan secara real time.
+
+                            1.3 Tabel Deskripsi Objek UI #U01
+
+Searching Page            LABEL*                               Keterangan**
+
+   Id_Objek JENIS
+
+SearchField1  Text        Search...      Tempat pengguna memasukkan kata kunci untuk mencari
+FilterIcon1   Field       (Ikon Slider)  ruangan.
+
+              Icon                       Mengaktifkan menu atau halaman filter untuk membatasi
+              Button                     hasil pencarian (misalnya, berdasarkan lokasi, kapasitas,
+                                         atau fasilitas).
+LastSearchTa Tag/Labe (Teks Pencarian)
+                                         Menampilkan riwayat pencarian terbaru. Jika diklik, akan
+g1            l                          mengulangi pencarian tersebut. Ikon 'X' untuk menghapus
+                                         riwayat.
+
+Prodi S1 Informatika Tel-U               DPPL-TEMPATIN         Halaman 11 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+Id_Objek JENIS              LABEL*                             Keterangan**
+
+FilterTag1    Tag/Labe  (Nama Filter)    Menampilkan filter yang saat ini aktif (ditandai warna
+              l                          merah) atau filter yang disarankan. Jika diklik, akan
+RoomCard1                                mengaktifkan/menonaktifkan filter tersebut.
+              Card/Ite
+DetailButton  m         (Nama Ruangan)   Merupakan kartu yang menampilkan hasil atau rekomendasi
+1                                        ruangan. Menampilkan detail ringkas tentang ruangan
+NavHome       Button                     tersebut.
+NavSearch
+NavCalendar   Icon      (Ikon Panah      Jika diklik, akan mengaktifkan usecase untuk melihat detail
+NavProfile    Button    Kanan)           lengkap ruangan yang bersangkutan.
+              Icon      (Ikon Rumah)
+              Button                     Tombol navigasi utama untuk kembali ke halaman utama
+              Icon                       (Home).
+              Button
+              Icon      (Ikon Kaca       Menandakan halaman saat ini atau berfungsi untuk
+              Button    Pembesar)        menyegarkan hasil pencarian.
+
+                        (Ikon Kalender)  Tombol navigasi untuk mengakses fitur terkait jadwal atau
+                                         pemesanan (misalnya, Booking atau Calendar).
+
+                        (Ikon Pengguna) Tombol navigasi untuk mengakses profil pengguna atau
+                                                 pengaturan akun.
+
+                                    1.4 Tabel Searching Page
+
+3.1.1.3 Identifikasi Object dan Tipe Kelas #1 Mencari Ruangan
+
+No Nama Object Baru                      Jenis / Tipe Kelas
+
+1  Halaman Pencarian Ruangan             Boundary (Interface)
+
+   (Searching Page)
+
+2  Kolom Input Pencarian                 Boundary (Interface)
+
+3  Tombol/Ikon Filter List               Boundary (Interface)
+
+4  Tombol/Ikon Magnifying Glass          Boundary (Interface)
+
+   (Pencarian)
+
+5  Kartu Ruangan (Room Card List) Boundary (Interface)
+
+6  Ruangan                               Entity (Basisdata)
+
+                1.5 Tabel Identifikasi Object dan Tipe Kelas #1 Mencari Ruangan
+
+Prodi S1 Informatika Tel-U               DPPL-TEMPATIN         Halaman 12 dari 52
+
+   Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                                  me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+3.1.1.4 Sequence Diagram #1 Mencari Ruangan
+
+                                    2.2 Gambar Sequence Diagram #1 Mencari Ruangan
+
+3.1.2 Use Case #2 Melihat Status Ketersediaan Ruangan
+
+3.1.2.1 Use Case Scenario #2 Melihat Status Ketersediaan Ruangan
+
+Skenario Use Case #2 :
+    i. Pre-Condition
+                1. Pengguna sedang melihat daftar ruangan (hasil pencarian atau daftar semua ruangan).
+                2. Status ruangan di-update secara otomatis oleh sistem.
+   ii. Use Case Description
+                a. Primary Flow
+                     Pengguna dapat membuat keputusan penggunaan berdasarkan status real-time yang dilihat.
+                b. Alternative Flow
+                     Ruangan Sedang Terisi Reservasi.
+
+  iii. Post-Condition
+          Status ketersediaan ruangan terbaru ditampilkan dengan jelas kepada Pengguna.
+
+Prodi S1 Informatika Tel-U  DPPL-TEMPATIN    Halaman 13 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+3.1.2.2 UI Design dan Deskripsi Objek UI #2 Melihat Status Ketersediaan Ruangan
+
+        2.3 UI Design dan Deskripsi Objek UI #2 Melihat Status Ketersediaan Ruangan
+
+Tabel Deskripsi Objek UI
+
+   ID.                     NAMA LAYAR                          DESKRIPSI
+LAYAR
+
+P002    Home Page                         Halaman utama aplikasi, menampilkan rekomendasi
+
+                                          dan navigasi utama.
+
+                            1.6 Tabel Deskripsi Objek UI U02
+
+Page Home Page              LABEL                                  Keterangan
+
+  Id_Objek JENIS                          Mengaktifkan menu atau halaman filter untuk membatasi
+                                          hasil pencarian (misalnya, berdasarkan lokasi, kapasitas,
+FilterIcon1 Icon           (Ikon Slider)  atau fasilitas).
+                   Button
+
+Prodi S1 Informatika Tel-U                DPPL-TEMPATIN        Halaman 14 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+Id_Objek JENIS              LABEL                                  Keterangan
+
+FilterTag1    Tag/Label  (Nama Filter)    Menampilkan filter yang saat ini aktif (ditandai warna
+                                          merah) atau filter yang disarankan. Jika diklik, akan
+RoomCard1     Card/Item                   mengaktifkan/menonaktifkan filter tersebut.
+
+DetailButton  Button     (Nama Ruangan) Merupakan kartu yang menampilkan hasil atau rekomendasi
+1                                                 ruangan. Menampilkan detail ringkas tentang ruangan
+SavedButton   Icon
+              Button                      tersebut.
+CustomerSe    Icon
+rvice Button  Button     (Ikon Panah      Jika diklik, akan mengaktifkan usecase untuk melihat detail
+NavHome       Icon       Kanan)           lengkap ruangan yang bersangkutan.
+              Button
+NavSearch     Icon       (Ikon Bendera)   Jika diklik, ruangan akan masuk dalam daftar ruangan yang
+              Button                      ditandai/disimpan.
+NavCalenda    Icon
+r             Button     (Ikon kepala     Jika diklik, pengguna dapat mengakses customer service.
+NavProfile    Icon       orang)
+              Button
+                         (Ikon Rumah)     Tombol navigasi utama untuk kembali ke halaman utama
+                                          (P002/Home).
+
+                         (Ikon Kaca       Menandakan halaman saat ini atau berfungsi untuk
+                         Pembesar)        menyegarkan hasil pencarian.
+
+                         (Ikon Kalender)  Tombol navigasi untuk mengakses fitur terkait jadwal atau
+                                          pemesanan.
+
+                         (Ikon Pengguna) Tombol navigasi untuk mengakses profil pengguna atau
+                                                  pengaturan akun.
+
+                                     1.7 Tabel Page Home Page
+
+3.1.2.3 Identifikasi Object Baru & Tipe Kelas #2 Melihat Status Ketersediaan Ruangan
+
+No Nama Object Baru                       Jenis / Tipe Kelas
+
+1  Halaman Home                           Boundary (Interface)
+
+2  Kartu Ruangan (Room Card List) Boundary (Interface)
+
+3  Ruangan                                Entity (Basisdata)
+
+4  Data Reservasi Kalender                Entity (Basisdata)
+
+5  Pemesanan / Reservasi                  Entity (Basisdata)
+
+6  Sistem Filtering/Rekomendasi           Controller (Pemrosesan)
+
+   Ruangan
+
+7  Sistem Reservasi Ruangan               Controller (Pemrosesan)
+
+   1.8 Tabel Identifikasi Object Baru & Tipe Kelas #2 Melihat Status Ketersediaan Ruangan
+
+Prodi S1 Informatika Tel-U                DPPL-TEMPATIN            Halaman 15 dari 52
+
+   Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                                  me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+3.1.2.4 Sequence Diagram #2 Melihat Status Ketersediaan Ruangan
+
+    2.4 Gambar Sequence Diagram #2 Melihat Status Ketersediaan Ruangan
+
+3.1.3 Use Case #3 Memperbarui Status Ruangan Secara Manual
+
+3.1.3.1 Use Case Scenario #3 Memperbarui Status Ruangan Secara Manual
+
+Skenario Use Case #1 :
+
+i.  Pre-Condition
+
+    1. Pengguna sedang berada di Ruangan X.
+
+    2. Pengguna sedang melihat detail Ruangan X di aplikasi.
+
+ii. Use Case Description
+
+    a. Primary Flow
+
+    Sistem mencatat waktu input dan memperbarui status Ruangan X menjadi "Available".
+
+    b. Alternative Flow
+
+    Status Sudah Terisi.
+
+iii. Post-Condition
+
+    1. Status Ruangan X diperbarui di sistem menjadi Occupied atau Available.
+
+    2. Waktu pembaruan status dicatat sebagai data crowdsourcing
+
+Prodi S1 Informatika Tel-U  DPPL-TEMPATIN                         Halaman 16 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+3.1.3.2 UI Design dan Deskripsi Objek UI #3 Memperbarui Status Ruangan Secara
+          Manual
+
+2.5 Gambar UI Design dan Deskripsi Objek UI #3 Memperbarui Status Ruangan Secara Manual
+
+Prodi S1 Informatika Tel-U  DPPL-TEMPATIN  Halaman 17 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+      2.6 Gambar 2 UI Design dan Deskripsi Objek UI #3 Memperbarui Status Ruangan Secara Manual
+
+Tabel Deskripsi Objek UI
+
+ID.          NAMA LAYAR                                       DESKRIPSI
+
+LAYAR
+
+P003   Page Detail Ruangan                    Halaman detail ruangan sebelum pemesanan,
+
+                                              menampilkan deskripsi, fasilitas, lokasi, dan tombol aksi
+
+                                              "Book Now".
+
+                            1.9 Tabel Deskripsi Objek UI U03
+
+Page Detail Ruangan         LABEL*                            Keterangan**
+
+   Id_Objek JENIS
+
+Back_Icon    Button/Ic    Kembali             Jika diklik, kembali ke halaman sebelumnya (P002 atau
+Others_Icon  on           Icon lainnya (...)  P001).
+
+             Button/Ic                        Jika diklik, menampilkan deskripsi detail ruangan.
+             on
+
+Prodi S1 Informatika Tel-U          DPPL-TEMPATIN             Halaman 18 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+   Id_Objek JENIS          LABEL*                                 Keterangan**
+
+Image_Slide    Image      (Area Gambar   Menampilkan gambar detail dari ruangan.
+Facility_Icon  Carousel   Besar)
+Lokasi_Map     Icon
+Report_Icon               (Ikon WiFi,    Menunjukkan fasilitas ruangan.
+Button_Book    Map/Icon   Kursi, dll.)   Menampilkan lokasi ruangan.
+               Button/Ic  (Ikon Lokasi)
+               on
+               Button     (Ikon          Mengaktifkan usecase "Laporkan Ketidaksesuaian
+
+                          Chat/Laporan)  Ruangan".
+
+                          Book Now       Jika diklik (kondisi aktif/hijau), mengaktifkan Usecase
+                                         "Lakukan Pemesanan" (menuju P004).
+
+                                 1.10 Tabel Page Detail Ruangan
+
+3.1.3.3 Identifikasi Object dan Tipe Kelas #3 Memperbarui Status Ruangan Secara
+          Manual
+
+No Nama Object Baru                      Jenis / Tipe Kelas
+
+1  Halaman Detail Ruangan                Boundary (Interface)
+
+2  Ruangan                               Entity (Basisdata)
+
+3  Sistem Reservasi Ruangan              Controller (Pemrosesan)
+
+4  Pemesanan / Reservasi                 Entity (Basisdata)
+
+5  Kartu Ruangan (Room Card List) Boundary (Interface)
+
+   1.11 Tabel Identifikasi Object dan Tipe Kelas #3 Memperbarui Status Ruangan Secara Manual
+
+3.1.3.4 Sequence Diagram #3 Memperbarui Status Ruangan Secara Manual
+
+Prodi S1 Informatika Tel-U               DPPL-TEMPATIN                   Halaman 19 dari 52
+
+   Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                                  me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+                   2.7 Gambar Sequence Diagram #3 Memperbarui Status Ruangan Secara Manual
+
+3.1.4 Use Case #4 Melakukan Check in/out Ruangan
+
+3.1.4.1 Use Case Scenario #4 Melakukan Check in/out Ruangan
+
+Skenario Use Case #1 :
+    i. Pre-Condition
+                     1. User telah login ke dalam sistem.
+                     2. User berada secara fisik di depan atau di dalam ruangan yang akan digunakan.
+                     3. User telah memiliki reservasi untuk ruangan tersebut atau ruangan berstatus "Tersedia"
+          untuk walk-in.
+   ii. Use Case Description
+                a. Primary Flow
+                     Sistem mencatat waktu check-out dan memperbarui status ruangan menjadi "Tersedia".
+                b. Alternative Flow
+                     1. User melakukan check-out lebih awal (sebelum peringatan)
+                     2. User tidak melakukan check-out setelah waktu asumsi habis
+
+  iii. Post-Condition
+                     1. Waktu check-in User berhasil dicatat oleh sistem.
+                     2. Status ruangan diperbarui menjadi "Digunakan".
+                     3. Sistem berhasil menjadwalkan peringatan otomatis sebelum waktu check-out.
+                     4. (Setelah Normal Flow Selesai) Waktu check-out tercatat dan status ruangan kembali
+
+          "Tersedia".
+
+3.1.4.2 UI Design dan Deskripsi Objek UI #4 Melakukan Check in/out Ruangan
+
+Prodi S1 Informatika Tel-U  DPPL-TEMPATIN  Halaman 20 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+             2.8 Gambar UI Design dan Deskripsi Objek UI #4 Melakukan Check in/out Ruangan
+
+Tabel Deskripsi Objek UI
+
+   ID.              NAMA LAYAR                                   DESKRIPSI
+LAYAR
+
+P004       Page Check in/out                  Halaman konfirmasi dan proses checkout dengan
+                                              tombol aksi "Check Out".
+
+                              1.12 Tabel Deskripsi Objek UI U04
+
+Page Check In/Out
+
+Id_Objek JENIS                LABEL*                                  Keterangan**
+
+      age                 Kembali             Jika diklik, kembali ke halaman sebelumnya (P002 atau
+                                              P001).
+Back_Icon    Button/Ic    Icon lainnya (...)  Jika diklik, menampilkan deskripsi detail ruangan.
+             on
+                          (Area Gambar        Menampilkan gambar detail dari ruangan.
+Others_Icon Button/Ic     Besar)
+                          (Ikon WiFi,         Menunjukkan fasilitas ruangan.
+             on           Kursi, dll.)
+                          (Ikon Lokasi)       Menampilkan lokasi ruangan.
+Image_Slide Image         (Ikon               Mengaktifkan usecase "Laporkan Ketidaksesuaian
+                          Chat/Laporan)       Ruangan".
+             Carousel     Waktu               Menampilkan waktu berakhir booking
+
+Facility_Icon Icon
+
+Lokasi_Map   Map/Icon
+Report_Icon
+             Button/Ic
+Time_Teks    on
+             Teks
+
+Prodi S1 Informatika Tel-U      DPPL-TEMPATIN                    Halaman 21 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+ Id_Objek     JENIS       LABEL*                             Keterangan**
+      age
+             Button  Check Out    Jika diklik, mengaktifkan Usecase "Checkout"
+Button_Chec
+kout
+
+                               1.13 Tabel Page Check In/Out
+
+3.1.4.3 Identifikasi Object dan Tipe Kelas #4 Melakukan Check in/out Ruangan
+
+No Nama Object Baru               Jenis / Tipe Kelas
+
+1  Halaman Reservasi/Checkout     Boundary (Interface)
+
+2  Ruangan                        Entity (Basisdata)
+
+3  Sistem Reservasi Ruangan       Controller (Pemrosesan)
+
+4  Pemesanan / Reservasi          Entity (Basisdata)
+
+5  Kartu Ruangan (Room Card List) Boundary (Interface)
+
+             1.14 Tabel Identifikasi Object dan Tipe Kelas #4 Melakukan Check in/out Ruangan
+
+3.1.4.4 Sequence Diagram #4 Melakukan Check in/out Ruangan
+
+             2.9 Gambar Sequence Diagram #4 Melakukan Check in/out Ruangan
+
+Prodi S1 Informatika Tel-U        DPPL-TEMPATIN              Halaman 22 dari 52
+
+   Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                                  me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+3.1.5 Use Case #5 Melaporkan Ketidaksesuaian Status Ruangan
+
+3.1.5.1 Use Case Scenario #5 Melaporkan Ketidaksesuaian Status Ruangan
+
+Skenario Use Case #1 :
+    i. Pre-Condition
+                     1. User telah login ke dalam sistem.
+                     2. User sedang melihat halaman "Melihat Status Ruangan" atau detail ruangan tertentu. untuk
+          walk-in.
+   ii. Use Case Description
+                a. Primary Flow
+                     Sistem menampilkan pesan konfirmasi kepada User: "Laporan berhasil dikirim."
+                b. Alternative Flow
+                     User membatalkan pelaporan
+
+  iii. Post-Condition
+                     1. Laporan ketidaksesuaian berhasil dikirim dan dicatat oleh sistem.
+                     2. Admin menerima notifikasi atau data laporan tersebut untuk divalidasi.
+
+3.1.5.2 UI Design dan Deskripsi Objek UI #5 Melaporkan Ketidaksesuaian Status
+          Ruangan
+
+Prodi S1 Informatika Tel-U  DPPL-TEMPATIN  Halaman 23 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+      2.10 Gambar UI Design dan Deskripsi Objek UI #5 Melaporkan Ketidaksesuaian Status Ruangan
+
+Tabel Deskripsi Objek UI
+
+ID.           NAMA LAYAR                                       DESKRIPSI
+
+LAYAR
+
+P005   Report Room Page                      Report room page ini adalah halaman untuk pengguna
+
+                                             melaporkan ketidaksesuaian data ruangan.
+
+                            1.15 Tabel Deskripsi Objek UI U05
+
+Report Room Page          LABEL*                               Keterangan**
+
+   Id_Objek JENIS
+
+BackButton1   Icon        (Ikon Panah Kiri)  Digunakan untuk kembali ke halaman sebelumnya atau
+PageTitle1    Button                         membatalkan proses pelaporan.
+ProblemTitle  Label/He    Report Room        Judul halaman yang mengindikasikan fungsi utama
+              ader                           (Pelaporan Ruangan).
+                          What's Your
+              Label/He    Problem?           Pertanyaan panduan untuk pengguna tentang masalah yang
+              ader                           ingin dilaporkan.
+
+Prodi S1 Informatika Tel-U        DPPL-TEMPATIN                Halaman 24 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+   Id_Objek JENIS           LABEL*                               Keterangan**
+
+DropDown1     Dropdow    (Pilihan Masalah) Menu dropdown untuk memilih kategori masalah atau topik
+              n Menu                              laporan (misalnya, Kerusakan AC, Lampu Mati,
+DescriptionB
+ox 1          Text Area                 Kebersihan).
+ImageUpload
+A rea1        Input      (Input Deskripsi) Area input teks multi-baris bagi pengguna untuk
+              Area
+ProgressIndi                            mendeskripsikan masalah secara detail.
+cat or1       Progress
+              Bar/Indic  (Ikon Kamera)  Area untuk mengunggah atau mengambil gambar sebagai
+SendButton1   ator
+              Main                      bukti laporan. Ikon kamera menunjukkan opsi untuk
+PopUpField1   Button
+              Text                      mengambil foto.
+              Field/Lab
+              el         (Garis Merah)  Menunjukkan status unggahan file atau kelengkapan
+
+                                        pengisian form. Dalam Post Condition, ada ikon centang
+                                        yang menunjukkan unggahan berhasil.
+
+                         Send Report    Tombol utama untuk mengirimkan laporan masalah yang
+
+                                        telah diisi oleh pengguna.
+
+                         (Garis Abu-abu) Bidang opsional tambahan yang mungkin muncul setelah
+
+                                        laporan terkirim atau sebagai detail pelengkap (diwakili oleh
+
+                                        garis pada Post Condition).
+
+                                 1.16 Tabel Report Room Page
+
+3.1.5.3 Identifikasi Object dan Tipe Kelas #5 Melaporkan Ketidaksesuaian Status
+          Ruangan
+
+No Nama Object Baru                     Jenis / Tipe Kelas
+
+1  Halaman Laporan Ruangan (Report Boundary (Interface)
+
+   Room Page)
+
+2  Tombol Send Report                   Boundary (Interface)
+
+3  Form Laporan Ketidaksesuaian         Boundary (Interface)
+
+4  Pop-up "Formulir Laporan             Boundary (Interface)
+                                        Entity (Basisdata)
+   Terkirim"
+
+5  Laporan Ketidaksesuaian
+
+6  Ruangan                              Entity (Basisdata)
+
+7  Sistem Pelaporan Ruangan             Controller (Pemrosesan)
+
+   1.17 Tabel Identifikasi Object dan Tipe Kelas #5 Melaporkan Ketidaksesuaian Status Ruangan
+
+Prodi S1 Informatika Tel-U              DPPL-TEMPATIN                Halaman 25 dari 52
+
+   Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                                  me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+3.1.5.4 Sequence Diagram #5 Melaporkan Ketidaksesuaian Status Ruangan
+
+    2.11 Gambar Sequence Diagram #5 Melaporkan Ketidaksesuaian Status Ruangan
+
+3.1.6 Use Case #6 Melihat Status Ruangan (Integrasi Kalender)
+
+3.1.6.1 Use Case Scenario #6 Melihat Status Ruangan (Integrasi Kalender)
+
+Skenario Use Case #1 :
+
+i.  Pre-Condition
+
+    1. User telah login ke dalam sistem.
+
+    2. Sistem telah berhasil terkonfigurasi untuk terhubung dengan API kalender digital organisasi
+
+    (jika ada).
+
+ii. Use Case Description
+              1. Skenario ini menjelaskan bagaimana sistem menampilkan status ketersediaan ruangan dengan
+                   memperhitungkan data reservasi yang berasal dari kalender digital organisasi yang
+                   terintegrasi.User membatalkan pelaporan
+
+iii. Post-Condition
+                   1. User dapat melihat status ketersediaan ruangan yang akurat, yang merupakan gabungan dari
+
+        reservasi aplikasi dan reservasi kalender organisasi.
+
+Prodi S1 Informatika Tel-U  DPPL-TEMPATIN                      Halaman 26 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+3.1.6.2 UI Design dan Deskripsi Objek UI #6 Melihat Status Ruangan (Integrasi
+          Kalender)
+
+      2.12 Gambar UI Design dan Deskripsi Objek UI #6 Melihat Status Ruangan (Integrasi Kalender)
+
+Tabel Deskripsi Objek UI
+
+   ID.       NAMA LAYAR                                        DESKRIPSI
+LAYAR
+
+P006    Schedule Page                        Schedule page adalah halaman yang menampilkan
+
+                                             informasi status ketersediaan ruangan kepada pengguna
+
+                                             berdasarkan integrasi kalender digital organisasi.
+
+                            1.18 Tabel Deskripsi Objek UI U06
+
+Schedule page             LABEL*                               Keterangan**
+
+   Id_Objek JENIS
+
+BackButton1  Icon         (Ikon Panah Kiri)  Digunakan untuk kembali ke halaman sebelumnya.
+PageTitle1   Button       Schedule
+                                             Judul halaman yang mengindikasikan fungsi utama
+             Label/He                        (Jadwal).
+             ader
+
+Prodi S1 Informatika Tel-U        DPPL-TEMPATIN                Halaman 27 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+Id_Objek JENIS              LABEL*                                   Keterangan**
+
+SavedIcon1    Icon       (Ikon              Tombol untuk mengakses jadwal atau ruangan yang
+              Button     Buku/Bookmark)     disimpan/ditandai oleh pengguna.
+MonthLabel1   Label      November 2025      Menunjukkan bulan yang sedang ditampilkan pada kalender.
+PrevMonthBt
+n             Icon       (Ikon Panah Kiri)  Tombol untuk navigasi kembali ke bulan sebelumnya.
+NextMonthB    Button
+tn            Icon       (Ikon Panah        Tombol untuk navigasi maju ke bulan berikutnya.
+DateCell1     Button     Kanan)
+              Cell/Butt  (Angka Tanggal)    Setiap kotak tanggal di kalender. Jika diklik, akan memuat
+              on                            ketersediaan ruangan untuk tanggal tersebut. Tanggal saat
+                         Available Room     ini (24) diberi highlight.
+AvailableRo   Label/He                      Judul bagian yang menampilkan daftar ruangan yang
+omTitle       ader       See all            tersedia.
+SeeAllButton  Link                          Tombol untuk melihat seluruh daftar ruangan yang tersedia
+1             Button     (Nama Ruangan)     dalam bentuk daftar/halaman penuh.
+RoomCard1     Card/Ite                      Kartu yang menampilkan detail ringkas ruangan yang
+              m          (Ikon Panah        tersedia.
+DetailButton             Kanan)             Jika diklik, akan mengaktifkan use case untuk melihat detail
+1             Button     (Ikon Rumah)       atau memesan ruangan tersebut.
+NavHome                                     Tombol navigasi utama untuk kembali ke halaman utama
+              Icon       (Ikon Kaca         (Home).
+NavSearch     Button     Pembesar)          Tombol navigasi untuk mengakses fitur pencarian ruangan.
+              Icon       (Ikon Kalender)
+NavCalendar   Button                        Menandakan halaman jadwal saat ini.
+              Icon
+NavProfile    Button     (Ikon Pengguna) Tombol navigasi untuk mengakses profil pengguna atau
+              Icon                                pengaturan akun.
+              Button
+                                        1.19 Tabel Schedule page
+
+3.1.6.3 Identifikasi Object dan Tipe Kelas #6 Melihat Status Ruangan (Integrasi
+          Kalender)
+
+No Nama Object Baru                         Jenis / Tipe Kelas
+
+3  Halaman Jadwal/Kalender                  Boundary (Interface)
+                                            Boundary (Interface)
+   (Schedule Page)
+
+4  Kolom Input Pencarian
+
+5  Tombol/Ikon Filter List                  Boundary (Interface)
+
+6  Tombol/Ikon Magnifying Glass             Boundary (Interface)
+
+   (Pencarian)
+
+7  Kartu Ruangan (Room Card List) Boundary (Interface)
+
+8  Form Laporan Ketidaksesuaian             Boundary (Interface)
+
+9  Tombol Send Report                       Boundary (Interface)
+
+10 Pop-up "Formulir Laporan                 Boundary (Interface)
+          Terkirim"
+
+11 Pop-up "Data Kalender Tidak              Boundary (Interface)
+          Dapat Dimuat"
+
+12 Ruangan                                  Entity (Basisdata)
+
+13 Data Reservasi Kalender                  Entity (Basisdata)
+
+14 Laporan Ketidaksesuaian                  Entity (Basisdata)
+
+15 Sistem Pencarian Ruangan                 Controller (Pemrosesan)
+
+16 Sistem Pelaporan Ruangan                 Controller (Pemrosesan)
+
+17 Sistem Integrasi Kalender                Controller (Pemrosesan)
+
+   1.20 Tabel Identifikasi Object dan Tipe Kelas #6 Melihat Status Ruangan (Integrasi Kalender)
+
+Prodi S1 Informatika Tel-U          DPPL-TEMPATIN                    Halaman 28 dari 52
+
+   Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                                  me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+3.1.6.4 Sequence Diagram #6 Melihat Status Ruangan (Integrasi Kalender)
+
+                  2.13 Gambar Sequence Diagram #6 Melihat Status Ruangan (Integrasi Kalender)
+
+3.1.7 Use Case #7 Mengelola Data Dasar Ruangan
+
+3.1.7.1 Use Case Scenario #7 Mengelola Data Dasar Ruangan
+
+Skenario Use Case #1 :
+    i. Pre-Condition
+                1. Admin telah login ke dalam sistem dengan hak akses administrator.
+                2. Sistem manajemen data ruangan tersedia dan dapat diakses.
+   ii. Use Case Description
+                1. Memungkinkan admin menambah, mengedit, dan menghapus data dasar setiap ruangan seperti
+                     nomor ruangan, lokasi gedung, kapasitas maksimum, dan fasilitas permanen.
+
+  iii. Post-Condition
+                     1. Data ruangan berhasil ditambahkan, diperbarui, atau dihapus dari database sistem, dan
+
+          perubahan tersebut langsung tercermin dalam aplikasi.
+
+3.1.7.2 UI Design dan Deskripsi Objek UI #7 Mengelola Data Dasar Ruangan
+
+Prodi S1 Informatika Tel-U  DPPL-TEMPATIN  Halaman 29 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+2.14 Gambar 1 UI Design dan Deskripsi Objek UI #7 Mengelola Data Dasar Ruangan
+
+Prodi S1 Informatika Tel-U  DPPL-TEMPATIN  Halaman 30 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+2.15 Gambar 2 UI Design dan Deskripsi Objek UI #7 Mengelola Data Dasar Ruangan
+2.16 Gambar 3 UI Design dan Deskripsi Objek UI #7 Mengelola Data Dasar Ruangan
+
+Prodi S1 Informatika Tel-U  DPPL-TEMPATIN  Halaman 31 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+       2.17 Gambar 4 UI Design dan Deskripsi Objek UI #7 Mengelola Data Dasar Ruangan
+
+Tabel Deskripsi Objek UI
+
+ID.           NAMA LAYAR                                        DESKRIPSI
+
+LAYAR
+
+P007   Pencarian Ruangan Real-Time         Halaman bagi admin untuk mengelola inven- taris
+
+                                           ruangan, termasuk melihat daftar, men- cari, dan
+
+                                           mengedit data ruangan.
+
+                             1.21 Tabel Deskripsi Objek UI A01
+
+Pencarian Ruangan Real-Time
+
+Id_Objek JENIS               LABEL*                             Keterangan
+
+NavManage     Icon           Ikon Orang    Tombol navigasi untuk ma- suk ke modul manajemen.
+TabRoom       Button         Room
+SearchBar     Button         Search...     Tab untuk mengaktifkan tampilan daftar ruangan.
+FilterButton                 Ikon Filter   Kolom input untuk mema- sukkan kata kunci pencari- an
+RoomCard      Input          Info Ruangan  ruangan.
+EditButton    Field          Ikon Pensil   Tombol untuk menyaring daftar ruangan berdasark- an
+                                           kategori
+              Icon                         Kartu yang menampilkan ringkasan data ruangan.
+              Button
+                                           Tombol untuk membuka form edit pada spesifik ruangan.
+              Card
+              Item
+
+              Icon
+              Button
+
+Prodi S1 Informatika Tel-U                 DPPL-TEMPATIN           Halaman 32 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+Id_Objek JENIS               LABEL*                            Keterangan
+
+SaveButton  Icon         Ikon Ceklis  Tombol di dalam form edit untuk menyimpan peru- bahan
+            Button                    data.
+
+                             1.22 Tabel Pencarian Ruangan Real-Time
+
+3.1.7.3 Identifikasi Object dan Tipe Kelas #7 Mengelola Data Dasar Ruangan
+
+No Nama Object Baru                   Jenis / Tipe Kelas
+
+1  Pencarian Ruangan Real-Time        Boundary
+
+   (P007)
+
+2  Tampilan Status Ketersediaan       Boundary
+                                      Boundary (Interface)
+   (P008)
+
+3  Edit Room Form
+
+4  NavManage Button                   Boundary (Interface)
+
+5  NavReport Button                   Boundary (Interface)
+
+6  Search Bar                         Boundary (Interface)
+
+7  Edit Button (Pensil)               Boundary (Interface)
+
+8  Save Button (Ceklis)               Boundary (Interface)
+
+9  Valid Button                       Boundary (Interface)
+
+10 Invalid Button                     Boundary (Interface)
+
+11 Room Data                          Entity (Basis Data)
+
+12 Crowdsourcing Data                 Entity (Basisdata)
+
+13 Admin Account                      Entity (Basisdata)
+
+14 Sistem Manage Controller           Controller (Pemrosesan)
+
+15 Sistem Report Controller           Controller (Pemrosesan)
+
+            1.23 Tabel Identifikasi Object dan Tipe Kelas #7 Mengelola Data Dasar Ruangan
+
+Prodi S1 Informatika Tel-U            DPPL-TEMPATIN                  Halaman 33 dari 52
+
+   Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                                  me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+3.1.7.4 Sequence Diagram #7 Mengelola Data Dasar Ruangan
+
+2.18 Gambar Sequence Diagram #7 Mengelola Data Dasar Ruangan
+
+Prodi S1 Informatika Tel-U  DPPL-TEMPATIN                 Halaman 34 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+3.1.8 Use Case #8 Verifikasi Laporan Crowdsourcing
+
+3.1.8.1 Use Case Scenario #8 Verifikasi Laporan Crowdsourcing
+
+Skenario Use Case #1 :
+
+i.  Pre-Condition
+
+    1. Admin telah login ke dalam sistem dengan hak akses administrator.
+
+    2. Terdapat laporan ketidaksesuaian atau data yang perlu divalidasi.
+
+ii. Use Case Description
+                   Memungkinkan admin melihat dan memoderasi laporan ketidaksesuaian atau data
+
+        crowdsourcing yang mencurigakan, serta memvalidasi data check-in user
+iii. Post-Condition
+
+                   1. Laporan ketidaksesuaian telah ditindaklanjuti (disetujui atau ditolak).
+                   2. Data crowdsourcing yang mencurigakan telah diverifikasi.
+                   3. Status ruangan yang diperbaiki tercermin dalam sistem.
+
+3.1.8.2 UI Design dan Deskripsi Objek UI #8 Verifikasi Laporan Crowdsourcing
+
+    2.19 Gambar UI Design dan Deskripsi Objek UI #8 Verifikasi Laporan Crowdsourcing
+
+Prodi S1 Informatika Tel-U  DPPL-TEMPATIN                                 Halaman 35 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+2.20 Gambar 2 UI Design dan Deskripsi Objek UI #8 Verifikasi Laporan Crowdsourcing
+
+Prodi S1 Informatika Tel-U  DPPL-TEMPATIN  Halaman 36 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+2.21 Gambar 3 UI Design dan Deskripsi Objek UI #8 Verifikasi Laporan Crowdsourcing
+
+Prodi S1 Informatika Tel-U  DPPL-TEMPATIN  Halaman 37 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+       2.22 Gambar 4 UI Design dan Deskripsi Objek UI #8 Verifikasi Laporan Crowdsourcing
+
+Tabel Deskripsi Objek UI
+
+ID.         NAMA LAYAR                                           DESKRIPSI
+
+LAYAR
+
+P008        Tampilan Status Ketersediaan     Halaman untuk admin memantau laporan masalah
+
+                                             fasilitas dari pengguna dan mela- kukan validasi
+
+                                             (valid/invalid).
+
+                              1.24 Tabel Deskripsi Objek UI A02
+
+Tampilan Status Ketersediaan  LABEL                              Keterangan
+
+   Id_Objek JENIS
+
+NavReport   Icon              Ikon Report    Tombol navigasi untuk ma- suk ke modul laporan.
+            Button
+TabCrowd    Button            Crowdsourcing  Tab untuk menampilkan daftar laporan dari user.
+ReportCard                    Info Laporan   Kartu ringkasan laporan masalah (Lokasi, User Pela- por).
+            Card
+DetailImg   Item              -              Foto bukti kerusakan/masa- lah yang dilampirkan pela- por.
+ValidBtn    Image             Ikon Ceklis    Tombol aksi untuk memva- lidasi bahwa laporan benar.
+
+            Icon
+            Button
+
+Prodi S1 Informatika Tel-U                   DPPL-TEMPATIN       Halaman 38 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+Id_Objek JENIS               LABEL                             Keterangan
+
+InvalidBtn  Icon         Ikon Silang  Tombol aksi untuk menolak laporan yang tidak valid.
+            Button
+
+                             1.25 Tabel Tampilan Status Ketersediaan
+
+3.1.8.3 Identifikasi Object dan Tipe Kelas #8 Verifikasi Laporan Crowdsourcing
+
+No Nama Object Baru                   Jenis / Tipe Kelas
+
+1  Pencarian Ruangan Real-Time        Boundary
+
+   (P007)
+
+2  Tampilan Status Ketersediaan       Boundary
+                                      Boundary (Interface)
+   (P008)
+
+3  Edit Room Form
+
+4  NavManage Button                   Boundary (Interface)
+
+5  NavReport Button                   Boundary (Interface)
+
+6  Search Bar                         Boundary (Interface)
+
+7  Edit Button (Pensil)               Boundary (Interface)
+
+8  Save Button (Ceklis)               Boundary (Interface)
+
+9  Valid Button                       Boundary (Interface)
+
+10 Invalid Button                     Boundary (Interface)
+
+11 Room Data                          Entity (Basis Data)
+
+12 Crowdsourcing Data                 Entity (Basisdata)
+
+13 Admin Account                      Entity (Basisdata)
+
+14 Sistem Manage Controller           Controller (Pemrosesan)
+
+15 Sistem Report Controller           Controller (Pemrosesan)
+
+            1.26 Tabel Identifikasi Object dan Tipe Kelas #8 Verifikasi Laporan Crowdsourcing
+
+3.1.8.4 Sequence Diagram #8 Verifikasi Laporan Crowdsourcing
+
+Prodi S1 Informatika Tel-U            DPPL-TEMPATIN                   Halaman 39 dari 52
+
+   Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                                  me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+    2.23 Gambar Sequence Diagram #8 Verifikasi Laporan Crowdsourcing
+
+3.1.9 Use Case #9 Mengelola akun (User)
+
+3.1.9.1 Use Case Scenario #9 Mengelola akun (User)
+
+Skenario Use Case #1 :
+
+i.  Pre-Condition
+
+    1. Admin telah login ke sistem dengan hak akses administrator.
+
+    2. Sistem memiliki daftar akun pengguna yang tersimpan di database.
+
+ii. Use Case Description
+                   Memungkinkan admin untuk mengubah, menonaktifkan, atau menghapus akun pengguna agar
+
+        data pengguna dalam sistem selalu terbarui dan valid.
+iii. Post-Condition
+
+                   1. Akun pengguna berhasil ditambahkan, diperbarui, atau dihapus dan perubahan data akan
+        tercatat dan tersimpan di database.
+
+3.1.9.2 UI Design dan Deskripsi Objek UI #9 Mengelola akun (User)
+
+Prodi S1 Informatika Tel-U  DPPL-TEMPATIN                                Halaman 40 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+2.24 Gambar UI Design dan Deskripsi Objek UI #9 Mengelola akun (User)
+
+2.25 Gambar 2 UI Design dan Deskripsi Objek UI #9 Mengelola akun (User)
+
+Prodi S1 Informatika Tel-U  DPPL-TEMPATIN  Halaman 41 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+2.26 Gambar 3 UI Design dan Deskripsi Objek UI #9 Mengelola akun (User)
+
+Prodi S1 Informatika Tel-U  DPPL-TEMPATIN  Halaman 42 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+              2.27 Gambar 4 UI Design dan Deskripsi Objek UI #9 Mengelola akun (User)
+
+Tabel Deskripsi Objek UI
+
+   ID.           NAMA LAYAR                                        DESKRIPSI
+LAYAR
+
+P009    User Management Page              User Management Page adalah halaman yang berfungsi
+                                          untuk mengatur dan melakukan segala aksi kepada akun
+
+                                          pengguna.
+
+                                1.27 Tabel Deskripsi Objek UI U03
+
+User Management Page      LABEL*                                   Keterangan**
+
+   Id_Objek JENIS
+
+NavHome       Icon        (Ikon Rumah)    Tombol navigasi utama untuk kembali ke halaman utama
+              Button
+NavManage     Button      (Ikon Orang)    Jika diklik akan menuju halaman Manage
+NavReport     Icon        (Ikon Bintang)  Jika diklik akan menuju halaman Report
+              Button
+ManageUser    Button      User            Jika diklik akan menuju menu manage bagian User
+Button1
+ManageRoo     Button      Room            Jika diklik akan menuju menu manage bagian Room
+mButton1
+UserCard1     Card/Ite    (Nama User)     Kartu yang menampilkan data-data user
+              m
+AdminTitle1   Label/He    Welcome (Nama   Kartu yang menampilkan Nama Admin
+              ader        Admin)          Jika diklik akan menampilkan menu-menu
+NavMenu       Icon
+              Button      (Garis 3)
+EditUserButt  Button
+on1                       Edit            Jika diklik akan menampilkan Form berisi data user yang
+RemoveUser    Button      Remove          dipilih untuk di edit
+Button1                                   Jika diklik akan menghapus data user
+AddUserButt   Icon
+on1           Button      (Ikon Plus)     Jika diklik akan menampilkan Form berisi data user untuk di
+ConfirmButt   Icon        (Ikon Ceklis)   tambahkan
+on1           Button      (Ikon Panah)
+NavBack       Icon                        Tombol untuk mengkonfirmasi penambahan atau perubahan
+              Button                      akun
+
+                                          Jika diklik akan kembali ke menu sebelumnya
+
+                                1.28 Tabel User Management Page
+
+3.1.9.3 Identifikasi Object dan Tipe Kelas #9 Mengelola akun (User)
+
+No Nama Object Baru                       Jenis / Tipe Kelas
+
+1     User Management Page (P009)         Boundary
+                                          Boundary (Interface)
+2     Room Utilization Page (P010)        Boundary (Interface)
+                                          Boundary (Interface)
+3     UI Form                             Boundary (Interface)
+                                          Boundary (Interface)
+4     NavManage                           Boundary (Interface)
+                                          Boundary (Interface)
+5     NavReport                           Boundary (Interface)
+                                          Boundary (Interface)
+6     AddUserButton                       Boundary (Interface)
+                                          Boundary (Interface)
+7     EditUserButton                      Entity (Basisdata)
+
+8     RemoveUserButton
+
+9     ConfirmButton
+
+10 FilterButton
+
+11 ExportButton
+
+12 UtilizationButton
+
+13 UserAccount
+
+Prodi S1 Informatika Tel-U                DPPL-TEMPATIN            Halaman 43 dari 52
+
+   Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                                  me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+14 RoomUtilization           Entity (Basisdata)
+
+15 Admin                     Entity (Basisdata)
+16 Sistem User Controller    Controller (Pemrosesan)
+
+17 Sistem Report Controller  Controller (Pemrosesan)
+
+18 Sistem Pengeksporan       Controller (Pemrosesan)
+
+19 Sistem Notifikasi         Controller (Pemrosesan)
+
+1.29 Tabel Identifikasi Object dan Tipe Kelas #9 Mengelola akun (User)
+
+Prodi S1 Informatika Tel-U   DPPL-TEMPATIN            Halaman 44 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+3.1.9.4 Sequence Diagram #9 Mengelola akun (User)
+
+2.28 Gambar Sequence Diagram #9 Mengelola akun (User)
+
+Prodi S1 Informatika Tel-U  DPPL-TEMPATIN              Halaman 45 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+3.1.10 Use Case #10 Melihat Laporan Pemanfaatan Ruangan
+
+3.1.10.1 Use Case Scenario #10 Melihat Laporan Pemanfaatan Ruangan
+
+Skenario Use Case #1 :
+
+i.  Pre-Condition
+
+    1. Admin telah login ke sistem dengan hak akses administrator.
+
+    2. Data pemakaian ruangan telah tersimpan di database.
+
+ii. Use Case Description
+                   Memungkinkan admin melihat laporan pemanfaatan ruangan seperti jumlah pemakaian, waktu
+
+        penggunaan, dan digunakan untuk apa
+iii. Post-Condition
+
+                   1. Laporan pemanfaatan ruangan berhasil ditampilkan sesuai filter yang dipilih dan admin
+        dapat mengekspor laporan dalam format Excel.
+
+3.1.10.2UI Design dan Deskripsi Objek UI #10 Melihat Laporan Pemanfaatan
+          Ruangan
+
+    2.29 Gambar UI Design dan Deskripsi Objek UI #10 Melihat Laporan Pemanfaatan Ruangan
+
+Prodi S1 Informatika Tel-U  DPPL-TEMPATIN                           Halaman 46 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+      2.30 Gambar 2 UI Design dan Deskripsi Objek UI #10 Melihat Laporan Pemanfaatan Ruangan
+
+Tabel Deskripsi Objek UI
+
+ID.         NAMA LAYAR                                           DESKRIPSI
+
+LAYAR
+
+P010   Room Utilization Page              Halaman yang berfungsi untuk melihat seluruh
+
+                                          penggunaan ruangan seperti ruangan apa saja, di tanggal
+                                          berapa dan lainnya.
+
+                              1.30 Tabel Deskripsi Objek UI A04
+
+Room Utilization Page     LABEL*                                  Keterangan**
+
+   Id_Objek JENIS                         Tombol navigasi utama untuk kembali ke halaman utama
+                                          Jika diklik akan menuju halaman Manage
+NavHome     Icon          (Ikon Rumah)    Jika diklik akan menuju halaman Report
+            Button                        Jika diklik akan menuju halaman User Management
+NavManage   Button        (Ikon Orang)
+NavReport                 (Ikon Bintang)
+            Icon
+ManageUser  Button        User
+Button1
+            Button
+
+Prodi S1 Informatika Tel-U                DPPL-TEMPATIN          Halaman 47 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+Id_Objek JENIS               LABEL*                                Keterangan**
+
+UtilizationCa  Card/Ite  (Nama User)    Kartu yang menampilkan laporan penggunaan ruangan
+rd1            m
+ReportTitle1   Label/He  Report         Kartu yang menampilkan tulisan report
+               ader
+NavMenu        Icon      (Garis 3)      Jika diklik akan menampilkan menu-menu
+               Button
+NavBack        Icon      (Ikon Panah)   Jika diklik akan kembali ke menu sebelumnya
+               Button
+UtilizationBu  Button    Utilization    Jika diklik akan menampilkan menu report bagian
+tton1                    Crowdsourcing  utilization
+Crowdsourci    Button    Export
+ngButton1                (Ikon Filter)  Jika diklik akan menampilkan menu report bagian
+ExportButton   Button                   Crowdsourcing
+1
+FilterButton1  Icon                     Jika diklik akan mengekspor seluruh data penggunaan
+               Button                   sesuai filter ke dalam bentuk excel
+                                        Untuk mengatur filter sesuai dengan data laporan yang ingin
+                                        di tinjau
+
+                                 1.31 Tabel Room Utilization Page
+
+3.1.10.3Identifikasi Object dan Tipe Kelas #10 Melihat Laporan Pemanfaatan
+          Ruangan
+
+No Nama Object Baru                     Jenis / Tipe Kelas
+
+1  User Management Page (P009)          Boundary
+
+2  Room Utilization Page (P010)         Boundary (Interface)
+
+3  UI Form                              Boundary (Interface)
+
+4  NavManage                            Boundary (Interface)
+
+5  NavReport                            Boundary (Interface)
+
+6  AddUserButton                        Boundary (Interface)
+
+7  EditUserButton                       Boundary (Interface)
+
+8  RemoveUserButton                     Boundary (Interface)
+
+9  ConfirmButton                        Boundary (Interface)
+
+10 FilterButton                         Boundary (Interface)
+
+11 ExportButton                         Boundary (Interface)
+
+12 UtilizationButton                    Boundary (Interface)
+
+13 UserAccount                          Entity (Basisdata)
+
+14 RoomUtilization                      Entity (Basisdata)
+
+15 Admin                                Entity (Basisdata)
+
+16 Sistem User Controller               Controller (Pemrosesan)
+
+17 Sistem Report Controller             Controller (Pemrosesan)
+
+18 Sistem Pengeksporan                  Controller (Pemrosesan)
+
+19 Sistem Notifikasi                    Controller (Pemrosesan)
+
+   1.32 Tabel Identifikasi Object dan Tipe Kelas #10 Melihat Laporan Pemanfaatan Ruangan
+
+3.1.10.4 Sequence Diagram #10 Melihat Laporan Pemanfaatan Ruangan
+
+Prodi S1 Informatika Tel-U              DPPL-TEMPATIN              Halaman 48 dari 52
+
+   Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                                  me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+                     2.31 Gambar Sequence Diagram #10 Melihat Laporan Pemanfaatan Ruangan
+
+3.2 Diagram Kelas Keseluruhan
+
+Berikut adalah diagram kelas keseluruhan yang akan digunakan dalam PL menggunakan model MVC:
+
+                                           2.32 Gambar Diagram Kelas Keseluruhan
+
+3.3 Perancangan Detail Kelas
+
+Berikut adalah tabel daftar keseluruhan kelas yang akan digunakan dalam PL. menggunakan model MVC :
+
+ID Nama Kelas               Atribute (visibility)  Method / Operation
+Kelas Perancangan
+
+Prodi S1 Informatika Tel-U  DPPL-TEMPATIN          Halaman 49 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+C01 User (Model)                   userId:String (private)              login()
+                                   nama:String (private)                logout()
+C02 Admin (Model)                  email:String (private)               updateProfil()
+                                   role:String (private)
+C03 Ruangan (Model)                status:Boolean (private)
+
+C04 Reservasi (Model)              adminId:String (private)             validasiData()
+                                   nama:String (private)                kelolaAkunUser()
+C05 Laporan (Model)                email:String (private)
+        RuanganController
+                                   ruanganId:String (private)           getStatus()
+C06 (Controller)                   lokasi:String (private)              updateStatus()
+        ReservasiController        kapasitas:Integer (private)
+                                   fasilitas:String (private)
+C07 (Controller)                   status:String (private)
+        AdminController
+                                   reservasiId:String (private)         buatReservasi()
+C08 (Controller)                   waktuMulai:DateTime (private)        batalkanReservasi()
+C09 RuanganView (View)             waktuSelesai:DateTime (private)
+C10 ReservasiView (View)           status:String (private)
+
+                                   laporanId:String (private)           kirimLaporan()
+                                   deskripsi:String (private)           validasiLaporan()
+                                   waktuLapor:DateTime (private)
+
+                                                                                       cariRuangan()
+                                   ruanganService:RuanganService (private) lihatStatusRuangan()
+
+                                   reservasiService:ReservasiService    checkIn()
+                                   (private)                            checkOut()
+
+                                   adminService:AdminService (private)  moderasiData()
+                                                                        generateLaporan()
+
+                                   daftarRuangan:List (private)         tampilkanDaftarRuangan()
+                                                                        tampilkanStatus()
+
+                                   detailReservasi:Object (private)     tampilkanFormReservasi()
+                                                                        tampilkanNotifikasi()
+
+                                   1.33 Tabel Perancangan Detail Kelas
+
+3.4 Perancangan Algoritma dan/atau Query
+
+3.4.1 Algoritma Pencarian Ruangan (FR-U01)
+
+Nama Kelas : Ruangan Controller
+
+Nama Operasi : cariRuangan()
+
+Algoritma        :
+
+PROCEDURE cariRuangan(lokasi, kapasitas, fasilitas)
+
+           query = "SELECT * FROM Ruangan WHERE status = 'Available'"
+
+           IF lokasi != NULL THEN
+
+           query = query + " AND lokasi LIKE %" + lokasi + "%"
+
+           ENDIF
+
+           IF kapasitas != NULL THEN
+
+           query = query + " AND kapasitas >= " + kapasitas
+
+           ENDIF
+
+           IF fasilitas != NULL THEN
+
+           query = query + " AND fasilitas LIKE %" + fasilitas + "%"
+
+           ENDIF
+
+           results = executeQuery(query)
+
+           IF results.isEmpty() THEN
+
+           RETURN "Data tidak ditemukan"
+
+           ELSE
+
+Prodi S1 Informatika Tel-U                DPPL-TEMPATIN                 Halaman 50 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+                RETURN results
+             ENDIF
+          ENDPROCEDURE
+
+Query :
+          SELECT * FROM Ruangan WHERE status = 'Available' AND kapasitas >= :kapasitas AND lokasi
+          LIKE :lokasi;
+
+Keterangan: Query ini digunakan untuk menyaring daftar ruangan yang tersedia sesuai dengan kriteria filter
+yang dimasukkan oleh mahasiswa.
+
+3.4.2 Algoritma Proses Check-in Ruangan (FR-U04)
+
+Nama Kelas    : Reservasi Controller
+Nama Operasi  : checkIn()
+Algoritma     :
+
+PROCEDURE checkIn(userId, ruanganId)
+   status = getStatusRuangan(ruanganId)
+   IF status == "Available" THEN
+      UPDATE Ruangan SET status = "Occupied" WHERE ruanganId = ruanganId
+      INSERT INTO Reservasi (userId, ruanganId, waktuMulai, status)
+      VALUES (userId, ruanganId, NOW(), "Active")
+      RETURN "Check-in Berhasil"
+   ELSE
+      RETURN "Ruangan tidak tersedia"
+   ENDIF
+
+ENDPROCEDURE
+
+Query :
+          UPDATE Ruangan SET status = 'Occupied' WHERE ruanganId = :ruanganId;
+
+Keterangan: Query ini digunakan untuk mengubah status fisik ruangan menjadi terisi saat mahasiswa memulai
+penggunaan ruangan.
+
+3.4.3 Algoritma Sinkronisasi Integrasi Kalender (FR-U06)
+
+Nama Kelas : Calendar Controller
+
+Nama Operasi : syncCalendarData()
+
+Algoritma     :
+
+PROCEDURE syncCalendarData()
+   currentTime = getCurrentTime()
+   externalEvents = fetchEventsFromCalendarAPI(currentTime)
+   FOR EACH event IN externalEvents DO
+      roomId = event.locationId
+      IF currentTime >= event.startTime AND currentTime <= event.endTime THEN
+         UPDATE Ruangan SET status = "Occupied" WHERE ruanganId = roomId
+      ELSE
+         UPDATE Ruangan SET status = "Available" WHERE ruanganId = roomId
+      ENDIF
+   ENDFOR
+  RETURN "Sync Success"
+
+ENDPROCEDURE
+
+Query :
+          SELECT * FROM CalendarDB WHERE event_date = :tanggal;
+
+Keterangan: Query ini digunakan untuk mengambil data jadwal eksternal guna sinkronisasi otomatis status
+kosong/penuh ruangan.
+
+3.4.4 Algoritma Laporan Pemanfaatan Ruangan (FR-A04)
+
+Nama Kelas : Admin Controller
+
+Nama Operasi : generateLaporan()
+
+Algoritma     :
+
+PROCEDURE generateLaporan(startDate, endDate)
+   data = executeQuery(queryLaporan, startDate, endDate)
+
+Prodi S1 Informatika Tel-U            DPPL-TEMPATIN                             Halaman 51 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+             IF data != NULL THEN
+                exportToExcel(data)
+                RETURN "Laporan Berhasil Dibuat"
+
+             ELSE
+                RETURN "Data Kosong"
+
+             ENDIF
+          ENDPROCEDURE
+
+Query :
+          SELECT r.lokasi, COUNT(res.reservasiId) FROM Reservasi res JOIN Ruangan r ON res.ruanganId =
+          r.ruanganId WHERE res.status = 'Completed' GROUP BY r.ruanganId;
+
+Keterangan: Query ini digunakan untuk menarik data statistik penggunaan ruangan bagi keperluan audit dan
+laporan admin.
+
+4 Matriks Kerunutan (Requirement Traceability Matrix)
+
+Kode FR  Nama Functional Requirement     Nama Use Case
+FR-U01
+FR-U02   Pencarian Ruangan Real-Time     Mencari Ruangan
+
+FR-U03   Tampilan Status Ketersediaan    Melihat Status Ketersediaan Ruangan
+FR-U04
+FR-U05   Ruangan                         Memperbarui Status Ruangan Secara Manual
+         Input Crowdsourcing Status
+FR-U06
+FR-A01   Fitur Check-in / Check-out Ruangan Melakukan Check in/out Ruangan
+FR-A02
+FR-A03   Pelaporan Ketidaksesuaian Data  Melaporkan Ketidaksesuaian Status Ruangan
+FR-A04   Ruangan                         Melihat Status Ruangan (Integrasi Kalender)
+         Integrasi Kalender
+
+         Manajemen Data Ruangan Statis   Mengelola Data Dasar Ruangan
+
+         Validasi dan Moderasi Data      Memodifikasi Laporan & Validasi Data User
+
+         Manajemen Akun Pengguna         Mengelola Akun User
+
+         Laporan Pemanfaatan Ruangan     Melihat Laporan Pemanfaatan Ruangan
+
+         1.34 Tabel Matriks Kerunutan (Requirement Traceability Matrix)
+
+Prodi S1 Informatika Tel-U             DPPL-TEMPATIN          Halaman 52 dari 52
+
+Template dokumen ini dan informasi yang dimilikinya adalah milik Prodi S1 Informatika Tel-U dan bersifat rahasia. Dilarang
+                               me-reproduksi dokumen ini tanpa diketahui oleh Prodi S1 Informatika Tel-U.
+
