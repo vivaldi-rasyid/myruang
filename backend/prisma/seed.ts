@@ -3,6 +3,9 @@ import 'dotenv/config';
 import { type Prisma } from '@prisma/client';
 import { createPrisma } from '../src/lib/db.js';
 import bcrypt from 'bcryptjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 // createPrisma(): bila DEMO_NOW diisi (npm run demo:reset), createdAt/updatedAt otomatis ikut tanggal demo.
 const prisma = createPrisma();
@@ -12,6 +15,28 @@ const PASSWORD = process.env.SEED_PASSWORD ?? 'MyRuang-Dev-2026!';
 let s = 20261208;
 const rnd = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32);
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
+
+// Foto contoh (prisma/seed-images/*.jpg) disalin ke folder unggahan agar tampil di aplikasi.
+// Beberapa ruangan memakai foto yang sama (8 foto untuk 20 ruangan).
+const IMG_SRC = fileURLToPath(new URL('./seed-images/', import.meta.url));
+const UPLOAD_DIR = path.resolve(process.env.UPLOAD_DIR ?? 'uploads');
+function copySeedImage(key: string, sub: 'rooms' | 'reports') {
+  const from = path.join(IMG_SRC, `${key}.jpg`);
+  if (!fs.existsSync(from)) return null; // tanpa berkas: foto dilewati (aplikasi menampilkan placeholder)
+  fs.mkdirSync(path.join(UPLOAD_DIR, sub), { recursive: true });
+  fs.copyFileSync(from, path.join(UPLOAD_DIR, sub, `${key}.jpg`));
+  return `/uploads/${sub}/${key}.jpg`;
+}
+const ROOM_PHOTO: Record<string, string> = {
+  'TN-2.03': 'kelas-1', 'TN-2.04': 'kelas-2', 'TN-3.07': 'kelas-1', 'TN-1.05': 'kelas-2', 'TN-4.01': 'diskusi',
+  'GKU-1.12': 'kuliah-besar', 'GKU-1.14': 'kuliah-besar', 'GKU-2.05': 'kelas-1', 'GKU-3.1': 'lab-multimedia',
+  'GKU-SEM-B': 'seminar', 'GKU-SEM-A': 'seminar',
+  'FIF-2.1': 'lab-komputer', 'FIF-2.2': 'lab-komputer', 'FIF-3.3': 'kelas-1', 'FIF-3.4': 'kelas-2', 'FIF-4.2': 'kelas-2',
+  'PERPUS-4.2': 'diskusi', 'PERPUS-4.3': 'diskusi', 'PERPUS-1.1': 'lab-multimedia', 'PERPUS-2.1': 'baca-kelompok',
+};
+const REPORT_PHOTO: Record<string, string> = {
+  STATUS_MISMATCH: 'laporan-status', FACILITY_DAMAGE: 'laporan-fasilitas', CLEANLINESS: 'laporan-kebersihan',
+};
 
 const HOUR = 3600_000;
 // Semua data demo relatif terhadap WAKTU SEED (agar status/jadwal selalu "hari ini" saat demo).
@@ -66,6 +91,8 @@ async function main() {
   const rooms: { id: string; capacity: number }[] = [];
   for (const [b, number, name, floor, capacity, fs] of roomDefs) {
     const buildingId = buildings[b];
+    const photoKey = ROOM_PHOTO[`${b}-${number}`];
+    const photoUrl = photoKey ? copySeedImage(photoKey, 'rooms') : null;
     const room = await prisma.room.upsert({
       where: { buildingId_number: { buildingId, number } },
       update: {},
@@ -74,7 +101,7 @@ async function main() {
         qrCode: `myruang:room:${b}-${number}`.toLowerCase(),
         description: `Ruang ${name ?? number} lantai ${floor}.`,
         facilities: { create: fs.map((f) => ({ facilityId: fac[f], quantity: f === 'PC' ? capacity : 1 })) },
-        images: { create: [{ url: `/uploads/rooms/${b}-${number}-1.jpg`, sortOrder: 0 }] },
+        images: photoUrl ? { create: [{ url: photoUrl, sortOrder: 0 }] } : undefined,
       },
     });
     rooms.push({ id: room.id, capacity });
@@ -152,7 +179,7 @@ async function main() {
     await prisma.report.create({
       data: {
         code: `RP-${1030 + i}`, roomId: rooms[i % rooms.length].id, userId: students[i % students.length].id,
-        category: cats[i % 3], description: 'Data contoh laporan ketidaksesuaian.', photoUrl: `/uploads/reports/seed-${i}.jpg`,
+        category: cats[i % 3], description: 'Data contoh laporan ketidaksesuaian.', photoUrl: copySeedImage(REPORT_PHOTO[cats[i % 3]], 'reports'),
         claimedStatus: i % 3 === 0 ? 'OCCUPIED' : null, status, createdAt,
         reviewedById: pending ? null : admins[0].id, reviewedAt: pending ? null : new Date(createdAt.getTime() + 2 * HOUR),
         adminNote: pending ? null : 'Ditinjau (seed).',
