@@ -88,6 +88,13 @@ function RejectDialog({ report, onClose, onDone }: { report: Report; onClose: ()
   )
 }
 
+/** Foto bukti; bila berkas hilang/tak terbaca tampil pesan (bukan ikon gambar rusak). */
+function EvidencePhoto({ url, code }: { url: string; code: string }) {
+  const [failed, setFailed] = useState(false)
+  if (failed) return <p className="rounded-md bg-bg-subtle px-3 py-2 text-sm text-text-secondary">Foto bukti tidak dapat dimuat.</p>
+  return <img src={assetUrl(url)} alt={`Foto bukti laporan ${code}`} onError={() => setFailed(true)} className="max-h-64 w-full rounded-md border border-border object-cover" />
+}
+
 function DetailPanel({ report, onReviewed }: { report: Report; onReviewed: () => void }) {
   const review = useReview()
   const toast = useToast()
@@ -117,7 +124,7 @@ function DetailPanel({ report, onReviewed }: { report: Report; onReviewed: () =>
         <ReviewPill status={report.status} />
       </div>
       {report.photoUrl ? (
-        <img src={assetUrl(report.photoUrl)} alt={`Foto bukti laporan ${report.code}`} className="max-h-64 w-full rounded-md border border-border object-cover" />
+        <EvidencePhoto key={report.id} url={report.photoUrl} code={report.code} />
       ) : (
         <p className="rounded-md bg-bg-subtle px-3 py-2 text-sm text-text-secondary">Tidak ada foto bukti.</p>
       )}

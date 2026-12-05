@@ -24,3 +24,6 @@ docs/final/build/node_modules/
 
 # Pengecualian: skrip pembuat .docx harus ikut di-commit
 !docs/final/build/
+
+# Catatan kerja pribadi (tidak untuk repositori)
+docs/CONTINUATION_PROMPT.md

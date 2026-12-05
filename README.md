@@ -20,6 +20,33 @@ Mencari ruang kelas atau ruang belajar yang kosong biasanya berarti berkeliling 
 - Pengelolaan akun, sinkronisasi kalender, dan audit log
 - Laporan pemanfaatan ruangan dengan grafik, heatmap, dan ekspor Excel/CSV
 
+## Tampilan
+
+**Aplikasi mobile (mahasiswa)**
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/mobile-03-beranda.png" width="180" alt="Beranda"><br><sub>Beranda</sub></td>
+    <td align="center"><img src="docs/screenshots/mobile-04-cari.png" width="180" alt="Pencarian dengan filter"><br><sub>Cari + filter</sub></td>
+    <td align="center"><img src="docs/screenshots/mobile-05-detail.png" width="180" alt="Detail ruangan"><br><sub>Detail ruangan</sub></td>
+    <td align="center"><img src="docs/screenshots/mobile-06-booking.png" width="180" alt="Pemesanan ruangan"><br><sub>Pemesanan</sub></td>
+    <td align="center"><img src="docs/screenshots/mobile-07-jadwal.png" width="180" alt="Jadwal terpadu"><br><sub>Jadwal</sub></td>
+  </tr>
+</table>
+
+**Dasbor web (admin)**
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/admin-01-dashboard.png" alt="Dashboard admin"><br><sub>Dashboard</sub></td>
+    <td><img src="docs/screenshots/admin-02-ruangan.png" alt="Pengelolaan ruangan"><br><sub>Pengelolaan ruangan dan QR</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/admin-03-moderasi.png" alt="Moderasi laporan"><br><sub>Moderasi laporan</sub></td>
+    <td><img src="docs/screenshots/admin-04-laporan.png" alt="Laporan pemanfaatan"><br><sub>Laporan pemanfaatan</sub></td>
+  </tr>
+</table>
+
 ## Teknologi
 
 | Bagian | Teknologi |
@@ -92,11 +119,26 @@ Emulator Android memakai alamat bawaan `http://10.0.2.2:3000`, jadi `--dart-defi
 
 Kata sandi mengikuti `SEED_PASSWORD` di `backend/.env` (nilai bawaan `.env.example`: `MyRuang-Dev-2026!`). Dasbor web hanya dapat diakses oleh admin.
 
+### Mode demo (tanggal tetap)
+
+Untuk peragaan, jalankan backend dengan jam yang dikunci ke **26 Desember 2026 pukul 10.00 WIB** agar data contoh tidak pernah basi dan tidak perlu di-seed ulang setiap kali:
+
+```powershell
+cd backend
+npm run demo:reset   # sekali: menghapus SELURUH data lokal lalu seed untuk 26 Des 2026
+npm run demo         # menggantikan `npm run dev`
+```
+
+Aplikasi mobile versi web dapat dibuka langsung di Chrome tanpa emulator: bangun sekali dengan `cd mobile; flutter build web`, lalu buka http://localhost:3000 (backend menyajikannya dari alamat yang sama). Kamera tidak tersedia di browser, jadi check-in memakai kode manual.
+
+Mode normal (`npm run dev`) memakai jam sungguhan, dan data contohnya dibuat dengan `npm run prisma:seed` (relatif terhadap waktu seed dijalankan).
+
 ### Mereset data contoh
 ```powershell
 cd backend
-npx prisma migrate reset   # menghapus SELURUH data di database lokal, lalu menjalankan seed
+npm run demo:reset         # data tanggal demo; atau: npx prisma migrate reset (jam sungguhan)
 ```
+Keduanya menghapus **seluruh data** di database lokal. Hentikan backend terlebih dahulu.
 
 ### Pemecahan masalah
 - **Docker gagal start:** hapus `%LOCALAPPDATA%\docker-secrets-engine\engine.sock*`, lalu mulai ulang Docker Desktop.
@@ -106,7 +148,7 @@ npx prisma migrate reset   # menghapus SELURUH data di database lokal, lalu menj
 ## Pengujian
 
 ```powershell
-cd backend; npm test            # 246 tes (membutuhkan PostgreSQL yang sudah di-migrasi dan di-seed)
+cd backend; npm test            # 250 tes (membutuhkan PostgreSQL yang sudah di-migrasi dan di-seed)
 cd ..\admin; npx vitest run     # 78 tes
 cd ..\mobile; flutter test      # 110 tes
 cd ..\e2e; npm test             # 19 skenario end-to-end
@@ -125,7 +167,7 @@ Uji beban: 504 koneksi WebSocket bersamaan tanpa galat, propagasi status p99 55 
 ## Batasan saat ini
 
 - Notifikasi push (FCM) dan sinkronisasi Google Calendar tersedia sebagai adapter dengan mode tiruan; keduanya belum diuji ke layanan sebenarnya karena membutuhkan kredensial.
-- Aplikasi mobile baru diuji melalui pengujian otomatis dan koneksi ke backend nyata; belum diuji di perangkat fisik.
+- Aplikasi mobile sudah dijalankan di emulator Android dan di Chrome (versi web), tetapi belum diuji di HP fisik. Pemindaian QR lewat kamera belum diuji ke QR sungguhan.
 - Untuk produksi, backend perlu dipasang di belakang HTTPS.
 
 ## Tim

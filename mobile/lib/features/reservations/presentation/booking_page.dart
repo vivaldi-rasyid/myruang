@@ -324,20 +324,27 @@ class _SlotChip extends StatelessWidget {
     final c = context.colors;
     if (enabled) return AppFilterChip(label: label, selected: selected, onTap: onTap);
     // Slot penuh/lewat: pudar + coret + label "tidak tersedia" untuk pembaca layar.
+    // Tinggi 48 = sama dengan area sentuh chip aktif (AppFilterChip) agar baris Wrap sejajar.
     return Semantics(
       label: '$label, tidak tersedia',
       excludeSemantics: true,
-      child: Container(
-        // Tanpa `alignment` (membuat Container melebar penuh di Wrap); tinggi ±40 lewat padding.
-        padding: const EdgeInsets.symmetric(horizontal: AppSpace.s4, vertical: 10),
-        decoration: BoxDecoration(
-          color: c.bgSubtle,
-          borderRadius: BorderRadius.circular(AppRadius.full),
-          border: Border.all(color: c.borderDefault),
+      child: SizedBox(
+        height: 48,
+        child: Align(
+          widthFactor: 1,
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 40),
+            padding: const EdgeInsets.symmetric(horizontal: AppSpace.s4, vertical: 10),
+            decoration: BoxDecoration(
+              color: c.bgSubtle,
+              borderRadius: BorderRadius.circular(AppRadius.full),
+              border: Border.all(color: c.borderDefault),
+            ),
+            child: Text(label,
+                style: AppText.label.copyWith(
+                    color: c.textMuted, decoration: TextDecoration.lineThrough)),
+          ),
         ),
-        child: Text(label,
-            style: AppText.label.copyWith(
-                color: c.textMuted, decoration: TextDecoration.lineThrough)),
       ),
     );
   }
