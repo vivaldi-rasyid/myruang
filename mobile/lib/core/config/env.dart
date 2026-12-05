@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
+
 /// Konfigurasi lingkungan, diisi saat build/run lewat `--dart-define`.
 ///
 /// Contoh: `flutter run --dart-define=API_BASE_URL=http://10.0.2.2:3000`
@@ -5,10 +7,13 @@
 class Env {
   const Env._();
 
-  static const String apiBaseUrl = String.fromEnvironment(
-    'API_BASE_URL',
-    defaultValue: 'http://10.0.2.2:3000',
-  );
+  static const String _apiBaseUrlDefine = String.fromEnvironment('API_BASE_URL');
+
+  /// `--dart-define=API_BASE_URL` bila diisi. Bila kosong: di web = origin halaman
+  /// (backend menyajikan web yang sama → tanpa CORS); di Android emulator = host.
+  static String get apiBaseUrl => _apiBaseUrlDefine.isNotEmpty
+      ? _apiBaseUrlDefine
+      : (kIsWeb ? Uri.base.origin : 'http://10.0.2.2:3000');
 
   static const String apiPrefix = '/api/v1';
 

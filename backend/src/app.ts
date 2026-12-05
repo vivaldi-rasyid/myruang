@@ -11,7 +11,8 @@ import errorHandler from './plugins/error-handler.js';
 import authPlugin from './plugins/auth.js';
 import realtimePlugin from './plugins/realtime.js';
 import fastifyStatic from '@fastify/static';
-import { mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync } from 'node:fs';
+import path from 'node:path';
 import { AppError } from './lib/errors.js';
 import swaggerPlugin from './plugins/swagger.js';
 import { registerModules } from './modules/index.js';
@@ -49,7 +50,8 @@ export async function buildApp(opts: BuildOptions = {}) {
     reply.header('x-request-id', req.id);
   });
 
-  await app.register(helmet, { contentSecurityPolicy: false });
+  // CORP bawaan Helmet = same-origin → foto /uploads (port API) diblokir saat ditampilkan di admin web (origin lain). CORS tetap membatasi fetch/XHR.
+  await app.register(helmet, { contentSecurityPolicy: false, crossOriginResourcePolicy: { policy: "cross-origin" } });
   // Default @fastify/cors hanya GET,HEAD,POST → preflight PUT/PATCH/DELETE dari admin web gagal di browser.
   await app.register(cors, {
     origin: config.corsOrigins,
@@ -69,6 +71,10 @@ export async function buildApp(opts: BuildOptions = {}) {
   // Foto ruangan: file statis publik (nama UUID acak; tidak ada listing direktori)
   mkdirSync(config.uploadDir, { recursive: true });
   await app.register(fastifyStatic, { root: config.uploadDir, prefix: '/uploads/', index: false, list: false, decorateReply: false, cacheControl: true, maxAge: '1h' });
+  // Web Flutter (mahasiswa + admin) disajikan dari origin yang sama dengan API → tanpa CORS; hanya bila sudah di-build.
+  if (process.env.NODE_ENV !== 'test' && existsSync(path.join(config.webDir, 'index.html'))) {
+    await app.register(fastifyStatic, { root: config.webDir, prefix: '/', index: ['index.html'], list: false, decorateReply: false, wildcard: true, cacheControl: true, maxAge: 0 });
+  }
   await app.register(swaggerPlugin);
   await app.register(registerModules, { loginRateMax: opts.loginRateMax ?? 10 });
   return app;

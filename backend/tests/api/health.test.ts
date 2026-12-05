@@ -33,6 +33,10 @@ describe('health', () => {
     const bad = await app.inject({ url: '/health', headers: { 'x-request-id': 'x y\nz' } });
     expect(bad.headers['x-request-id']).not.toBe('x y\nz');
   });
+  it('CORP cross-origin agar foto /uploads tampil di admin web (bug 11 gladi perangkat)', async () => {
+    const r = await app.inject('/health');
+    expect(r.headers['cross-origin-resource-policy']).toBe('cross-origin');
+  });
   it('header keamanan helmet aktif', async () => {
     const r = await app.inject('/health');
     expect(r.headers['x-content-type-options']).toBe('nosniff');

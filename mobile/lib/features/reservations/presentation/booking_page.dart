@@ -327,9 +327,8 @@ class _SlotChip extends StatelessWidget {
       label: '$label, tidak tersedia',
       excludeSemantics: true,
       child: Container(
-        constraints: const BoxConstraints(minHeight: 40),
-        padding: const EdgeInsets.symmetric(horizontal: AppSpace.s4),
-        alignment: Alignment.center,
+        // Tanpa `alignment` (membuat Container melebar penuh di Wrap); tinggi ±40 lewat padding.
+        padding: const EdgeInsets.symmetric(horizontal: AppSpace.s4, vertical: 10),
         decoration: BoxDecoration(
           color: c.bgSubtle,
           borderRadius: BorderRadius.circular(AppRadius.full),

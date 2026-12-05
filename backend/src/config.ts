@@ -18,6 +18,8 @@ const schema = z.object({
   /** Swagger UI di /docs; default mati di production */
   /** folder upload foto ruangan (relatif ke cwd atau absolut) */
   UPLOAD_DIR: z.string().default('uploads'),
+  /** folder hasil `flutter build web` yang disajikan di `/` (kosong/tak ada = tidak disajikan) */
+  WEB_DIR: z.string().default("../mobile/build/web"),
   UPLOAD_MAX_MB: z.coerce.number().min(0.1).max(20).default(5),
   /** kunci enkripsi kredensial kalender (AES-256-GCM); kosong = diturunkan dari JWT_REFRESH_SECRET (dev saja) */
   CALENDAR_ENC_KEY: z.string().min(16).optional(),
@@ -38,6 +40,7 @@ export const config = {
   docsEnabled: (parsed.DOCS_ENABLED ?? (parsed.NODE_ENV === 'production' ? 'false' : 'true')) === 'true',
   allowedEmailDomains: parsed.ALLOWED_EMAIL_DOMAINS.split(',').map((s) => s.trim().toLowerCase()),
   uploadDir: path.resolve(parsed.UPLOAD_DIR),
+  webDir: path.resolve(parsed.WEB_DIR),
   version: process.env.npm_package_version ?? '0.1.0',
 };
 export type Config = typeof config;
