@@ -78,6 +78,19 @@ git clone https://github.com/vivaldi-rasyid/myruang.git
 cd myruang
 ```
 
+### Cara tercepat (Windows)
+
+Klik dua kali **`run-demo.bat`** (atau jalankan `.\run-demo.ps1` di PowerShell). Skrip ini menyiapkan semuanya sendiri: menyalakan Docker dan database, membuat berkas `.env` bila belum ada, memasang dependensi, menyiapkan data demo (tanggal tetap 26 Des 2026), membangun versi web aplikasi mobile bila perlu, menyalakan backend dan dasbor admin, lalu membuka Chrome. Sandi dan alamat ditampilkan di akhir.
+
+| Perintah | Fungsi |
+|---|---|
+| `.\run-demo.ps1` | Menjalankan semuanya (bertanya apakah data demo di-reset) |
+| `.\run-demo.ps1 -Reset` | Selalu mulai dari data awal, tanpa bertanya |
+| `.\run-demo.ps1 -NoReset` | Memakai data yang ada |
+| `.\run-demo.ps1 -Stop` atau `stop-demo.bat` | Mematikan backend, admin, dan database |
+
+Prasyarat tetap: Git, Docker Desktop, Node.js 20+, dan Flutter (hanya untuk membangun versi web mobile satu kali). Langkah manual di bawah ini untuk yang ingin menjalankan setiap bagian sendiri.
+
 **1. Database**
 ```powershell
 cd infra

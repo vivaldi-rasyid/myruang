@@ -2,6 +2,9 @@
 
 Panduan peragaan MyRuang (±10 menit): menelusuri seluruh fitur utama (UC1–UC10) secara berurutan. Semua langkah sudah diuji otomatis (E2E), tetapi sebaiknya dicoba sekali sebelum diperagakan.
 
+## 0. Cara tercepat (hari H)
+Klik dua kali `run-demo.bat` di folder utama (atau `.\run-demo.ps1`). Skrip menyiapkan database, data demo (26 Des 2026), backend, admin, lalu membuka Chrome: aplikasi mobile di jendela seukuran ponsel (`http://localhost:3000`) dan dasbor admin (`http://localhost:5173`). Selesai demo: `stop-demo.bat`. Bagian di bawah adalah langkah manual yang setara.
+
 ## 1. Persiapan (sekali, ±10 menit)
 ```powershell
 # 1) Database
