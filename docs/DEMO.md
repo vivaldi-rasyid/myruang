@@ -1,6 +1,6 @@
 # Panduan & Skrip Demo MyRuang (±10 menit)
 
-Dirancang untuk presentasi tugas IMPAL: menunjukkan **use case UC1–UC10** dari SKPL/DPPL secara berurutan. Semua langkah sudah diuji otomatis (E2E 9.3), tetapi **gladi bersih sekali** sebelum tampil.
+Panduan peragaan MyRuang (±10 menit): menelusuri seluruh fitur utama (UC1–UC10) secara berurutan. Semua langkah sudah diuji otomatis (E2E), tetapi sebaiknya dicoba sekali sebelum diperagakan.
 
 ## 1. Persiapan (sekali, ±10 menit)
 ```powershell
@@ -16,7 +16,7 @@ npm run dev                            # http://localhost:3000  (dokumentasi API
 # 3) Admin web
 cd ..\admin; npm i; npm run dev        # http://localhost:5173
 ```
-- **Data segar untuk tiap presentasi:** seed membuat reservasi/laporan/status relatif terhadap waktu seed. Bila sudah beberapa hari, buat DB baru (`npx prisma migrate reset` — menghapus semua data dev, butuh keputusan Anda) lalu seed ulang.
+- **Data segar untuk tiap peragaan:** seed membuat reservasi/laporan/status relatif terhadap waktu seed. Bila sudah beberapa hari, buat DB baru (`npx prisma migrate reset` — menghapus semua data dev) lalu seed ulang.
 - **Akun:** admin `admin.demo@telkomuniversity.ac.id`; mahasiswa mis. `aulia.rahma@student.telkomuniversity.ac.id` — kata sandi = nilai `SEED_PASSWORD` (default dev jika tak diisi: lihat `backend/prisma/seed.ts`).
 - **Aplikasi mobile (gunakan APK *debug* untuk demo lokal):** Android hanya mengizinkan HTTP polos (tanpa TLS) pada build debug; APK *release* hanya bisa menghubungi server HTTPS.
   - **Emulator Android:** `cd mobile; flutter build apk --debug` → `build/app/outputs/flutter-apk/app-debug.apk` (alamat bawaan `http://10.0.2.2:3000` = host dari emulator). Instal: `adb install -r app-debug.apk`.

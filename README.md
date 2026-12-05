@@ -1,62 +1,133 @@
 # MyRuang
-Aplikasi pantau & booking ruangan kosong Telkom University (tugas IMPAL).
-Mahasiswa memakai aplikasi **mobile** (cari ruangan, status real-time, booking, check-in/out dengan QR, lapor, jadwal); admin memakai **web** (ruangan + QR, moderasi, akun, kalender, laporan pemanfaatan, audit log).
 
-| Bagian | Folder | Menjalankan |
-|---|---|---|
-| Mobile (Flutter) | `mobile/` | `flutter pub get && flutter run` (API: `--dart-define=API_BASE_URL=http://<host>:3000`) |
-| Backend (Node/TS, Fastify, Prisma) | `backend/` | `cp .env.example .env && npm i && npx prisma migrate deploy && npm run prisma:seed && npm run dev` |
-| Admin (React) | `admin/` | `npm i && npm run dev` (http://localhost:5173) |
-| Database (PostgreSQL 16) | `infra/` | `cp .env.example .env && docker compose up -d db` |
-| E2E (Playwright, Chrome) | `e2e/` | `npm i && npm test` |
-| Load test (504 koneksi WS) | `loadtest/` | `npm i && node ws500.mjs` |
+Aplikasi untuk memantau dan memesan ruangan kosong di Telkom University secara real-time.
 
-## Menjalankan dari nol (hari H)
-Prasyarat: Git, Docker Desktop, Node.js 20+, Flutter (untuk aplikasi mobile). Perintah di PowerShell.
+Mencari ruang kelas atau ruang belajar yang kosong biasanya berarti berkeliling gedung. MyRuang menampilkan status setiap ruangan (**Tersedia**, **Dipesan**, **Terisi**) yang diperbarui langsung dari kombinasi data kalender, pemesanan, check-in, dan laporan pengguna.
+
+## Fitur
+
+**Aplikasi mobile (mahasiswa)**
+- Pencarian ruangan dengan filter gedung, kapasitas, dan fasilitas
+- Status ruangan real-time dan prediksi keramaian per jam
+- Pemesanan ruangan tanpa bentrok jadwal
+- Check-in dan check-out dengan QR code atau kode manual
+- Pelaporan status ruangan yang tidak sesuai, lengkap dengan foto
+- Jadwal terpadu dengan kalender, notifikasi, dan ruangan tersimpan
+
+**Dasbor web (admin)**
+- Pengelolaan ruangan, pembuatan dan pencetakan QR code
+- Moderasi laporan pengguna dan antrean anomali
+- Pengelolaan akun, sinkronisasi kalender, dan audit log
+- Laporan pemanfaatan ruangan dengan grafik, heatmap, dan ekspor Excel/CSV
+
+## Teknologi
+
+| Bagian | Teknologi |
+|---|---|
+| Mobile | Flutter, Riverpod, go_router, Dio |
+| Backend | Node.js 20+, TypeScript, Fastify 5, Zod, Prisma 6, Socket.IO |
+| Admin web | React 19, Vite, TypeScript, Tailwind CSS v4, TanStack Query, Recharts |
+| Database | PostgreSQL 16 (Docker Compose) |
+| Pengujian | Vitest, Flutter test, Playwright |
+
+## Struktur repositori
+
+| Folder | Isi |
+|---|---|
+| `mobile/` | Aplikasi Flutter |
+| `backend/` | REST API dan WebSocket (`/api/v1`), skema database, seed |
+| `admin/` | Dasbor web admin |
+| `infra/` | Docker Compose untuk PostgreSQL |
+| `e2e/` | Pengujian end-to-end (Playwright) |
+| `loadtest/` | Uji beban WebSocket |
+| `docs/` | Dokumentasi, desain, dan laporan pengujian |
+
+## Memulai
+
+Prasyarat: Git, Docker Desktop, Node.js 20+, dan Flutter (untuk aplikasi mobile). Perintah di bawah memakai PowerShell.
 
 ```powershell
 git clone https://github.com/vivaldi-rasyid/myruang.git
 cd myruang
+```
 
-# 1) Database (PostgreSQL 16)
+**1. Database**
+```powershell
 cd infra
-copy .env.example .env          # POSTGRES_PASSWORD harus SAMA dengan yang ada di DATABASE_URL backend
+copy .env.example .env     # sandi database harus sama dengan DATABASE_URL di backend
 docker compose up -d db
+```
 
-# 2) Backend  -> http://localhost:3000  (dokumentasi API: /docs)
+**2. Backend** — http://localhost:3000, dokumentasi API di `/docs`
+```powershell
 cd ..\backend
-copy .env.example .env          # sesuaikan password di DATABASE_URL (default "change_me" sudah cocok dengan infra/.env.example)
+copy .env.example .env
 npm i
 npx prisma migrate deploy
-npm run prisma:seed             # data demo relatif terhadap waktu seed
+npm run prisma:seed        # data contoh, relatif terhadap waktu seed dijalankan
 npm run dev
+```
 
-# 3) Admin web (terminal baru)  -> http://localhost:5173
+**3. Dasbor admin** (terminal baru) — http://localhost:5173
+```powershell
 cd ..\admin
 npm i
 npm run dev
 ```
 
-- **Akun admin:** `admin.demo@telkomuniversity.ac.id`; **mahasiswa:** `aulia.rahma@student.telkomuniversity.ac.id`. Kata sandi = `SEED_PASSWORD` di `backend/.env` (default dev: `MyRuang-Dev-2026!`).
-- **Mobile (Android):** `cd mobile; flutter pub get; flutter run --dart-define=API_BASE_URL=http://<IP-laptop>:3000` (emulator: `http://10.0.2.2:3000`, bawaan). Untuk HP fisik, gunakan APK/`flutter run` mode **debug** dan izinkan port 3000 di firewall.
-- Seed dijalankan ulang di hari H agar status/jadwal tampak "hari ini": `npx prisma migrate reset` (menghapus semua data dev) lalu `npm run prisma:seed`.
-- Docker gagal start? Hapus `%LOCALAPPDATA%\docker-secrets-engine\engine.sock*` lalu mulai ulang Docker Desktop.
-- Skrip demo per use case: [`docs/DEMO.md`](docs/DEMO.md).
-
-## Dokumen
-- **Demo:** [`docs/DEMO.md`](docs/DEMO.md) — persiapan, akun, skrip ±10 menit per use case, rencana cadangan.
-- **SKPL & DPPL final:** [`docs/final/`](docs/final/) (`.md` dan `.docx`).
-- **Progres, keputusan, bug:** [`PROJECT_PROGRESS.md`](PROJECT_PROGRESS.md); roadmap `docs/04_MASTER_ROADMAP.md`; RTM `docs/03_RTM.md`.
-- **Desain:** Figma (lihat `docs/design/figma-index.md`), ERD `docs/design/erd.md`, konvensi API `docs/design/api-conventions.md`, kontrak mesin `docs/api/openapi.json`, logo `docs/design/logo/`.
-- **Laporan pengujian:** `docs/test/` (unit, API/widget, E2E, NFR, paket SUS).
-
-## Pengujian cepat
+**4. Aplikasi mobile** (terminal baru)
 ```powershell
-cd backend; npm test            # 246 tes (butuh Postgres + migrasi + seed)
-cd ..\admin; npx vitest run      # 78 tes
-cd ..\mobile; flutter test       # 110 tes
-cd ..\e2e; npm test              # 19 skenario E2E (use case UC1–UC10)
+cd ..\mobile
+flutter pub get
+flutter run --dart-define=API_BASE_URL=http://<IP-komputer>:3000
+```
+Emulator Android memakai alamat bawaan `http://10.0.2.2:3000`, jadi `--dart-define` tidak perlu diisi. Untuk HP fisik, gunakan IP komputer di jaringan yang sama, izinkan port 3000 di firewall, dan jalankan dalam mode debug (koneksi HTTP tanpa TLS hanya diizinkan pada build debug).
+
+### Akun contoh
+
+| Peran | Email |
+|---|---|
+| Admin | `admin.demo@telkomuniversity.ac.id` |
+| Mahasiswa | `aulia.rahma@student.telkomuniversity.ac.id` |
+
+Kata sandi mengikuti `SEED_PASSWORD` di `backend/.env` (nilai bawaan `.env.example`: `MyRuang-Dev-2026!`). Dasbor web hanya dapat diakses oleh admin.
+
+### Mereset data contoh
+```powershell
+cd backend
+npx prisma migrate reset   # menghapus SELURUH data di database lokal, lalu menjalankan seed
 ```
 
-## Batasan yang diketahui
-Push FCM dan Google Calendar belum diuji ke layanan nyata (butuh kredensial; tersedia adapter + mode tiruan); UI mobile belum diuji pada perangkat/emulator nyata; SUS belum diukur; TLS dipasang saat deployment. Rincian: laporan `docs/test/9.4-nfr-test-report.md`.
+### Pemecahan masalah
+- **Docker gagal start:** hapus `%LOCALAPPDATA%\docker-secrets-engine\engine.sock*`, lalu mulai ulang Docker Desktop.
+- **Aplikasi mobile tidak terhubung ke backend:** periksa `API_BASE_URL`, IP komputer, dan firewall port 3000.
+- **Kamera QR tidak berfungsi:** gunakan kode manual `MRQ-…` yang tampil di dialog QR pada dasbor admin.
+
+## Pengujian
+
+```powershell
+cd backend; npm test            # 246 tes (membutuhkan PostgreSQL yang sudah di-migrasi dan di-seed)
+cd ..\admin; npx vitest run     # 78 tes
+cd ..\mobile; flutter test      # 110 tes
+cd ..\e2e; npm test             # 19 skenario end-to-end
+```
+
+Uji beban: 504 koneksi WebSocket bersamaan tanpa galat, propagasi status p99 55 ms, REST p99 di bawah 0,9 detik pada 200 koneksi.
+
+## Dokumentasi
+
+- [Panduan demo](docs/DEMO.md): persiapan dan alur penggunaan per fitur
+- [Spesifikasi dan desain perangkat lunak](docs/final/) (`.md` dan `.docx`)
+- [Konvensi API](docs/design/api-conventions.md), [ERD](docs/design/erd.md), [kontrak OpenAPI](docs/api/openapi.json)
+- [Laporan pengujian](docs/test/)
+- [Catatan pengembangan dan keputusan teknis](PROJECT_PROGRESS.md)
+
+## Batasan saat ini
+
+- Notifikasi push (FCM) dan sinkronisasi Google Calendar tersedia sebagai adapter dengan mode tiruan; keduanya belum diuji ke layanan sebenarnya karena membutuhkan kredensial.
+- Aplikasi mobile baru diuji melalui pengujian otomatis dan koneksi ke backend nyata; belum diuji di perangkat fisik.
+- Untuk produksi, backend perlu dipasang di belakang HTTPS.
+
+## Tim
+
+Salman Baihaqi, Muhammad Vivaldi Rasyid, Dzikra Langit Nandiasa.
