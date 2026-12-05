@@ -18,6 +18,7 @@ import '../../../core/widgets/state_views.dart';
 import '../../reservations/domain/reservation.dart';
 import '../../reservations/presentation/reservation_providers.dart';
 import '../../rooms/presentation/room_providers.dart';
+import '../../../core/utils/app_clock.dart';
 
 /// Argumen: `upcoming` | `active` | `history`.
 final myBookingsProvider =
@@ -191,7 +192,7 @@ class _BookingCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final now = DateTime.now().toUtc();
+    final now = AppClock.now().toUtc();
     final (label, bg, fg) = _pill(c);
     final canCheckIn = !now.isBefore(r.checkInOpensAt);
     return Container(

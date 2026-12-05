@@ -19,6 +19,7 @@ import '../../rooms/presentation/room_providers.dart';
 import '../domain/reservation.dart';
 import 'reservation_providers.dart';
 import '../../schedule/presentation/prediction_card.dart';
+import '../../../core/utils/app_clock.dart';
 
 class RoomDetailPage extends ConsumerStatefulWidget {
   const RoomDetailPage(this.roomId, {super.key});
@@ -196,7 +197,7 @@ class _RoomDetailPageState extends ConsumerState<RoomDetailPage> {
                               style: AppText.bodyMedium.copyWith(color: c.textSecondary))),
                     ]),
                     const SizedBox(height: AppSpace.s4),
-                    _Banner(st, bannerText(r, st, d.extras, DateTime.now().toUtc())),
+                    _Banner(st, bannerText(r, st, d.extras, AppClock.now().toUtc())),
                     const SizedBox(height: AppSpace.s4),
                     Wrap(spacing: AppSpace.s2, runSpacing: AppSpace.s2, children: [
                       _Pill(LucideIcons.users, '${r.capacity} orang'),

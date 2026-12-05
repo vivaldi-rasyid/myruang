@@ -27,6 +27,13 @@ describe('health', () => {
     const g = await app.inject({ url: '/health', headers: { origin: 'http://localhost:5173' } });
     expect(String(g.headers['access-control-expose-headers'])).toContain('Content-Disposition');
   });
+  it('GET /time → jam aplikasi (publik)', async () => {
+    const r = await app.inject('/time');
+    expect(r.statusCode).toBe(200);
+    const b = r.json();
+    expect(b.demo).toBe(false);
+    expect(Math.abs(new Date(b.now).getTime() - Date.now())).toBeLessThan(2000);
+  });
   it('X-Request-Id aman dipakai ulang; yang berbahaya diganti', async () => {
     const ok = await app.inject({ url: '/health', headers: { 'x-request-id': 'abc-12345678' } });
     expect(ok.headers['x-request-id']).toBe('abc-12345678');

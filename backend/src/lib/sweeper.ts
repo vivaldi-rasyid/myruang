@@ -1,6 +1,7 @@
 import type { PrismaClient } from '@prisma/client';
 import type { Realtime } from '../plugins/realtime.js';
 import { notifyUser } from './notify.js';
+import { appNow } from './clock.js';
 
 /**
  * Pekerjaan berkala (dijalankan server.ts tiap menit; fungsi murni agar bisa dites):
@@ -9,7 +10,7 @@ import { notifyUser } from './notify.js';
  *  - siarkan status ruangan yang batas waktunya (mulai/selesai reservasi) baru lewat
  * Notifikasi in-app AUTO_CHECKOUT dikirim di sini; reminder 10 mnt + push FCM = Unit 5E.
  */
-export async function sweep(prisma: PrismaClient, rt: Realtime, now = new Date(), windowMs = 65_000) {
+export async function sweep(prisma: PrismaClient, rt: Realtime, now = appNow(), windowMs = 65_000) {
   const auto = await prisma.$queryRaw<{ room_id: string; user_id: string; code: string }[]>`UPDATE reservations SET status = 'COMPLETED'::"ReservationStatus", auto_checked_out = true, checked_out_at = ends_at, updated_at = now() WHERE status = 'CHECKED_IN'::"ReservationStatus" AND ends_at <= ${now} RETURNING room_id::text, user_id::text, code`;
   const noShow = await prisma.$queryRaw<{ room_id: string }[]>`UPDATE reservations SET status = 'NO_SHOW'::"ReservationStatus", updated_at = now() WHERE status = 'CONFIRMED'::"ReservationStatus" AND ends_at <= ${now} RETURNING room_id::text`;
   const since = new Date(now.getTime() - windowMs);

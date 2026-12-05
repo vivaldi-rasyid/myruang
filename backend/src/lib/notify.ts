@@ -1,6 +1,7 @@
 import type { NotificationType, Prisma, PrismaClient } from '@prisma/client';
 import type { Realtime } from '../plugins/realtime.js';
 import { sendPushToUser } from './push.js';
+import { appNow } from './clock.js';
 
 export interface NotifyInput { type: NotificationType; title: string; body: string; data?: Prisma.InputJsonValue }
 
@@ -27,6 +28,6 @@ export async function notifyAdmins(db: PrismaClient, rt: Realtime, n: NotifyInpu
     if (!admins.length) return;
     await db.notification.createMany({ data: admins.map((a) => ({ userId: a.id, type: n.type, title: n.title, body: n.body, data: n.data })) });
     for (const a of admins) void sendPushToUser(db, a.id, { title: n.title, body: n.body, data: pushData(n.data) });
-    rt.pushNotification('admins', { type: n.type, title: n.title, body: n.body, data: n.data ?? null, createdAt: new Date().toISOString() });
+    rt.pushNotification('admins', { type: n.type, title: n.title, body: n.body, data: n.data ?? null, createdAt: appNow().toISOString() });
   } catch { /* abaikan */ }
 }

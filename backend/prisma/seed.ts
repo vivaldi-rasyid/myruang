@@ -1,9 +1,11 @@
 // Seed dev MyRuang — data sintetis deterministik (bukan data nyata). Jalankan: npm run prisma:seed
 import 'dotenv/config';
-import { PrismaClient, type Prisma } from '@prisma/client';
+import { type Prisma } from '@prisma/client';
+import { createPrisma } from '../src/lib/db.js';
 import bcrypt from 'bcryptjs';
 
-const prisma = new PrismaClient();
+// createPrisma(): bila DEMO_NOW diisi (npm run demo:reset), createdAt/updatedAt otomatis ikut tanggal demo.
+const prisma = createPrisma();
 const PASSWORD = process.env.SEED_PASSWORD ?? 'MyRuang-Dev-2026!';
 
 // PRNG deterministik agar seed bisa diulang

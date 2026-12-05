@@ -2,6 +2,7 @@ import type { AnomalyType, PrismaClient } from '@prisma/client';
 import type { Realtime } from '../plugins/realtime.js';
 import { notifyAdmins } from './notify.js';
 import { numSetting, SETTINGS } from './settings.js';
+import { appNow } from './clock.js';
 
 const MIN = 60_000;
 export const SHORT_MIN = 2;          // < 2 menit (A-11)
@@ -14,7 +15,7 @@ export const FLAP_WINDOW_MIN = 15;
  * FR-X02 (AI-2) — heuristik sederhana (A-11), bukan ML. Idempoten: satu bendera per (reservasi, jenis).
  * Memeriksa sesi COMPLETED dalam `lookbackH` jam terakhir + pola status berkedip. Bendera masuk antrean moderasi (/admin/anomalies).
  */
-export async function detectAnomalies(prisma: PrismaClient, rt: Realtime | null, now = new Date(), lookbackH = 24) {
+export async function detectAnomalies(prisma: PrismaClient, rt: Realtime | null, now = appNow(), lookbackH = 24) {
   const maxDur = await numSetting(prisma, ...SETTINGS.maxDurationMinutes);
   const dur = (a: Date, b: Date) => (b.getTime() - a.getTime()) / MIN;
 

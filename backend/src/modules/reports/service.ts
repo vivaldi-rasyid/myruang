@@ -10,6 +10,7 @@ import { removeUploaded, saveImage, sniffImage } from '../../lib/uploads.js';
 import type { Realtime } from '../../plugins/realtime.js';
 import type { Actor } from '../users/service.js';
 import type { AnomalyQuery, CreateFields, MineQuery, ModerationQuery } from './schema.js';
+import { appNow, appNowMs } from '../../lib/clock.js';
 
 export const MAX_PENDING_PER_USER = 5;
 const MIN = 60_000;
@@ -30,7 +31,7 @@ async function newCode(db: Prisma.TransactionClient | PrismaClient) {
     const code = `RP-${randomInt(10000, 100000)}`;
     if (!(await db.report.findUnique({ where: { code }, select: { id: true } }))) return code;
   }
-  return `RP-${Date.now().toString(36).toUpperCase()}`;
+  return `RP-${appNowMs().toString(36).toUpperCase()}`;
 }
 
 /** FR-U05 — laporan mahasiswa. */
@@ -123,7 +124,7 @@ export class ModerationService {
       const r = await tx.report.findUnique({ where: { id }, include: reportInclude });
       if (!r) throw notFound('Laporan');
       if (r.status !== 'PENDING') throw conflict('ALREADY_REVIEWED', 'Laporan ini sudah ditinjau.');
-      const now = new Date();
+      const now = appNow();
       // klaim atomik: hanya satu admin yang berhasil meninjau
       const claimed = await tx.report.updateMany({ where: { id, status: 'PENDING' }, data: { status: decision, reviewedById: actor.id, reviewedAt: now, adminNote: note || null } });
       if (claimed.count === 0) throw conflict('ALREADY_REVIEWED', 'Laporan ini sudah ditinjau.');
@@ -165,7 +166,7 @@ export class ModerationService {
       const a = await tx.anomalyFlag.findUnique({ where: { id } });
       if (!a) throw notFound('Anomali');
       if (a.resolvedAt) throw conflict('ALREADY_RESOLVED', 'Anomali ini sudah ditandai selesai.');
-      await tx.anomalyFlag.update({ where: { id }, data: { resolvedAt: new Date(), resolvedById: actor.id } });
+      await tx.anomalyFlag.update({ where: { id }, data: { resolvedAt: appNow(), resolvedById: actor.id } });
       await writeAudit(tx, { actorId: actor.id, action: 'anomaly.resolve', entityType: 'AnomalyFlag', entityId: id, before: { type: a.type }, ip: actor.ip });
       return { success: true as const };
     });

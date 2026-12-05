@@ -2,6 +2,7 @@ import type { PrismaClient } from '@prisma/client';
 import { decryptSecret } from '../../lib/crypto.js';
 import type { Realtime } from '../../plugins/realtime.js';
 import { providers } from './provider.js';
+import { appNow } from '../../lib/clock.js';
 
 const DAY = 86_400_000;
 export const SYNC_PAST_DAYS = 1;
@@ -14,7 +15,7 @@ export interface SyncResult { id: string; ok: boolean; skipped?: 'BUSY' | 'DISAB
  * Sinkronkan satu kalender → `calendar_events`. Gagal ⇒ status FAILED + pesan, event lama DIPERTAHANKAN (fallback FR-U06).
  * Klaim atomik (SYNCING) mencegah sinkron ganda; klaim basi (>5 mnt) boleh diambil alih.
  */
-export async function syncCalendar(prisma: PrismaClient, rt: Realtime | null, id: string, now = new Date(), force = false): Promise<SyncResult> {
+export async function syncCalendar(prisma: PrismaClient, rt: Realtime | null, id: string, now = appNow(), force = false): Promise<SyncResult> {
   const cal = await prisma.calendarConfig.findUnique({ where: { id }, include: { mappings: { include: { room: { select: { id: true, number: true, deletedAt: true } } } } } });
   if (!cal) return { id, ok: false, skipped: 'NOT_FOUND', events: 0 };
   if (!cal.syncEnabled && !force) return { id, ok: false, skipped: 'DISABLED', events: 0 };
@@ -55,7 +56,7 @@ export async function syncCalendar(prisma: PrismaClient, rt: Realtime | null, id
 }
 
 /** Kalender aktif yang sudah jatuh tempo sinkron (interval per kalender). */
-export async function runDueSyncs(prisma: PrismaClient, rt: Realtime | null, now = new Date()) {
+export async function runDueSyncs(prisma: PrismaClient, rt: Realtime | null, now = appNow()) {
   const cals = await prisma.calendarConfig.findMany({ where: { syncEnabled: true }, select: { id: true, lastSyncAt: true, syncIntervalMin: true, syncStatus: true, updatedAt: true } });
   const due = cals.filter((c) => !c.lastSyncAt || now.getTime() - c.lastSyncAt.getTime() >= c.syncIntervalMin * 60_000)
     // FAILED: coba lagi tiap interval sejak percobaan terakhir (updatedAt), bukan tiap menit

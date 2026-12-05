@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import type { PrismaClient } from '@prisma/client';
 import { SignJWT, importPKCS8 } from 'jose';
 import { config } from '../config.js';
+import { appNowMs } from './clock.js';
 
 export interface PushMessage { title: string; body: string; data?: Record<string, string> }
 export interface PushProviderImpl {
@@ -20,7 +21,7 @@ function loadServiceAccount(): ServiceAccount {
 
 let cached: { token: string; exp: number } | null = null;
 async function accessToken(sa: ServiceAccount): Promise<string> {
-  if (cached && cached.exp - 60_000 > Date.now()) return cached.token;
+  if (cached && cached.exp - 60_000 > appNowMs()) return cached.token;
   const key = await importPKCS8(sa.private_key, 'RS256');
   const jwt = await new SignJWT({ scope: 'https://www.googleapis.com/auth/firebase.messaging' })
     .setProtectedHeader({ alg: 'RS256', typ: 'JWT' }).setIssuer(sa.client_email).setSubject(sa.client_email)
@@ -28,7 +29,7 @@ async function accessToken(sa: ServiceAccount): Promise<string> {
   const r = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: jwt }) });
   if (!r.ok) throw new Error(`Token FCM gagal (${r.status})`);
   const j = (await r.json()) as { access_token: string; expires_in: number };
-  cached = { token: j.access_token, exp: Date.now() + j.expires_in * 1000 };
+  cached = { token: j.access_token, exp: appNowMs() + j.expires_in * 1000 };
   return cached.token;
 }
 

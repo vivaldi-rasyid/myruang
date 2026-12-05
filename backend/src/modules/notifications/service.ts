@@ -4,6 +4,7 @@ import { notFound } from '../../lib/errors.js';
 import { notificationDto } from '../../lib/notify.js';
 import { pageMeta, skipTake } from '../../lib/schemas.js';
 import type { ListQuery } from './schema.js';
+import { appNow } from '../../lib/clock.js';
 
 export class NotificationService {
   constructor(private readonly prisma: PrismaClient) {}
@@ -22,11 +23,11 @@ export class NotificationService {
   async markRead(userId: string, id: string) {
     const n = await this.prisma.notification.findFirst({ where: { id, userId } });
     if (!n) throw notFound('Notifikasi');
-    const row = n.readAt ? n : await this.prisma.notification.update({ where: { id }, data: { readAt: new Date() } });
+    const row = n.readAt ? n : await this.prisma.notification.update({ where: { id }, data: { readAt: appNow() } });
     return notificationDto(row);
   }
   async markAllRead(userId: string) {
-    const r = await this.prisma.notification.updateMany({ where: { userId, readAt: null }, data: { readAt: new Date() } });
+    const r = await this.prisma.notification.updateMany({ where: { userId, readAt: null }, data: { readAt: appNow() } });
     return { updated: r.count, unreadCount: 0 };
   }
 

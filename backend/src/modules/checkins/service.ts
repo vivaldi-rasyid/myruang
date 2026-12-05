@@ -5,6 +5,7 @@ import { numSetting, SETTINGS } from '../../lib/settings.js';
 import type { Realtime } from '../../plugins/realtime.js';
 import { findBlock, newReservationCode, resInclude, toDto } from '../reservations/service.js';
 import type { CheckInBody } from './schema.js';
+import { appNow } from '../../lib/clock.js';
 
 const MIN = 60_000;
 const DEFAULT_WALKIN_MIN = 60;
@@ -14,7 +15,7 @@ export class CheckinService {
   constructor(private readonly prisma: PrismaClient, private readonly rt: Realtime) {}
 
   async checkIn(userId: string, body: z.infer<typeof CheckInBody>) {
-    const now = new Date();
+    const now = appNow();
     const [open, maxDur] = await Promise.all([numSetting(this.prisma, ...SETTINGS.openMinutesBefore), numSetting(this.prisma, ...SETTINGS.maxDurationMinutes)]);
 
     // 1) ruangan: QR (terverifikasi) atau roomId (manual)
@@ -74,7 +75,7 @@ export class CheckinService {
   }
 
   async active(userId: string) {
-    const now = new Date();
+    const now = appNow();
     const r = await this.prisma.reservation.findFirst({ where: { userId, status: 'CHECKED_IN', endsAt: { gt: now } }, include: resInclude });
     if (!r) return { active: null };
     const open = await numSetting(this.prisma, ...SETTINGS.openMinutesBefore);
@@ -82,7 +83,7 @@ export class CheckinService {
   }
 
   async checkOut(userId: string, id: string) {
-    const now = new Date();
+    const now = appNow();
     const r = await this.prisma.reservation.findFirst({ where: { id, userId } });
     if (!r) throw notFound('Pemesanan');
     if (r.status !== 'CHECKED_IN') throw conflict('NOT_CHECKED_IN', 'Anda belum check-in pada pemesanan ini atau sudah check-out.');

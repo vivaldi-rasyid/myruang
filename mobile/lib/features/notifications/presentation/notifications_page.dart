@@ -12,6 +12,7 @@ import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/state_views.dart';
 import '../domain/app_notification.dart';
 import 'notification_providers.dart';
+import '../../../core/utils/app_clock.dart';
 
 /// "5 mnt lalu", "2 jam lalu", "Kemarin, 16:20", "8 Des, 09:05".
 String notificationTime(DateTime createdUtc, DateTime nowUtc) {
@@ -68,7 +69,7 @@ class NotificationsPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final c = context.colors;
     final async = ref.watch(notificationsProvider);
-    final now = DateTime.now().toUtc();
+    final now = AppClock.now().toUtc();
 
     return Scaffold(
       appBar: AppBar(

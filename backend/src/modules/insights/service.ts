@@ -6,6 +6,7 @@ import { busySlots } from '../../lib/room-status.js';
 import { buildingWhere, cardDto, roomInclude } from '../rooms/service.js';
 import { wibDayStart } from '../reservations/service.js';
 import type { PredictionQuery, RecoQuery } from './schema.js';
+import { appNow } from '../../lib/clock.js';
 
 const DAY = 86_400_000, HOUR = 3_600_000, WIB = 7 * HOUR;
 export const WEEKS = 8;
@@ -22,7 +23,7 @@ export interface Session { roomId: string; start: Date; end: Date }
  * FR-X01 (AI-1): frekuensi historis. Untuk tiap jam: (hari-sama yang terisi + 0,5) ÷ (jumlah hari-sama + 1) — smoothing Laplace
  * agar sampel kecil tidak ekstrem. `dayStart` = awal hari target (WIB→UTC). Sampel = hari dengan hari-minggu sama dalam WEEKS minggu sebelum `dayStart` (< hari ini).
  */
-export function hourlyProbabilities(sessions: Session[], dayStart: Date, now = new Date()) {
+export function hourlyProbabilities(sessions: Session[], dayStart: Date, now = appNow()) {
   const dates: Date[] = [];
   for (let w = 1; w <= WEEKS; w++) { const d = new Date(dayStart.getTime() - w * 7 * DAY); if (d.getTime() < now.getTime()) dates.push(d); }
   const out: { hour: number; occupied: number }[] = [];
@@ -51,7 +52,7 @@ export class InsightsService {
     }).then((rows) => rows.map((r): Session => ({ roomId: r.roomId, start: r.checkedInAt!, end: sessionEnd(r) })));
   }
 
-  async prediction(roomId: string, q: z.infer<typeof PredictionQuery>, now = new Date()) {
+  async prediction(roomId: string, q: z.infer<typeof PredictionQuery>, now = appNow()) {
     const room = await this.prisma.room.findFirst({ where: { id: roomId, deletedAt: null, isActive: true }, select: { id: true } });
     if (!room) throw notFound('Ruangan');
     const date = q.date ?? wibDate(now);
@@ -77,7 +78,7 @@ export class InsightsService {
   }
 
   /** FR-X03 (AI-3): skor heuristik (status, riwayat, gedung favorit, tersimpan, kecocokan kapasitas, prediksi 2 jam, kelonggaran). */
-  async recommendations(userId: string, q: z.infer<typeof RecoQuery>, now = new Date()) {
+  async recommendations(userId: string, q: z.infer<typeof RecoQuery>, now = appNow()) {
     if (q.facilities.some((f) => !UUID.test(f))) return { data: [], basis: { personalized: false, historySessions: 0 } };
     const where: Prisma.RoomWhereInput = {
       deletedAt: null, isActive: true,

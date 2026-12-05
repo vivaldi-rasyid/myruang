@@ -1,4 +1,5 @@
 import type { PrismaClient, RoomStatus, StatusSource } from '@prisma/client';
+import { appNow } from './clock.js';
 
 /**
  * Status ruangan = FUNGSI TURUNAN (A-8), tidak disimpan di `rooms`.
@@ -27,7 +28,7 @@ export async function manualTtlMinutes(db: PrismaClient): Promise<number> {
   return typeof s?.value === 'number' && s.value > 0 ? s.value : DEFAULT_TTL_MIN;
 }
 
-export async function deriveStatuses(db: PrismaClient, roomIds: string[], now = new Date()): Promise<Map<string, DerivedStatus>> {
+export async function deriveStatuses(db: PrismaClient, roomIds: string[], now = appNow()): Promise<Map<string, DerivedStatus>> {
   const out = new Map<string, DerivedStatus>(roomIds.map((id) => [id, DEFAULT]));
   if (roomIds.length === 0) return out;
   const ttlMs = (await manualTtlMinutes(db)) * 60_000;
@@ -79,7 +80,7 @@ export async function deriveStatuses(db: PrismaClient, roomIds: string[], now = 
 }
 
 /** Rentang sibuk ruangan (tanpa identitas pemesan) dalam `hours` jam ke depan — untuk "rentang waktu" di detail. */
-export async function busySlots(db: PrismaClient, roomId: string, now = new Date(), hours = 24): Promise<BusySlot[]> {
+export async function busySlots(db: PrismaClient, roomId: string, now = appNow(), hours = 24): Promise<BusySlot[]> {
   const to = new Date(now.getTime() + hours * 3_600_000);
   const [res, cal] = await Promise.all([
     db.reservation.findMany({ where: { roomId, status: { in: ['CONFIRMED', 'CHECKED_IN'] }, endsAt: { gt: now }, startsAt: { lt: to } }, select: { startsAt: true, endsAt: true, status: true } }),

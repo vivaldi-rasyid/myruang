@@ -2,6 +2,7 @@ import { createHmac, randomBytes } from 'node:crypto';
 import { SignJWT, jwtVerify } from 'jose';
 import type { Role } from '@prisma/client';
 import { config } from '../../config.js';
+import { appNowMs } from '../../lib/clock.js';
 
 const accessKey = new TextEncoder().encode(config.JWT_ACCESS_SECRET);
 const ISSUER = 'myruang';
@@ -28,4 +29,4 @@ export async function verifyAccessToken(token: string): Promise<AccessClaims> {
 /** Refresh token opaque 256-bit; yang disimpan di DB hanya HMAC-nya (kebocoran DB ≠ token valid). */
 export const newRefreshToken = () => randomBytes(32).toString('base64url');
 export const hashRefreshToken = (token: string) => createHmac('sha256', config.JWT_REFRESH_SECRET).update(token).digest('hex');
-export const refreshExpiry = () => new Date(Date.now() + config.REFRESH_TTL_DAYS * 86_400_000);
+export const refreshExpiry = () => new Date(appNowMs() + config.REFRESH_TTL_DAYS * 86_400_000);

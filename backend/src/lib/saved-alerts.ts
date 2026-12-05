@@ -1,11 +1,12 @@
 import type { PrismaClient } from '@prisma/client';
 import type { Realtime } from '../plugins/realtime.js';
 import { notifyUser } from './notify.js';
+import { appNow } from './clock.js';
 
 const DEDUPE_MIN = 30;
 
 /** Ruangan tersimpan kembali Available → beri tahu pengguna yang menyimpannya (maks 1× / 30 mnt per pengguna-ruangan). */
-export async function notifySavedAvailable(prisma: PrismaClient, rt: Realtime, roomId: string, now = new Date()) {
+export async function notifySavedAvailable(prisma: PrismaClient, rt: Realtime, roomId: string, now = appNow()) {
   const room = await prisma.room.findFirst({ where: { id: roomId, deletedAt: null, isActive: true }, select: { number: true, building: { select: { code: true } } } });
   if (!room) return 0;
   const saved = await prisma.savedRoom.findMany({ where: { roomId, user: { isActive: true, deletedAt: null } }, select: { userId: true } });

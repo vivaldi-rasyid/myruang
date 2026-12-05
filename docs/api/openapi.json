@@ -60,6 +60,39 @@
         }
       }
     },
+    "/time": {
+      "get": {
+        "summary": "Jam aplikasi (UTC); demo=true bila dikunci ke tanggal demo",
+        "tags": [
+          "health"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "now": {
+                      "type": "string"
+                    },
+                    "demo": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "now",
+                    "demo"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/health/ready": {
       "get": {
         "summary": "Readiness — API + database siap melayani",

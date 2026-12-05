@@ -9,6 +9,7 @@ import { pageMeta, skipTake } from '../../lib/schemas.js';
 import { buildingWhere, facilitiesDto, imagesDto, roomInclude, roomOrder, statusDto, textWhere, type RoomRow } from './service.js';
 import type { AdminRoomListQuery, RoomCreateBody, RoomUpdateBody } from './schema.js';
 import type { Actor } from '../users/service.js';
+import { appNow } from '../../lib/clock.js';
 
 export const MAX_IMAGES = 10;
 /** Token yang dienkode di QR ruangan (HW-1): acak, tidak bisa ditebak dari nomor ruangan. */
@@ -115,7 +116,7 @@ export class RoomAdminService {
   async remove(id: string, actor: Actor) {
     return this.prisma.$transaction(async (tx) => {
       const before = await this.load(id, tx);
-      const now = new Date();
+      const now = appNow();
       const cancelled = await tx.reservation.updateMany({ where: { roomId: id, status: 'CONFIRMED', startsAt: { gt: now } }, data: { status: 'CANCELLED', cancelledAt: now, cancelledById: actor.id } });
       await tx.room.update({ where: { id }, data: { deletedAt: now, isActive: false } });
       await writeAudit(tx, { actorId: actor.id, action: 'room.delete', entityType: 'Room', entityId: id, before: snap(before), after: { deleted: true, cancelledReservations: cancelled.count }, ip: actor.ip });

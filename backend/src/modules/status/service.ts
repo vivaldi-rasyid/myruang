@@ -7,6 +7,7 @@ import type { Realtime } from '../../plugins/realtime.js';
 import { statusDto } from '../rooms/service.js';
 import type { Actor } from '../users/service.js';
 import type { AdminStatusBody, StatusBody } from './schema.js';
+import { appNow } from '../../lib/clock.js';
 
 const MIN = 60_000;
 
@@ -27,7 +28,7 @@ export class StatusService {
 
   async act(roomId: string, userId: string, action: z.infer<typeof StatusBody>['action']) {
     await this.assertRoom(roomId);
-    const now = new Date();
+    const now = appNow();
     const before = await this.current(roomId);
     let status: RoomStatus;
     if (action === 'confirm') {
@@ -48,7 +49,7 @@ export class StatusService {
 
   async adminSet(roomId: string, body: z.infer<typeof AdminStatusBody>, actor: Actor) {
     await this.assertRoom(roomId, false);
-    const now = new Date();
+    const now = appNow();
     const exp = body.expiresAt ? new Date(body.expiresAt) : null;
     if (exp && exp <= now) throw new AppError(400, 'VALIDATION_ERROR', 'Waktu berakhir harus di masa depan.', [{ path: 'expiresAt', message: 'Harus di masa depan' }]);
     await this.prisma.$transaction(async (tx) => {
@@ -62,7 +63,7 @@ export class StatusService {
   /** Cabut semua override admin yang sedang berlaku (event tetap tersimpan sebagai riwayat). */
   async adminClear(roomId: string, actor: Actor) {
     await this.assertRoom(roomId, false);
-    const now = new Date();
+    const now = appNow();
     const r = await this.prisma.$transaction(async (tx) => {
       const u = await tx.roomStatusEvent.updateMany({ where: { roomId, source: 'ADMIN', startsAt: { lte: now }, OR: [{ expiresAt: null }, { expiresAt: { gt: now } }] }, data: { expiresAt: now } });
       await writeAudit(tx, { actorId: actor.id, action: 'room.status_clear', entityType: 'Room', entityId: roomId, after: { cleared: u.count }, ip: actor.ip });

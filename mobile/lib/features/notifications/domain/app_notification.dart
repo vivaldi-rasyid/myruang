@@ -1,3 +1,4 @@
+import '../../../core/utils/app_clock.dart';
 class AppNotification {
   const AppNotification({
     required this.id,
@@ -18,7 +19,7 @@ class AppNotification {
 
   AppNotification markRead() => AppNotification(
       id: id, type: type, title: title, body: body, createdAt: createdAt,
-      readAt: readAt ?? DateTime.now().toUtc(), data: data);
+      readAt: readAt ?? AppClock.now().toUtc(), data: data);
 
   factory AppNotification.fromJson(Map<String, dynamic> j) => AppNotification(
         id: '${j['id']}',

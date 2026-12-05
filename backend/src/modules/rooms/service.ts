@@ -4,6 +4,7 @@ import { notFound } from '../../lib/errors.js';
 import { busySlots, deriveStatuses, type DerivedStatus } from '../../lib/room-status.js';
 import { pageMeta, skipTake, type PaginationQuery } from '../../lib/schemas.js';
 import type { RoomSearchQuery } from './schema.js';
+import { appNow } from '../../lib/clock.js';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const HISTORY_MAX = 20;
@@ -92,7 +93,7 @@ export class RoomService {
   async getOne(id: string, userId: string) {
     const room = await this.prisma.room.findFirst({ where: { id, ...activeRoom }, include: roomInclude });
     if (!room) throw notFound('Ruangan');
-    const now = new Date();
+    const now = appNow();
     const [statuses, schedule, saved] = await Promise.all([deriveStatuses(this.prisma, [id], now), busySlots(this.prisma, id, now), this.savedSet(userId, [id])]);
     const c = cardDto(room, statuses.get(id)!, saved.has(id));
     const { thumbnail: _t, ...rest } = c;

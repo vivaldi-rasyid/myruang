@@ -14,6 +14,7 @@ import '../../rooms/presentation/room_tile.dart';
 import '../domain/schedule.dart';
 import 'month_calendar.dart';
 import 'schedule_providers.dart';
+import '../../../core/utils/app_clock.dart';
 
 /// Tab Kalender (P006): kalender bulanan, jadwal hari terpilih, ruangan tersedia.
 class SchedulePage extends ConsumerStatefulWidget {
@@ -26,7 +27,7 @@ class SchedulePage extends ConsumerStatefulWidget {
 }
 
 class _SchedulePageState extends ConsumerState<SchedulePage> {
-  late final DateTime _today = Wib.wibDate(widget.now ?? DateTime.now().toUtc());
+  late final DateTime _today = Wib.wibDate(widget.now ?? AppClock.now().toUtc());
   late DateTime _selected = _today;
   late DateTime _month = DateTime.utc(_today.year, _today.month, 1);
 

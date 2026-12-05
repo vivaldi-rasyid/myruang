@@ -15,6 +15,7 @@ import '../../../core/widgets/state_views.dart';
 import '../../rooms/presentation/room_providers.dart';
 import '../domain/reservation.dart';
 import 'reservation_providers.dart';
+import '../../../core/utils/app_clock.dart';
 
 /// Slot mulai: 07:00–20:30 tiap 30 menit (WIB).
 final kSlotMinutes = <int>[
@@ -41,7 +42,7 @@ class _BookingPageState extends ConsumerState<BookingPage> {
   bool _loading = false;
   String? _banner;
 
-  DateTime get _now => widget.now ?? DateTime.now().toUtc();
+  DateTime get _now => widget.now ?? AppClock.now().toUtc();
 
   @override
   void initState() {

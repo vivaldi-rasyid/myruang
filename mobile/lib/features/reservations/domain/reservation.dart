@@ -1,3 +1,4 @@
+import '../../../core/utils/app_clock.dart';
 enum ReservationStatus { confirmed, checkedIn, completed, cancelled, noShow }
 
 ReservationStatus _status(String? s) => switch (s) {
@@ -63,7 +64,7 @@ class Reservation {
 /// pada saat diterima (menghindari selisih jam perangkat).
 class ActiveSession {
   ActiveSession(this.reservation, int remainingSeconds, {DateTime? now})
-      : deadline = (now ?? DateTime.now()).add(Duration(seconds: remainingSeconds)),
+      : deadline = (now ?? AppClock.now()).add(Duration(seconds: remainingSeconds)),
         totalSeconds = reservation.endsAt
             .difference(reservation.checkedInAt ?? reservation.startsAt)
             .inSeconds;
@@ -75,7 +76,7 @@ class ActiveSession {
   final int totalSeconds;
 
   int remaining([DateTime? now]) {
-    final r = deadline.difference(now ?? DateTime.now()).inSeconds;
+    final r = deadline.difference(now ?? AppClock.now()).inSeconds;
     return r < 0 ? 0 : r;
   }
 }

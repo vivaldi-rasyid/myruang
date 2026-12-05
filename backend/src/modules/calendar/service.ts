@@ -8,6 +8,7 @@ import { wibDayStart } from '../reservations/service.js';
 import type { Actor } from '../users/service.js';
 import type { CreateBody, DayQuery, MappingBody, UpdateBody } from './schema.js';
 import { syncCalendar } from './sync.js';
+import { appNow } from '../../lib/clock.js';
 
 const DAY = 86_400_000;
 const calInclude = { mappings: { include: { room: { select: { id: true, number: true, building: { select: { code: true } } } } } }, _count: { select: { events: true } } } satisfies Prisma.CalendarConfigInclude;
@@ -78,7 +79,7 @@ export class CalendarAdminService {
 
   async syncNow(id: string, actor: Actor) {
     await this.load(id);
-    const r = await syncCalendar(this.prisma, this.rt, id, new Date(), true);
+    const r = await syncCalendar(this.prisma, this.rt, id, appNow(), true);
     await writeAudit(this.prisma, { actorId: actor.id, action: 'calendar.sync', entityType: 'CalendarConfig', entityId: id, after: { ok: r.ok, events: r.events, error: r.error ?? null, skipped: r.skipped ?? null }, ip: actor.ip });
     return { ok: r.ok, events: r.events, ...(r.error && { error: r.error }), ...(r.skipped && { skipped: r.skipped }), calendar: await this.getOne(id) };
   }

@@ -2,6 +2,7 @@ import type { PrismaClient } from '@prisma/client';
 import type { Realtime } from '../plugins/realtime.js';
 import { notifyUser } from './notify.js';
 import { numSetting, SETTINGS } from './settings.js';
+import { appNow } from './clock.js';
 
 const MIN = 60_000;
 const label = (r: { number: string; building: { code: string } }) => `${r.building.code} ${r.number}`;
@@ -17,7 +18,7 @@ async function alreadySent(prisma: PrismaClient, userId: string, type: 'BOOKING_
  *  - CHECKOUT_REMINDER: sisa waktu ≤ `checkout.reminder_minutes_before` (10 mnt) untuk sesi CHECKED_IN.
  * Check-out lebih awal ⇒ status bukan CHECKED_IN ⇒ pengingat tidak dikirim (TC-U04 "early out membatalkan reminder").
  */
-export async function sendReminders(prisma: PrismaClient, rt: Realtime, now = new Date()) {
+export async function sendReminders(prisma: PrismaClient, rt: Realtime, now = appNow()) {
   const [open, before] = await Promise.all([numSetting(prisma, ...SETTINGS.openMinutesBefore), numSetting(prisma, 'checkout.reminder_minutes_before', 10)]);
   let booking = 0, checkout = 0;
 

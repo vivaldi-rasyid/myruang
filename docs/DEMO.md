@@ -11,12 +11,13 @@ docker compose up -d db
 cd ..\backend; copy .env.example .env  # isi DATABASE_URL (sesuai infra/.env), JWT secret, SEED_PASSWORD
 npm i
 npx prisma migrate deploy
-npm run prisma:seed                    # data demo RELATIF terhadap waktu seed (status/jadwal = "hari ini")
-npm run dev                            # http://localhost:3000  (dokumentasi API: /docs)
+npm run demo:reset                     # SEKALI: kosongkan DB + seed untuk 26 Des 2026 (hapus semua data dev)
+npm run demo                           # http://localhost:3000  (API: /docs) — jam aplikasi dikunci 26 Des 2026 10:00 WIB
 # 3) Admin web
 cd ..\admin; npm i; npm run dev        # http://localhost:5173
 ```
-- **Data segar untuk tiap peragaan:** seed membuat reservasi/laporan/status relatif terhadap waktu seed. Bila sudah beberapa hari, buat DB baru (`npx prisma migrate reset` — menghapus semua data dev) lalu seed ulang.
+- **Mode demo (tanggal tetap):** `npm run demo` mengunci "sekarang" ke **26 Des 2026 10:00 WIB** saat server menyala (lalu jalan maju normal); mobile & admin mengikuti jam server lewat `GET /time`. Seed sudah dibuat untuk tanggal itu, jadi data tidak pernah basi dan TIDAK perlu seed ulang tiap peragaan. Untuk kembali ke data awal setelah demo (mis. booking/laporan yang dibuat): hentikan backend → `npm run demo:reset`. Tanggal lain: `DEMO_NOW=2026-12-26T03:00:00Z` (UTC) pada kedua perintah. Mode normal (jam sungguhan): `npm run dev`.
+- **Mobile di Chrome (tanpa emulator):** `cd mobile; flutter build web` lalu buka `http://localhost:3000` (backend menyajikan hasil build di alamat yang sama). Kamera tidak tersedia di browser → pakai kode manual.
 - **Akun:** admin `admin.demo@telkomuniversity.ac.id`; mahasiswa mis. `aulia.rahma@student.telkomuniversity.ac.id` — kata sandi = nilai `SEED_PASSWORD` (default dev jika tak diisi: lihat `backend/prisma/seed.ts`).
 - **Aplikasi mobile (gunakan APK *debug* untuk demo lokal):** Android hanya mengizinkan HTTP polos (tanpa TLS) pada build debug; APK *release* hanya bisa menghubungi server HTTPS.
   - **Emulator Android:** `cd mobile; flutter build apk --debug` → `build/app/outputs/flutter-apk/app-debug.apk` (alamat bawaan `http://10.0.2.2:3000` = host dari emulator). Instal: `adb install -r app-debug.apk`.

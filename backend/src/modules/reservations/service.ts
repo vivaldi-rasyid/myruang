@@ -9,6 +9,7 @@ import { numSetting, SETTINGS } from '../../lib/settings.js';
 import { pageMeta, skipTake, type PaginationQuery } from '../../lib/schemas.js';
 import type { Actor } from '../users/service.js';
 import type { AdminListQuery, CreateBody, MineQuery } from './schema.js';
+import { appNow, appNowMs } from '../../lib/clock.js';
 
 const MIN = 60_000;
 export const MAX_UPCOMING = 5;
@@ -36,7 +37,7 @@ export async function newReservationCode(db: Prisma.TransactionClient | PrismaCl
     const code = `MR-${randomInt(10000, 100000)}`;
     if (!(await db.reservation.findUnique({ where: { code }, select: { id: true } }))) return code;
   }
-  return `MR-${Date.now().toString(36).toUpperCase()}`;
+  return `MR-${appNowMs().toString(36).toUpperCase()}`;
 }
 
 /** Penghalang waktu terdekat di ruangan (reservasi aktif lain + event kalender) yang beririsan dengan [from, to). */
@@ -59,7 +60,7 @@ export class ReservationService {
   readonly maxDuration = () => numSetting(this.prisma, ...SETTINGS.maxDurationMinutes);
 
   async create(userId: string, body: z.infer<typeof CreateBody>) {
-    const now = new Date();
+    const now = appNow();
     const start = new Date(body.startsAt);
     const [open, maxDur] = await Promise.all([this.openMinutes(), this.maxDuration()]);
     if (start.getTime() < now.getTime() - PAST_GRACE_MIN * MIN) throw new AppError(400, 'START_IN_PAST', 'Waktu mulai sudah lewat.', [{ path: 'startsAt', message: 'Sudah lewat' }]);
@@ -84,7 +85,7 @@ export class ReservationService {
   }
 
   async mine(userId: string, q: z.infer<typeof MineQuery>) {
-    const now = new Date();
+    const now = appNow();
     const where: Prisma.ReservationWhereInput =
       q.tab === 'active' ? { userId, status: 'CHECKED_IN', endsAt: { gt: now } }
       : q.tab === 'upcoming' ? { userId, status: 'CONFIRMED', endsAt: { gt: now } }
@@ -112,7 +113,7 @@ export class ReservationService {
       if (r.status === 'CANCELLED') throw conflict('ALREADY_CANCELLED', 'Pemesanan sudah dibatalkan.');
       if (r.status === 'CHECKED_IN' && !admin) throw conflict('ALREADY_CHECKED_IN', 'Sudah check-in; gunakan Check Out.');
       if (r.status !== 'CONFIRMED' && r.status !== 'CHECKED_IN') throw conflict('NOT_CANCELLABLE', 'Pemesanan ini sudah selesai dan tidak dapat dibatalkan.');
-      const now = new Date();
+      const now = appNow();
       const u = await tx.reservation.update({ where: { id }, data: { status: 'CANCELLED', cancelledAt: now, cancelledById: viewer.id }, include: resInclude });
       if (admin) await writeAudit(tx, { actorId: viewer.id, action: 'reservation.cancel', entityType: 'Reservation', entityId: id, before: { status: r.status, code: r.code, userId: r.userId }, after: { status: 'CANCELLED', reason: reason ?? null }, ip });
       return u;

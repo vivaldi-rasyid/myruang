@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/utils/wib.dart';
 import 'schedule_providers.dart';
+import '../../../core/utils/app_clock.dart';
 
 /// Perkiraan keramaian per jam hari ini (FR-X01). Heuristik riwayat 8 minggu.
 /// Tingkat ditandai dengan batang + teks (tidak hanya warna).
@@ -21,7 +22,7 @@ class PredictionCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final c = context.colors;
-    final date = Wib.ymd(Wib.wibDate(now ?? DateTime.now().toUtc()));
+    final date = Wib.ymd(Wib.wibDate(now ?? AppClock.now().toUtc()));
     final async = ref.watch(predictionProvider((roomId: roomId, date: date)));
     // Pelengkap: bila gagal / memuat, bagian ini tidak ditampilkan.
     final p = async.value;

@@ -6,6 +6,7 @@ import { deriveStatuses } from '../../lib/room-status.js';
 import { pageMeta, skipTake } from '../../lib/schemas.js';
 import { wibDayStart } from '../reservations/service.js';
 import type { RangeQuery, UtilizationQuery } from './schema.js';
+import { appNow } from '../../lib/clock.js';
 
 const DAY = 86_400_000;
 const WIB = 7 * 3_600_000;
@@ -18,7 +19,7 @@ const WIB_TS = (col: Prisma.Sql) => Prisma.sql`((${col} AT TIME ZONE 'UTC') AT T
 
 export interface Range { from: string; to: string; days: number; start: Date; end: Date; buildingId?: string; roomId?: string }
 
-export function resolveRange(q: z.infer<typeof RangeQuery>, now = new Date()): Range {
+export function resolveRange(q: z.infer<typeof RangeQuery>, now = appNow()): Range {
   const to = q.to ?? wibDate(now);
   const toStart = wibDayStart(to);
   if (Number.isNaN(toStart.getTime()) || wibDate(toStart) !== to) throw new AppError(400, 'VALIDATION_ERROR', 'Tanggal akhir tidak valid.', [{ path: 'to', message: 'Tanggal tidak valid' }]);
@@ -101,7 +102,7 @@ export class AnalyticsService {
       return { filename: `${name}.csv`, contentType: 'text/csv; charset=utf-8', body: Buffer.from(`﻿${lines.join('\r\n')}\r\n`, 'utf8'), rows: rowsOut.length };
     }
     const wb = new ExcelJS.Workbook();
-    wb.creator = 'MyRuang'; wb.created = new Date();
+    wb.creator = 'MyRuang'; wb.created = appNow();
     const head = (ws: ExcelJS.Worksheet) => { ws.getRow(1).font = { bold: true }; ws.views = [{ state: 'frozen', ySplit: 1 }]; };
     const s1 = wb.addWorksheet('Ringkasan');
     s1.columns = [{ header: 'Metrik', key: 'k', width: 34 }, { header: 'Nilai', key: 'v', width: 22 }];
@@ -150,7 +151,7 @@ export class AnalyticsService {
 
   /** Kartu dashboard admin: status ruangan saat ini (turunan), sesi hari ini/aktif, antrean, 7 hari terakhir. */
   async dashboard() {
-    const now = new Date();
+    const now = appNow();
     const todayStart = wibDayStart(wibDate(now));
     const rooms = await this.prisma.room.findMany({ where: { deletedAt: null, isActive: true }, select: { id: true } });
     const st = await deriveStatuses(this.prisma, rooms.map((r) => r.id), now);

@@ -7,6 +7,7 @@ import { pageMeta, skipTake } from '../../lib/schemas.js';
 import { toUserDto } from '../auth/schema.js';
 import type { z } from 'zod';
 import type { ActiveBody, CreateBody, ListQuery, UpdateBody } from './schema.js';
+import { appNow } from '../../lib/clock.js';
 
 export interface Actor { id: string; ip?: string }
 
@@ -72,7 +73,7 @@ export class UserAdminService {
         if (before.role === 'ADMIN') await this.assertNotLastAdmin(id, tx);
       }
       const after = await tx.user.update({ where: { id }, data: body });
-      if (body.role && body.role !== before.role) await tx.refreshToken.updateMany({ where: { userId: id, revokedAt: null }, data: { revokedAt: new Date() } });
+      if (body.role && body.role !== before.role) await tx.refreshToken.updateMany({ where: { userId: id, revokedAt: null }, data: { revokedAt: appNow() } });
       await writeAudit(tx, { actorId: actor.id, action: 'user.update', entityType: 'User', entityId: id, before: snap(before), after: snap(after), ip: actor.ip });
       return toUserDto(after);
     });
@@ -80,7 +81,7 @@ export class UserAdminService {
 
   /** Nonaktif/hapus: sesi dicabut & booking mendatang dibatalkan (desain "Nonaktifkan akun?"). */
   private async disable(tx: Prisma.TransactionClient, id: string, actor: Actor) {
-    const now = new Date();
+    const now = appNow();
     await tx.refreshToken.updateMany({ where: { userId: id, revokedAt: null }, data: { revokedAt: now } });
     const r = await tx.reservation.updateMany({ where: { userId: id, status: 'CONFIRMED', startsAt: { gt: now } }, data: { status: 'CANCELLED', cancelledAt: now, cancelledById: actor.id } });
     return r.count;
@@ -105,7 +106,7 @@ export class UserAdminService {
     await this.prisma.$transaction(async (tx) => {
       await this.get(id, tx);
       await tx.user.update({ where: { id }, data: { passwordHash: await hashPassword(temporaryPassword), mustChangePassword: true } });
-      await tx.refreshToken.updateMany({ where: { userId: id, revokedAt: null }, data: { revokedAt: new Date() } });
+      await tx.refreshToken.updateMany({ where: { userId: id, revokedAt: null }, data: { revokedAt: appNow() } });
       await writeAudit(tx, { actorId: actor.id, action: 'user.reset_password', entityType: 'User', entityId: id, ip: actor.ip });
     });
     return { temporaryPassword };
@@ -118,7 +119,7 @@ export class UserAdminService {
       if (id === actor.id) throw forbidden('Anda tidak dapat menghapus akun sendiri.');
       if (before.role === 'ADMIN') await this.assertNotLastAdmin(id, tx);
       const cancelled = await this.disable(tx, id, actor);
-      await tx.user.update({ where: { id }, data: { deletedAt: new Date(), isActive: false, email: `deleted-${id}@deleted.invalid`, nimNip: null } });
+      await tx.user.update({ where: { id }, data: { deletedAt: appNow(), isActive: false, email: `deleted-${id}@deleted.invalid`, nimNip: null } });
       await writeAudit(tx, { actorId: actor.id, action: 'user.delete', entityType: 'User', entityId: id, before: snap(before), after: { deleted: true, cancelledReservations: cancelled }, ip: actor.ip });
       return { success: true as const, cancelledReservations: cancelled };
     });

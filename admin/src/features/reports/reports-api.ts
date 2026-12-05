@@ -1,6 +1,7 @@
 import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query'
 import type { Paginated } from '@/features/rooms/rooms-api'
 import { request, type DownloadedFile } from '@/lib/http'
+import { appNowMs } from '@/lib/app-clock'
 
 export interface Range {
   from: string
@@ -74,6 +75,6 @@ export const useExport = () =>
   })
 
 /** Tanggal WIB (YYYY-MM-DD) `offsetDays` dari hari ini. */
-export function wibDate(offsetDays = 0, now = Date.now()) {
+export function wibDate(offsetDays = 0, now = appNowMs()) {
   return new Date(now + 7 * 3_600_000 + offsetDays * 86_400_000).toISOString().slice(0, 10)
 }

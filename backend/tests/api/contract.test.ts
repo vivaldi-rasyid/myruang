@@ -93,7 +93,7 @@ describe('kontrak OpenAPI ↔ server', () => {
   });
 
   it('setiap operasi non-publik mendeklarasikan keamanan bearer + respons 401 dan 403', () => {
-    const publicOps = new Set(['GET /health', 'GET /health/ready', 'POST /api/v1/auth/login', 'POST /api/v1/auth/refresh', 'POST /api/v1/auth/logout']);
+    const publicOps = new Set(['GET /health', 'GET /health/ready', 'GET /time', 'POST /api/v1/auth/login', 'POST /api/v1/auth/refresh', 'POST /api/v1/auth/logout']);
     const bad: string[] = [];
     for (const [p, ops] of Object.entries(spec.paths)) for (const [m, op] of Object.entries(ops)) {
       const key = `${m.toUpperCase()} ${p}`;

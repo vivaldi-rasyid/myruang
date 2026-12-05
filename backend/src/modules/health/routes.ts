@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { config } from '../../config.js';
 import { unavailable } from '../../lib/errors.js';
 import { ErrorResponse } from '../../lib/schemas.js';
+import { appNow, isDemoClock } from '../../lib/clock.js';
 
 const routes: FastifyPluginAsyncZod = async (app) => {
   app.get('/health', {
@@ -11,6 +12,14 @@ const routes: FastifyPluginAsyncZod = async (app) => {
       response: { 200: z.object({ status: z.literal('ok'), app: z.string(), version: z.string(), uptimeSeconds: z.number() }) },
     },
   }, async () => ({ status: 'ok' as const, app: 'MyRuang API', version: config.version, uptimeSeconds: Math.round(process.uptime()) }));
+
+  // Jam aplikasi (dikunci ke tanggal demo bila DEMO_NOW) — klien mobile/admin memakainya sebagai "sekarang".
+  app.get('/time', {
+    schema: {
+      tags: ['health'], summary: 'Jam aplikasi (UTC); demo=true bila dikunci ke tanggal demo',
+      response: { 200: z.object({ now: z.string(), demo: z.boolean() }) },
+    },
+  }, async () => ({ now: appNow().toISOString(), demo: isDemoClock }));
 
   app.get('/health/ready', {
     schema: {

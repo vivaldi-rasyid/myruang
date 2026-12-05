@@ -5,6 +5,7 @@ import { config } from '../config.js';
 import { deriveStatuses } from '../lib/room-status.js';
 import { notifySavedAvailable } from '../lib/saved-alerts.js';
 import { verifyAccessToken } from '../modules/auth/tokens.js';
+import { appNow, appNowMs } from '../lib/clock.js';
 
 export interface RoomStatusPayload {
   roomId: string;
@@ -72,7 +73,7 @@ export default fp(async (app) => {
     },
     async roomChanged(roomId) {
       try {
-        const now = new Date();
+        const now = appNow();
         const s = (await deriveStatuses(app.prisma, [roomId], now)).get(roomId)!;
         const payload: RoomStatusPayload = {
           roomId, at: now.toISOString(),
@@ -86,7 +87,7 @@ export default fp(async (app) => {
         clearTimeout(timers.get(roomId));
         timers.delete(roomId);
         if (s.until) {
-          const delay = s.until.getTime() - Date.now() + 200;
+          const delay = s.until.getTime() - appNowMs() + 200;
           if (delay > 0 && delay < 2 ** 31 - 1) {
             const t = setTimeout(() => { timers.delete(roomId); void realtime.roomChanged(roomId); }, delay);
             t.unref();
