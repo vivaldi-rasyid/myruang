@@ -16,6 +16,8 @@ const DAY = 24 * 60 * MIN;
 const call = (method: 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH', url: string, headers?: Record<string, string>, payload?: object) =>
   app.inject({ method, url: `/api/v1${url}`, headers, payload });
 const iso = (m: number) => new Date(Date.now() + m * MIN).toISOString();
+/** tanggal kalender WIB (API memakai tanggal WIB, bukan UTC) */
+const wibDate = (ms = Date.now()) => new Date(ms + 7 * 3_600_000).toISOString().slice(0, 10);
 const ZERO = '00000000-0000-4000-8000-000000000000';
 
 function form(fields: Record<string, string>) {
@@ -69,7 +71,7 @@ describe('reservations — cabang', () => {
     expect(n2.body).not.toContain('Alasan');
   });
   it('availability: ruangan tak ada → 404; sesi check-in tampil sebagai sumber CHECKIN', async () => {
-    const today = new Date().toISOString().slice(0, 10);
+    const today = wibDate();
     expect((await call('GET', `/rooms/${ZERO}/availability?date=${today}`, sh)).statusCode).toBe(404);
     expect((await call('POST', '/checkins', sh, { roomId: room.id, durationMinutes: 30 })).statusCode).toBe(201);
     const av = (await call('GET', `/rooms/${room.id}/availability?date=${today}`, sh)).json();
@@ -134,7 +136,7 @@ describe('analytics — cabang', () => {
     expect((await call('GET', '/admin/reports/utilization?from=2028-02-29&to=2028-03-01', ah)).statusCode).toBe(200); // kabisat valid
   });
   it('ekspor CSV menetralkan formula injection pada kolom teks (=, +, -, @)', async () => {
-    const day = new Date(Date.now() - 2 * DAY).toISOString().slice(0, 10);
+    const day = wibDate(Date.now() - 2 * DAY);
     await app.prisma.reservation.create({ data: { code: `SB-${TAG}-csv`, roomId: room.id, userId: student.id, startsAt: new Date(Date.now() - 2 * DAY), endsAt: new Date(Date.now() - 2 * DAY + 60 * MIN), status: 'COMPLETED', checkedInAt: new Date(Date.now() - 2 * DAY), checkedOutAt: new Date(Date.now() - 2 * DAY + 60 * MIN), purpose: '=HYPERLINK("http://x","klik"),"a"' } });
     const r = await call('GET', `/admin/reports/utilization/export?format=csv&from=${day}&to=${day}&roomId=${room.id}`, ah);
     expect(r.statusCode).toBe(200);
@@ -144,7 +146,7 @@ describe('analytics — cabang', () => {
     expect(tbl.kpi.sessions).toBe(1); expect(tbl.table.data[0].purpose).toContain('HYPERLINK');
   });
   it('crowdsourcing: filter ruangan & gedung, topRooms berlabel', async () => {
-    const day = new Date().toISOString().slice(0, 10);
+    const day = wibDate();
     const byRoom = (await call('GET', `/admin/reports/crowdsourcing?from=${day}&to=${day}&roomId=${room.id}`, ah)).json();
     expect(byRoom.kpi.total).toBeGreaterThanOrEqual(2);
     expect(byRoom.topRooms[0].label).toContain(room.number);
@@ -163,7 +165,7 @@ describe('calendar — cabang', () => {
     expect((await call('PUT', `/admin/calendars/${id}`, ah, { syncEnabled: false })).json().syncStatus).toBe('DISABLED');
     expect((await call('PUT', `/admin/calendars/${id}`, ah, { syncEnabled: true })).json().syncStatus).toBe('OK');
     expect((await call('PUT', `/admin/calendars/${id}`, ah, { name: `Kal ${TAG} sb2` })).json().name).toContain('sb2');
-    const day = new Date().toISOString().slice(0, 10);
+    const day = wibDate();
     const s1 = (await call('GET', `/schedule?date=${day}&roomId=${room.id}`, sh)).json();
     const s2 = (await call('GET', `/schedule?date=${day}&buildingId=${bId}`, sh)).json();
     expect(s1.calendar.state).toMatch(/OK|STALE|NOT_CONFIGURED/);

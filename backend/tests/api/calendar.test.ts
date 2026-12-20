@@ -108,11 +108,12 @@ describe('sinkron & merge (FR-U06)', () => {
   });
   it('/schedule menggabungkan reservasi (tanpa identitas) + event kalender, penanda "mine", state OK', async () => {
     const r = await newRoom();
+    const day = new Date(Date.now() + 20 * MIN + 7 * 3_600_000).toISOString().slice(0, 10); // tanggal WIB saat acara mulai, bisa sudah besok
     ctl.events = () => [ev('s1', 20, 80, 'Struktur Data')];
     const cal = await createCal([r.id]);
     await call('POST', `/admin/calendars/${cal.id}/sync`, ah);
     await call('POST', '/reservations', sh, { roomId: r.id, startsAt: at(200).toISOString(), durationMinutes: 60 });
-    const res = (await call('GET', `/schedule?date=${wibToday()}&roomId=${r.id}`, sh)).json();
+    const res = (await call('GET', `/schedule?date=${day}&roomId=${r.id}`, sh)).json();
     const sources = res.items.map((i: { source: string }) => i.source);
     expect(sources).toEqual(expect.arrayContaining(['CALENDAR']));
     const cal1 = res.items.find((i: { source: string }) => i.source === 'CALENDAR');
@@ -120,31 +121,32 @@ describe('sinkron & merge (FR-U06)', () => {
     const mineItem = res.items.find((i: { source: string }) => i.source === 'RESERVATION');
     if (mineItem) expect(mineItem).toMatchObject({ mine: true, title: null }); // bila lewat tengah malam WIB item bisa jatuh di hari berikutnya
     expect(JSON.stringify(res)).not.toMatch(/userId|"name":"Tes/);
-    const other = (await call('GET', `/schedule?date=${wibToday()}&roomId=${r.id}`, ah)).json();
+    const other = (await call('GET', `/schedule?date=${day}&roomId=${r.id}`, ah)).json();
     expect(other.items.every((i: { mine: boolean }) => !i.mine)).toBe(true);
     expect((await call('GET', '/schedule?date=besok', sh)).statusCode).toBe(400);
     expect((await call('GET', '/schedule?date=2026-13-40', sh)).statusCode).toBe(400);
-    const month = (await call('GET', `/schedule/month?month=${wibToday().slice(0, 7)}`, sh)).json();
+    const month = (await call('GET', `/schedule/month?month=${day.slice(0, 7)}`, sh)).json();
     expect(month.days.length).toBeGreaterThanOrEqual(28);
     expect(month.days.reduce((s: number, d: { events: number }) => s + d.events, 0)).toBeGreaterThanOrEqual(1);
     expect((await call('GET', '/schedule/month?month=2026-99', sh)).statusCode).toBe(400);
-    expect((await call('GET', `/schedule?date=${wibToday()}`, undefined)).statusCode).toBe(401);
+    expect((await call('GET', `/schedule?date=${day}`, undefined)).statusCode).toBe(401);
   });
   it('sumber gagal → FAILED + pesan, event lama dipertahankan (fallback) & /schedule memberi peringatan STALE; pulih → OK', async () => {
     const r = await newRoom();
+    const day = new Date(Date.now() + 30 * MIN + 7 * 3_600_000).toISOString().slice(0, 10); // tanggal WIB saat acara mulai, bisa sudah besok
     ctl.events = () => [ev('f1', 30, 90, 'Kuliah Lama')];
     const cal = await createCal([r.id]);
     await call('POST', `/admin/calendars/${cal.id}/sync`, ah);
     ctl.fail = true;
     const bad = (await call('POST', `/admin/calendars/${cal.id}/sync`, ah)).json();
     expect(bad).toMatchObject({ ok: false, error: 'Layanan kalender tidak tersedia', calendar: { syncStatus: 'FAILED', eventCount: 1 } });
-    const sched = (await call('GET', `/schedule?date=${wibToday()}&roomId=${r.id}`, sh)).json();
+    const sched = (await call('GET', `/schedule?date=${day}&roomId=${r.id}`, sh)).json();
     expect(sched.calendar.state).toBe('STALE');
     expect(sched.calendar.warning).toContain('gagal disinkronkan');
     expect(sched.items.some((i: { title: string }) => i.title === 'Kuliah Lama')).toBe(true); // data terakhir tetap tampil
     ctl.fail = false;
     expect((await call('POST', `/admin/calendars/${cal.id}/sync`, ah)).json()).toMatchObject({ ok: true, calendar: { syncStatus: 'OK', lastError: null } });
-    expect((await call('GET', `/schedule?date=${wibToday()}&roomId=${r.id}`, sh)).json().calendar.state).toBe('OK');
+    expect((await call('GET', `/schedule?date=${day}&roomId=${r.id}`, sh)).json().calendar.state).toBe('OK');
   });
   it('tanpa kalender aktif → NOT_CONFIGURED tanpa peringatan', async () => {
     await isolateFromSeed(async () => {
